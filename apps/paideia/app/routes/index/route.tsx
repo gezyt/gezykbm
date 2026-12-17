@@ -2,7 +2,6 @@ import {
 	Badge,
 	Button,
 	Card,
-	Collapse,
 	Container,
 	Grid,
 	Group,
@@ -16,8 +15,6 @@ import {
 	useMantineColorScheme,
 } from "@mantine/core";
 import { getEnrollmentStatusLabel } from "app/utils/course-view-utils";
-import { ReactFlowProvider } from "@xyflow/react";
-import "@xyflow/react/dist/style.css";
 import { Clock } from "@gfazioli/mantine-clock";
 import { MiniCalendar } from "@mantine/dates";
 import {
@@ -25,12 +22,9 @@ import {
 	IconBooks,
 	IconCalendar,
 	IconChartBar,
-	IconChevronDown,
-	IconChevronUp,
 	IconClock,
 	IconFileText,
 	IconLogin,
-	IconMap2,
 	IconMessageCircle,
 	IconNotes,
 	IconSchool,
@@ -38,7 +32,6 @@ import {
 	IconUsers,
 } from "@tabler/icons-react";
 import dayjs from "dayjs";
-import { useState } from "react";
 import { href, Link } from "react-router";
 import { formatDateTimeForDisplay } from "app/utils/date-utils";
 import { parseAsString } from "nuqs";
@@ -57,41 +50,14 @@ import {
 	getTextContentFromHtmlServer,
 	getTextContentFromHtmlServerFirstParagraph,
 } from "app/utils/html-utils";
-import { CurriculumMap } from "./components/cirriculum-map";
 import { CalendarWidget } from "./components/calendar-widget";
 import { RecentNotesSection } from "./components/recent-notes";
 import { GreetingHeader } from "./components/greeting-header";
 
-// Utility function to format schedule string
+// Jadwal kursus sudah diformat Bahasa Indonesia di loader
+// (mis. "Sen • Rab, 10:00 - 12:00"), tampilkan apa adanya.
 export function formatSchedule(schedule: string): string {
-	// Convert day names to abbreviations
-	const dayMap: Record<string, string> = {
-		Monday: "Sen",
-		Tuesday: "Sel",
-		Wednesday: "Rab",
-		Thursday: "Kam",
-		Friday: "Jum",
-		Saturday: "Sab",
-		Sunday: "Min",
-	};
-
-	// Replace full day names with abbreviations
-	let formatted = schedule;
-	for (const [full, abbr] of Object.entries(dayMap)) {
-		formatted = formatted.replace(new RegExp(full, "g"), abbr);
-	}
-
-	// Remove "and " before the last day
-	formatted = formatted.replace(/and /g, "");
-
-	// Simplify time format: "10:00 AM" -> "10AM"
-	formatted = formatted.replace(/:00/g, "");
-	formatted = formatted.replace(/ /g, "");
-
-	// Convert "," to " •"
-	formatted = formatted.replace(/,/g, " •");
-
-	return formatted;
+	return schedule;
 }
 
 export type { Route };
@@ -177,67 +143,69 @@ export const loader = createRouteLoaderWithParams(
 		const currentUser =
 			userSession.effectiveUser || userSession.authenticatedUser;
 
-		// Mock recent courses
-		const recentCourses = [
-			{
-				id: 1,
-				title: "Information Security",
-				shortcode: "COMP 301 FA 2025",
-				slug: "cs-301",
-				category: "Computer Science",
-				status: "active" as const,
-				role: "student" as const,
-				completionPercentage: 65,
-				thumbnailUrl: null,
-				schedule: "Monday and Wednesday, 10:00 AM - 12:00 PM",
-				startDate: null as string | null,
-				endDate: null as string | null,
-			},
-			{
-				id: 2,
-				title: "Databases",
-				shortcode: "COMP 280 FA 2025",
-				slug: "cs-280",
-				category: "Computer Science",
-				status: "active",
-				role: "student",
-				completionPercentage: 45,
-				thumbnailUrl: null as string | null,
-				schedule: "Tuesday and Thursday, 2:00 PM - 4:00 PM",
-				startDate: null as string | null,
-				endDate: null as string | null,
-			},
-			{
-				id: 3,
-				title: "Functional Programming",
-				shortcode: "COMP 330 FA 2025",
-				slug: "cs-330",
-				category: "Computer Science",
-				status: "active" as const,
-				role: "student" as const,
-				completionPercentage: 80,
-				thumbnailUrl: null,
-				schedule: "Monday, Wednesday, and Friday, 9:00 AM - 10:00 AM",
-				startDate: null as string | null,
-				endDate: null as string | null,
-			},
-			{
-				id: 4,
-				title: "User-Centered Design",
-				shortcode: "COMP 200 SP 2025",
-				slug: "cs-200",
-				category: "Design",
-				status: "completed" as const,
-				role: "student" as const,
-				completionPercentage: 100,
-				thumbnailUrl: null,
-				schedule: "Tuesday and Thursday, 10:00 AM - 12:00 PM",
-				startDate: null as string | null,
-				endDate: null as string | null,
-			},
-		];
+		// Kursus Terbaru dari data asli: admin melihat kursus terbit
+		// terbaru; guru/siswa melihat kursus yang diikuti/diajar
+		// (enrolmen), dan bila belum ada enrolmen, kursus terbit.
+		const isAdmin = currentUser.role === "admin";
+		const enrollments = userSession.enrollments ?? [];
+		const enrollmentByCourseId = new Map(
+			enrollments.map((enrollment) => [enrollment.course.id, enrollment]),
+		);
+		const useEnrollments = !isAdmin && enrollments.length > 0;
+		const courseDocs = await payload
+			.find({
+				collection: "courses",
+				where: useEnrollments
+					? { id: { in: enrollments.map((e) => e.course.id) } }
+					: { status: { equals: "published" } },
+				sort: "-updatedAt",
+				limit: 6,
+				depth: 1,
+				overrideAccess: true,
+				req: payloadRequest,
+				select: {
+					title: true,
+					slug: true,
+					status: true,
+					category: true,
+					recurringSchedules: true,
+					specificDates: true,
+					updatedAt: true,
+				},
+			})
+			.then((result) => result.docs)
+			.catch(() => []);
 
-		console.log(recentCourses.length);
+		const NAMA_HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+		const recentCourses = courseDocs.map((course) => {
+			const enrollment = enrollmentByCourseId.get(course.id);
+			const jadwal = course.recurringSchedules?.[0];
+			const hari = (jadwal?.daysOfWeek ?? [])
+				.map((d) => NAMA_HARI[d.day ?? -1])
+				.filter(Boolean)
+				.join(" • ");
+			return {
+				id: course.id,
+				title: course.title,
+				shortcode: course.slug,
+				slug: course.slug,
+				category:
+					course.category && typeof course.category === "object"
+						? course.category.name
+						: null,
+				status: enrollment?.status ?? "active",
+				role: enrollment?.role ?? "student",
+				completionPercentage:
+					enrollment?.status === "completed" ? 100 : 0,
+				thumbnailUrl: null as string | null,
+				schedule:
+					hari && jadwal
+						? `${hari}, ${jadwal.startTime} - ${jadwal.endTime}`
+						: null,
+				startDate: jadwal?.startDate ?? null,
+				endDate: jadwal?.endDate ?? null,
+			};
+		});
 
 		const recentNotes = await tryFindNotesByUser({
 			payload,
@@ -258,40 +226,61 @@ export const loader = createRouteLoaderWithParams(
 				});
 			});
 
-		// Mock today's course meetings
-		const todaysCourseMeetings = [
-			{
-				id: 1,
-				shortcode: "COMP 301 FA 2025",
-				title: "Information Security",
-				startTime: "10:00 AM",
-				endTime: "12:00 PM",
-				courseId: 1,
-			},
-			{
-				id: 2,
-				shortcode: "COMP 330 FA 2025",
-				title: "Functional Programming",
-				startTime: "9:00 AM",
-				endTime: "10:00 AM",
-				courseId: 3,
-			},
-		].concat(
-			userSession.enrollments.map((enrollment, index) => {
-				return {
-					id: index + 2,
-					shortcode: enrollment.course.slug,
-					title: enrollment.course.title,
-					startTime:
-						enrollment.course.recurringSchedules?.[0]?.startTime ?? "00:00 AM",
-					endTime:
-						enrollment.course.recurringSchedules?.[0]?.endTime ?? "00:00 AM",
-					courseId: enrollment.course.id,
-				};
-			}),
-		);
+		// Jadwal hari ini dari jadwal kursus asli yang diikuti/diajar
+		// (atau kursus terbit untuk admin): jadwal berulang yang
+		// harinya cocok hari ini + tanggal khusus hari ini.
+		const hariIni = new Date().getDay();
+		const tanggalHariIni = dayjs().format("YYYY-MM-DD");
+		const todaysCourseMeetings = courseDocs.flatMap((course) => {
+			const pertemuan: Array<{
+				id: string;
+				shortcode: string;
+				title: string;
+				startTime: string;
+				endTime: string;
+				courseId: number;
+			}> = [];
+			for (const jadwal of course.recurringSchedules ?? []) {
+				const cocok = (jadwal.daysOfWeek ?? []).some(
+					(d) => d.day === hariIni,
+				);
+				const dalamRentang =
+					(!jadwal.startDate ||
+						dayjs(jadwal.startDate).format("YYYY-MM-DD") <= tanggalHariIni) &&
+					(!jadwal.endDate ||
+						dayjs(jadwal.endDate).format("YYYY-MM-DD") >= tanggalHariIni);
+				if (cocok && dalamRentang) {
+					pertemuan.push({
+						id: `${course.id}-berulang-${jadwal.startTime}`,
+						shortcode: course.slug,
+						title: course.title,
+						startTime: jadwal.startTime,
+						endTime: jadwal.endTime,
+						courseId: course.id,
+					});
+				}
+			}
+			for (const tanggal of course.specificDates ?? []) {
+				if (
+					tanggal.date &&
+					dayjs(tanggal.date).format("YYYY-MM-DD") === tanggalHariIni
+				) {
+					pertemuan.push({
+						id: `${course.id}-khusus-${tanggal.startTime}`,
+						shortcode: course.slug,
+						title: course.title,
+						startTime: tanggal.startTime,
+						endTime: tanggal.endTime,
+						courseId: course.id,
+					});
+				}
+			}
+			return pertemuan;
+		});
 
-		// Mock today's due items
+		// Tenggat tugas/kuis/diskusi tidak punya sumber tanggal yang
+		// jelas di skema saat ini, jadi tidak ditampilkan daripada
+		// menampilkan data karangan.
 		const todaysDueItems: Array<{
 			id: number;
 			title: string;
@@ -299,530 +288,7 @@ export const loader = createRouteLoaderWithParams(
 			dueDate: string;
 			courseTitle: string;
 			courseId: number;
-		}> = [
-			{
-				id: 1,
-				title: "Databases CW1",
-				type: "assignment" as const,
-				dueDate: dayjs().hour(10).minute(0).toISOString(),
-				courseTitle: "Databases",
-				courseId: 2,
-			},
-			{
-				id: 2,
-				title: "Functional Programming CW2",
-				type: "assignment" as const,
-				dueDate: dayjs().hour(16).minute(0).toISOString(),
-				courseTitle: "Functional Programming",
-				courseId: 3,
-			},
-			{
-				id: 3,
-				title: "Week 1: Object Oriented vs Functional Programming",
-				type: "discussion" as const,
-				dueDate: dayjs().hour(23).minute(59).toISOString(),
-				courseTitle: "Functional Programming",
-				courseId: 3,
-			},
-		];
-
-		// Mock program data
-		const mockProgram = {
-			id: 1,
-			name: "Bachelor in Business Administration",
-			description: "Comprehensive business administration program",
-			totalCredits: 120,
-			completedCredits: 60,
-		};
-
-		// Mock curriculum map data with prerequisites - organized by semester
-		const mockCurriculumCourses = [
-			// Year 1 - Fall (Semester 1)
-			{
-				id: 1,
-				code: "COMP 101",
-				title: "Intro to Computer Science",
-				status: "completed" as const,
-				semester: 1,
-				prerequisites: [],
-				credits: 3,
-				isCompulsory: true,
-				section: "A",
-				shortcode: "COMP 101 A FA 2023",
-			},
-			{
-				id: 2,
-				code: "COMP 110",
-				title: "Programming Fundamentals",
-				status: "completed" as const,
-				semester: 1,
-				prerequisites: [],
-				credits: 4,
-				isCompulsory: true,
-				section: "B",
-				shortcode: "COMP 110 B FA 2023",
-			},
-			{
-				id: 3,
-				code: "MATH 140",
-				title: "Mathematics for CS",
-				status: "completed" as const,
-				semester: 1,
-				prerequisites: [],
-				credits: 3,
-				isCompulsory: true,
-				section: "A",
-				shortcode: "MATH 140 A FA 2023",
-			},
-			{
-				id: 4,
-				code: "COMM 150",
-				title: "Business Communication",
-				status: "completed" as const,
-				semester: 1,
-				prerequisites: [],
-				credits: 3,
-				isCompulsory: true,
-				section: "A",
-				shortcode: "COMM 150 A FA 2023",
-			},
-			{
-				id: 5,
-				code: "ECON 101",
-				title: "Economics Principles",
-				status: "completed" as const,
-				semester: 1,
-				prerequisites: [],
-				credits: 3,
-				isCompulsory: true,
-				section: "A",
-				shortcode: "ECON 101 A FA 2023",
-			},
-
-			// Year 1 - Spring (Semester 2)
-			{
-				id: 6,
-				code: "COMP 210",
-				title: "Data Structures",
-				status: "completed" as const,
-				semester: 2,
-				prerequisites: [2],
-				credits: 4,
-				isCompulsory: true,
-				section: "A",
-				shortcode: "COMP 210 A SP 2024",
-			},
-			{
-				id: 7,
-				code: "MATH 250",
-				title: "Discrete Mathematics",
-				status: "completed" as const,
-				semester: 2,
-				prerequisites: [3],
-				credits: 3,
-				isCompulsory: true,
-				section: "A",
-				shortcode: "MATH 250 A SP 2024",
-			},
-			{
-				id: 8,
-				code: "ACCT 201",
-				title: "Accounting Fundamentals",
-				status: "completed" as const,
-				semester: 2,
-				prerequisites: [5],
-				credits: 3,
-				isCompulsory: true,
-				section: "B",
-				shortcode: "ACCT 201 B SP 2024",
-			},
-			{
-				id: 9,
-				code: "STAT 260",
-				title: "Statistics for Business",
-				status: "completed" as const,
-				semester: 2,
-				prerequisites: [3],
-				credits: 4,
-				isCompulsory: true,
-				section: "A",
-				shortcode: "STAT 260 A SP 2024",
-			},
-			{
-				id: 10,
-				code: "COMP 180",
-				title: "Web Development",
-				status: "completed" as const,
-				semester: 2,
-				prerequisites: [2],
-				credits: 3,
-				isCompulsory: true,
-				section: "A",
-				shortcode: "COMP 180 A SP 2024",
-			},
-
-			// Year 2 - Fall (Semester 3)
-			{
-				id: 11,
-				code: "COMP 310",
-				title: "Algorithms",
-				status: "completed" as const,
-				semester: 3,
-				prerequisites: [6],
-				credits: 4,
-				isCompulsory: true,
-				section: "A",
-				shortcode: "COMP 310 A FA 2024",
-			},
-			{
-				id: 12,
-				code: "COMP 320",
-				title: "Database Systems",
-				status: "in progress" as const,
-				semester: 3,
-				prerequisites: [6],
-				credits: 4,
-				isCompulsory: true,
-				section: "B",
-				shortcode: "COMP 320 B FA 2025",
-			},
-			{
-				id: 13,
-				code: "FINC 301",
-				title: "Financial Management",
-				status: "in progress" as const,
-				semester: 3,
-				prerequisites: [8],
-				credits: 3,
-				isCompulsory: true,
-				section: "A",
-				shortcode: "FINC 301 A FA 2025",
-			},
-			{
-				id: 14,
-				code: "MKTG 301",
-				title: "Marketing Principles",
-				status: "in progress" as const,
-				semester: 3,
-				prerequisites: [5],
-				credits: 3,
-				isCompulsory: true,
-				section: "A",
-				shortcode: "MKTG 301 A FA 2025",
-			},
-			{
-				id: 15,
-				code: "COMP 330",
-				title: "Operating Systems",
-				status: "in progress" as const,
-				semester: 3,
-				prerequisites: [6],
-				credits: 3,
-				isCompulsory: true,
-				section: "C",
-				shortcode: "COMP 330 C FA 2025",
-			},
-
-			// Year 2 - Spring (Semester 4)
-			{
-				id: 16,
-				code: "COMP 340",
-				title: "Software Engineering",
-				status: "future" as const,
-				semester: 4,
-				prerequisites: [11],
-				credits: 4,
-				isCompulsory: true,
-			},
-			{
-				id: 17,
-				code: "COMP 350",
-				title: "Computer Networks",
-				status: "future" as const,
-				semester: 4,
-				prerequisites: [15],
-				credits: 3,
-				isCompulsory: true,
-			},
-			{
-				id: 18,
-				code: "MGMT 360",
-				title: "Business Analytics",
-				status: "future" as const,
-				semester: 4,
-				prerequisites: [9, 12],
-				credits: 3,
-				isCompulsory: true,
-			},
-			{
-				id: 19,
-				code: "MKTG 370",
-				title: "Digital Marketing",
-				status: "future" as const,
-				semester: 4,
-				prerequisites: [14],
-				credits: 3,
-				isCompulsory: true,
-			},
-			{
-				id: 20,
-				code: "COMP 280",
-				title: "Human-Computer Interaction",
-				status: "future" as const,
-				semester: 4,
-				prerequisites: [10],
-				credits: 3,
-				isCompulsory: true,
-			},
-
-			// Year 3 - Fall (Semester 5)
-			{
-				id: 21,
-				code: "COMP 410",
-				title: "Information Security",
-				status: "future" as const,
-				semester: 5,
-				prerequisites: [17],
-				credits: 3,
-				isCompulsory: true,
-			},
-			{
-				id: 22,
-				code: "COMP 420",
-				title: "Machine Learning",
-				status: "future" as const,
-				semester: 5,
-				prerequisites: [11, 9],
-				credits: 4,
-				isCompulsory: true,
-			},
-			{
-				id: 23,
-				code: "COMP 430",
-				title: "Cloud Computing",
-				status: "future" as const,
-				semester: 5,
-				prerequisites: [17],
-				credits: 3,
-				isCompulsory: false,
-			},
-			{
-				id: 24,
-				code: "MGMT 401",
-				title: "Strategic Management",
-				status: "future" as const,
-				semester: 5,
-				prerequisites: [13],
-				credits: 3,
-				isCompulsory: true,
-			},
-			{
-				id: 25,
-				code: "MGMT 410",
-				title: "Entrepreneurship",
-				status: "future" as const,
-				semester: 5,
-				prerequisites: [13, 14],
-				credits: 3,
-				isCompulsory: false,
-			},
-			{
-				id: 26,
-				code: "COMP 380",
-				title: "Mobile App Development",
-				status: "future" as const,
-				semester: 5,
-				prerequisites: [16],
-				credits: 3,
-				isCompulsory: false,
-			},
-
-			// Year 3 - Spring (Semester 6)
-			{
-				id: 27,
-				code: "COMP 450",
-				title: "Cybersecurity",
-				status: "future" as const,
-				semester: 6,
-				prerequisites: [21],
-				credits: 3,
-				isCompulsory: true,
-			},
-			{
-				id: 28,
-				code: "COMP 460",
-				title: "Deep Learning",
-				status: "future" as const,
-				semester: 6,
-				prerequisites: [22],
-				credits: 4,
-				isCompulsory: false,
-			},
-			{
-				id: 29,
-				code: "COMP 470",
-				title: "Distributed Systems",
-				status: "future" as const,
-				semester: 6,
-				prerequisites: [23],
-				credits: 3,
-				isCompulsory: false,
-			},
-			{
-				id: 30,
-				code: "MGMT 470",
-				title: "E-Commerce Systems",
-				status: "future" as const,
-				semester: 6,
-				prerequisites: [18, 19],
-				credits: 3,
-				isCompulsory: true,
-			},
-			{
-				id: 31,
-				code: "MGMT 420",
-				title: "Project Management",
-				status: "future" as const,
-				semester: 6,
-				prerequisites: [16],
-				credits: 3,
-				isCompulsory: true,
-			},
-			{
-				id: 32,
-				code: "COMP 385",
-				title: "UX Design",
-				status: "future" as const,
-				semester: 6,
-				prerequisites: [20],
-				credits: 3,
-				isCompulsory: false,
-			},
-
-			// Year 4 - Fall (Semester 7)
-			{
-				id: 33,
-				code: "COMP 510",
-				title: "Blockchain Technology",
-				status: "future" as const,
-				semester: 7,
-				prerequisites: [27, 29],
-				credits: 3,
-				isCompulsory: false,
-			},
-			{
-				id: 34,
-				code: "COMP 520",
-				title: "Natural Language Processing",
-				status: "future" as const,
-				semester: 7,
-				prerequisites: [28],
-				credits: 4,
-				isCompulsory: false,
-			},
-			{
-				id: 35,
-				code: "COMP 530",
-				title: "Big Data Analytics",
-				status: "future" as const,
-				semester: 7,
-				prerequisites: [18, 23],
-				credits: 4,
-				isCompulsory: true,
-			},
-			{
-				id: 36,
-				code: "MGMT 501",
-				title: "Business Intelligence",
-				status: "future" as const,
-				semester: 7,
-				prerequisites: [18, 24],
-				credits: 3,
-				isCompulsory: true,
-			},
-			{
-				id: 37,
-				code: "MGMT 510",
-				title: "Innovation Management",
-				status: "future" as const,
-				semester: 7,
-				prerequisites: [25],
-				credits: 3,
-				isCompulsory: false,
-			},
-			{
-				id: 38,
-				code: "COMP 480",
-				title: "Advanced Web Technologies",
-				status: "future" as const,
-				semester: 7,
-				prerequisites: [26],
-				credits: 3,
-				isCompulsory: false,
-			},
-
-			// Year 4 - Spring (Semester 8)
-			{
-				id: 39,
-				code: "COMP 550",
-				title: "IoT Systems",
-				status: "future" as const,
-				semester: 8,
-				prerequisites: [33],
-				credits: 3,
-				isCompulsory: false,
-			},
-			{
-				id: 40,
-				code: "COMP 560",
-				title: "Computer Vision",
-				status: "future" as const,
-				semester: 8,
-				prerequisites: [34],
-				credits: 4,
-				isCompulsory: false,
-			},
-			{
-				id: 41,
-				code: "COMP 590",
-				title: "Data Science Capstone",
-				status: "future" as const,
-				semester: 8,
-				prerequisites: [35],
-				credits: 3,
-				isCompulsory: true,
-			},
-			{
-				id: 42,
-				code: "MGMT 590",
-				title: "Business Strategy Capstone",
-				status: "future" as const,
-				semester: 8,
-				prerequisites: [36, 37],
-				credits: 3,
-				isCompulsory: true,
-			},
-			{
-				id: 43,
-				code: "COMP 595",
-				title: "Software Engineering Capstone",
-				status: "future" as const,
-				semester: 8,
-				prerequisites: [31, 38],
-				credits: 3,
-				isCompulsory: true,
-			},
-			{
-				id: 44,
-				code: "RSRH 401",
-				title: "Research Methods",
-				status: "future" as const,
-				semester: 8,
-				prerequisites: [9],
-				credits: 3,
-				isCompulsory: true,
-			},
-		];
+		}> = [];
 
 		return {
 			isAuthenticated: true as const,
@@ -830,8 +296,6 @@ export const loader = createRouteLoaderWithParams(
 				firstName: currentUser.firstName ?? "",
 				lastName: currentUser.lastName ?? "",
 			},
-			program: mockProgram,
-			curriculumCourses: mockCurriculumCourses,
 			recentCourses,
 			recentNotes,
 			todaysCourseMeetings,
@@ -851,13 +315,10 @@ function AuthenticatedDashboard({
 		{ isAuthenticated: false }
 	>;
 }) {
-	const [showCurriculumMap, setShowCurriculumMap] = useState(false);
 	const { colorScheme } = useMantineColorScheme();
 
 	const {
 		user,
-		program,
-		curriculumCourses,
 		recentCourses,
 		recentNotes,
 		todaysCourseMeetings,
@@ -897,11 +358,11 @@ function AuthenticatedDashboard({
 			data: meeting,
 			startTime: dayjs(
 				`${dayjs().format("YYYY-MM-DD")} ${meeting.startTime}`,
-				"YYYY-MM-DD h:mm A",
+				"YYYY-MM-DD HH:mm",
 			),
 			endTime: dayjs(
 				`${dayjs().format("YYYY-MM-DD")} ${meeting.endTime}`,
-				"YYYY-MM-DD h:mm A",
+				"YYYY-MM-DD HH:mm",
 			),
 		})),
 		...todaysDueItems.map((item) => ({
@@ -929,81 +390,6 @@ function AuthenticatedDashboard({
 					timeZone={timeZone}
 					neonClassNames={neonClassNames}
 				/>
-
-				{/* Program Card with Expandable Curriculum Map */}
-				<Paper withBorder shadow="sm" p="lg" radius="md">
-					<Stack gap="md">
-						<Group justify="space-between" align="center">
-							<Group>
-								<ThemeIcon size="xl" radius="md" variant="light" color="blue">
-									<IconSchool size={28} />
-								</ThemeIcon>
-								<Stack gap={4}>
-									<Text size="sm" c="dimmed">
-										Program Saat Ini
-									</Text>
-									<Title order={3}>{program.name}</Title>
-									<Text size="sm" c="dimmed">
-										{program.description}
-									</Text>
-								</Stack>
-							</Group>
-							<Button
-								variant="transparent"
-								leftSection={<IconMap2 size={16} />}
-								rightSection={
-									showCurriculumMap ? (
-										<IconChevronUp size={16} />
-									) : (
-										<IconChevronDown size={16} />
-									)
-								}
-								onClick={() => setShowCurriculumMap(!showCurriculumMap)}
-							>
-								{showCurriculumMap ? "Sembunyikan" : "Tampilkan"} Peta Kurikulum
-							</Button>
-						</Group>
-
-						{/* Credit Progress */}
-						<Stack gap="xs">
-							<Group justify="space-between">
-								<Text size="sm" fw={500}>
-									{program.completedCredits} dari {program.totalCredits} kredit
-									selesai
-								</Text>
-								<Text size="sm" c="dimmed">
-									{program.totalCredits - program.completedCredits} tersisa
-								</Text>
-							</Group>
-							<Progress
-								value={(program.completedCredits / program.totalCredits) * 100}
-								size="lg"
-								radius="xl"
-								color="blue"
-							/>
-						</Stack>
-
-						{/* Collapsible Curriculum Map */}
-						{curriculumCourses.length > 0 && (
-							<Collapse in={showCurriculumMap}>
-								<Stack gap="md" pt="md">
-									<Group justify="space-between">
-										<Title order={4}>Peta Kurikulum</Title>
-										<Text size="sm" c="dimmed">
-											Pantau kemajuan program Anda
-										</Text>
-									</Group>
-									<ReactFlowProvider>
-										<CurriculumMap
-											courses={curriculumCourses}
-											isVisible={showCurriculumMap}
-										/>
-									</ReactFlowProvider>
-								</Stack>
-							</Collapse>
-						)}
-					</Stack>
-				</Paper>
 
 				<Grid>
 					{/* Recent Courses */}
@@ -1138,7 +524,7 @@ function AuthenticatedDashboard({
 								<Paper withBorder p="xl" radius="md">
 									<Stack align="center" gap="md">
 										<IconBooks size={48} color="var(--mantine-color-dimmed)" />
-										<Text c="dimmed">Belum terdaftar di kursus mana pun</Text>
+										<Text c="dimmed">Belum ada kursus yang bisa ditampilkan. Jelajahi katalog kursus atau buat kursus baru.</Text>
 										<Button component={Link} to={href("/course")}>
 											Jelajahi Kursus
 										</Button>

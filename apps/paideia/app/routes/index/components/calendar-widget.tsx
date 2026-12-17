@@ -111,7 +111,7 @@ export function CalendarWidget({
 											{dueItem.courseTitle}
 										</Text>
 										<Text size="xs" c="dimmed">
-											Tenggat: {dayjs(dueItem.dueDate).format("h:mm A")}
+											Tenggat: {dayjs(dueItem.dueDate).format("HH:mm")}
 										</Text>
 									</Stack>
 								</Paper>

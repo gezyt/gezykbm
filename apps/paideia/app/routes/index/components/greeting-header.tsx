@@ -2,6 +2,7 @@ import { Button, Group, Stack, Text, Title } from "@mantine/core";
 import { Clock } from "@gfazioli/mantine-clock";
 import { IconBooks, IconSchool } from "@tabler/icons-react";
 import dayjs from "dayjs";
+import "dayjs/locale/id";
 import { Link, href } from "react-router";
 
 interface GreetingHeaderProps {
@@ -30,7 +31,7 @@ export function GreetingHeader({
 						{greeting}, {userName}!
 					</Title>
 					<Text c="dimmed" size="lg">
-						Hari ini {dayjs().format("dddd, MMMM D, YYYY")}
+						Hari ini {dayjs().locale("id").format("dddd, D MMMM YYYY")}
 					</Text>
 					<Text size="xs" c="dimmed">
 						Zona waktu: {timeZone || "Tidak terdeteksi"}
