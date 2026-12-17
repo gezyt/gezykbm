@@ -127,9 +127,9 @@ function DiscussionStudentSubmissionRow({
 			</Table.Td>
 			<Table.Td>
 				{latestSubmission?.publishedAt
-					? new Date(latestSubmission.publishedAt).toLocaleString()
+					? new Date(latestSubmission.publishedAt).toLocaleString("id-ID")
 					: latestSubmission?.createdAt
-						? new Date(latestSubmission.createdAt).toLocaleString()
+						? new Date(latestSubmission.createdAt).toLocaleString("id-ID")
 						: "-"}
 			</Table.Td>
 			<Table.Td>

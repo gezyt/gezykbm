@@ -105,19 +105,19 @@ export function AssignmentSubmissionItem({
 					<Group gap="xs">
 						{submission.startedAt && (
 							<Text size="xs" c="dimmed">
-								Dimulai: {new Date(submission.startedAt).toLocaleString()}
+								Dimulai: {new Date(submission.startedAt).toLocaleString("id-ID")}
 							</Text>
 						)}
 						{submission.submittedAt && (
 							<Text size="xs" c="dimmed">
 								{submission.startedAt ? "• " : ""}
-								Dikirim: {new Date(submission.submittedAt).toLocaleString()}
+								Dikirim: {new Date(submission.submittedAt).toLocaleString("id-ID")}
 							</Text>
 						)}
 						{submission.status === "graded" && submission.grade?.gradedAt && (
 							<Text size="xs" c="dimmed">
 								{submission.startedAt || submission.submittedAt ? "• " : ""}
-								Dinilai: {new Date(submission.grade.gradedAt).toLocaleString()}
+								Dinilai: {new Date(submission.grade.gradedAt).toLocaleString("id-ID")}
 							</Text>
 						)}
 					</Group>

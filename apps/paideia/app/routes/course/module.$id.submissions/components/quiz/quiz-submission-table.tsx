@@ -218,9 +218,9 @@ function QuizStudentSubmissionRow({
 				</Table.Td>
 				<Table.Td>
 					{latestSubmission?.submittedAt
-						? new Date(latestSubmission.submittedAt).toLocaleString()
+						? new Date(latestSubmission.submittedAt).toLocaleString("id-ID")
 						: latestSubmission?.startedAt
-							? `Dimulai: ${new Date(latestSubmission.startedAt).toLocaleString()}`
+							? `Dimulai: ${new Date(latestSubmission.startedAt).toLocaleString("id-ID")}`
 							: "-"}
 				</Table.Td>
 				<Table.Td>

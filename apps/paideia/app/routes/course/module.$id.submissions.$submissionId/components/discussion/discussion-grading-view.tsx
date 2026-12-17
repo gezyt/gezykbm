@@ -12,6 +12,7 @@ import {
 	Text,
 	Title,
 } from "@mantine/core";
+import { getPostStatusLabel } from "app/utils/course-view-utils";
 import { useForm } from "@mantine/form";
 import { useDisclosure } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
@@ -185,13 +186,13 @@ function PostContextCollapse({
 											{ancestor.publishedAt && (
 												<Text size="xs" c="dimmed">
 													Diterbitkan:{" "}
-													{new Date(ancestor.publishedAt).toLocaleString()}
+													{new Date(ancestor.publishedAt).toLocaleString("id-ID")}
 												</Text>
 											)}
 											{!ancestor.publishedAt && (
 												<Text size="xs" c="dimmed">
 													Dibuat:{" "}
-													{new Date(ancestor.createdAt).toLocaleString()}
+													{new Date(ancestor.createdAt).toLocaleString("id-ID")}
 												</Text>
 											)}
 										</Group>
@@ -429,7 +430,7 @@ export function DiscussionGradingView({
 																	}
 																	variant="light"
 																>
-																	{post.status.toUpperCase()}
+																	{getPostStatusLabel(post.status)}
 																</Badge>
 																{post.grade !== null &&
 																	post.grade !== undefined && (
@@ -468,19 +469,19 @@ export function DiscussionGradingView({
 															{post.publishedAt && (
 																<Text size="sm" c="dimmed">
 																	Diterbitkan:{" "}
-																	{new Date(post.publishedAt).toLocaleString()}
+																	{new Date(post.publishedAt).toLocaleString("id-ID")}
 																</Text>
 															)}
 															{!post.publishedAt && (
 																<Text size="sm" c="dimmed">
 																	Dibuat:{" "}
-																	{new Date(post.createdAt).toLocaleString()}
+																	{new Date(post.createdAt).toLocaleString("id-ID")}
 																</Text>
 															)}
 															{post.gradedAt && (
 																<Text size="sm" c="dimmed">
 																	• Dinilai:{" "}
-																	{new Date(post.gradedAt).toLocaleString()}
+																	{new Date(post.gradedAt).toLocaleString("id-ID")}
 																</Text>
 															)}
 														</Group>

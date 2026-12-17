@@ -117,9 +117,9 @@ export default function CourseSectionLayout({
 							}}
 						>
 							<Tabs.List>
-								<Tabs.Tab value={SectionTab.Section}>Section</Tabs.Tab>
+								<Tabs.Tab value={SectionTab.Section}>Bagian</Tabs.Tab>
 								{canSeeSettings.allowed && (
-									<Tabs.Tab value={SectionTab.Setting}>Setting</Tabs.Tab>
+									<Tabs.Tab value={SectionTab.Setting}>Pengaturan</Tabs.Tab>
 								)}
 							</Tabs.List>
 						</Tabs>

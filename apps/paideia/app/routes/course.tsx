@@ -183,7 +183,7 @@ function CourseTable({ courses, onCourseClick }: CourseTableProps) {
 													: "gray"
 									}
 								>
-									{course.enrollmentStatus}
+									{getEnrollmentStatusLabel(course.enrollmentStatus)}
 								</Badge>
 							) : (
 								<Text c="dimmed">-</Text>

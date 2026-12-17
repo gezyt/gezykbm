@@ -1,4 +1,5 @@
 import { CodeHighlight } from "@mantine/code-highlight";
+import { getTypeLabel } from "app/utils/course-view-utils";
 import {
 	ActionIcon,
 	Badge,
@@ -175,7 +176,7 @@ function GradebookItemRow({
 								16,
 							)}
 						<Badge color={getTypeColor(item.type)} size="sm">
-							{item.type}
+							{getTypeLabel(item.type)}
 						</Badge>
 					</Group>
 				</Table.Td>

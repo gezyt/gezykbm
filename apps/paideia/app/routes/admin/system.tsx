@@ -110,7 +110,7 @@ function PlatformInfoSection({
 							{platformInfo.detected ? "Terdeteksi" : "Tidak Terdeteksi"}
 						</Badge>
 						<Badge color={confidenceBadgeColorMap[platformInfo.confidence]}>
-							Keyakinan: {platformInfo.confidence}
+							Keyakinan: {platformInfo.confidence === "high" ? "Tinggi" : platformInfo.confidence === "medium" ? "Sedang" : "Rendah"}
 						</Badge>
 					</Group>
 				</Group>

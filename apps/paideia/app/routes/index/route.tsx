@@ -15,6 +15,7 @@ import {
 	Title,
 	useMantineColorScheme,
 } from "@mantine/core";
+import { getEnrollmentStatusLabel } from "app/utils/course-view-utils";
 import { ReactFlowProvider } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { Clock } from "@gfazioli/mantine-clock";
@@ -52,7 +53,10 @@ import {
 import type { Route } from "./+types/route";
 import classes from "../clock-neon-theme.module.css";
 import { tryFindNotesByUser } from "@paideia/paideia-backend";
-import { getTextContentFromHtmlServerFirstParagraph } from "app/utils/html-utils";
+import {
+	getTextContentFromHtmlServer,
+	getTextContentFromHtmlServerFirstParagraph,
+} from "app/utils/html-utils";
 import { CurriculumMap } from "./components/cirriculum-map";
 import { CalendarWidget } from "./components/calendar-widget";
 import { RecentNotesSection } from "./components/recent-notes";
@@ -109,60 +113,43 @@ export const loader = createRouteLoaderWithParams(
 		const timeZone = hints.timeZone;
 
 		if (!userSession?.isAuthenticated) {
-			// Public user - mock featured courses
-			const featuredCourses = [
-				{
-					id: 1,
-					title: "Introduction to Computer Science",
-					description:
-						"Learn the fundamentals of programming and computer science concepts",
-					slug: "cs-101",
-					category: "Computer Science",
-					thumbnailUrl: null,
-				},
-				{
-					id: 2,
-					title: "Data Structures and Algorithms",
-					description:
-						"Master essential data structures and algorithmic thinking",
-					slug: "cs-201",
-					category: "Computer Science",
-					thumbnailUrl: null,
-				},
-				{
-					id: 3,
-					title: "Web Development Fundamentals",
-					description:
-						"Build modern web applications with HTML, CSS, and JavaScript",
-					slug: "web-101",
-					category: "Web Development",
-					thumbnailUrl: null,
-				},
-				{
-					id: 4,
-					title: "Database Design",
-					description: "Learn to design and implement relational databases",
-					slug: "db-101",
-					category: "Database",
-					thumbnailUrl: null,
-				},
-				{
-					id: 5,
-					title: "Business Analytics",
-					description: "Use data to drive business decisions",
-					slug: "ba-101",
-					category: "Business",
-					thumbnailUrl: null,
-				},
-				{
-					id: 6,
-					title: "Digital Marketing",
-					description: "Master the art of marketing in the digital age",
-					slug: "dm-101",
-					category: "Marketing",
-					thumbnailUrl: null,
-				},
-			];
+			// Pengunjung publik: kursus unggulan adalah kursus asli
+			// berstatus terbit, terbaru dulu, maksimal enam. Query
+			// overrideAccess dengan field tampilan saja; kegagalan
+			// query tidak boleh menjatuhkan halaman depan.
+			const featuredCourses = await payload
+				.find({
+					collection: "courses",
+					where: { status: { equals: "published" } },
+					sort: "-createdAt",
+					limit: 6,
+					depth: 1,
+					overrideAccess: true,
+					req: payloadRequest,
+					select: {
+						title: true,
+						slug: true,
+						description: true,
+						category: true,
+					},
+				})
+				.then((result) =>
+					result.docs.map((course) => ({
+						id: course.id,
+						title: course.title,
+						description:
+							typeof course.description === "string"
+								? getTextContentFromHtmlServer(course.description)
+								: "",
+						slug: course.slug,
+						category:
+							course.category && typeof course.category === "object"
+								? course.category.name
+								: null,
+						thumbnailUrl: null,
+					})),
+				)
+				.catch(() => []);
 
 			// Registration button visibility
 			let showRegistrationButton = true;
@@ -1129,7 +1116,7 @@ function AuthenticatedDashboard({
 															: "gray"
 												}
 											>
-												{course.status}
+												{getEnrollmentStatusLabel(course.status)}
 											</Badge>
 											{course.completionPercentage > 0 && (
 												<Stack gap="xs">
@@ -1243,10 +1230,15 @@ function PublicDashboard({
 							{featuredCourses.map((course) => (
 								<Card
 									key={course.id}
+									component={Link}
+									to={href("/course/:courseId", {
+										courseId: course.id.toString(),
+									})}
 									shadow="sm"
 									padding="lg"
 									radius="md"
 									withBorder
+									style={{ cursor: "pointer", textDecoration: "none" }}
 								>
 									<Stack gap="sm">
 										<div

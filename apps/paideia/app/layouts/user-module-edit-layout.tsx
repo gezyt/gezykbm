@@ -7,6 +7,7 @@ import {
 	Text,
 	Title,
 } from "@mantine/core";
+import { getTypeLabel } from "app/utils/course-view-utils";
 import { IconInfoCircle } from "@tabler/icons-react";
 import { Outlet, useNavigate } from "react-router";
 import { globalContextKey } from "server/contexts/global-context";
@@ -114,16 +115,16 @@ export default function UserModuleEditLayout({
 										14,
 									)}
 								>
-									{module.type}
+									{getTypeLabel(module.type)}
 								</Badge>
 							</Group>
 							<Text c="dimmed" size="sm" mb="sm">
-								{module.description || "No description provided"}
+								{module.description || "Tidak ada deskripsi"}
 							</Text>
 							{accessType === "readonly" && (
 								<Alert
 									icon={<IconInfoCircle size={16} />}
-									title="Read-only Access"
+									title="Akses Hanya Baca"
 									color="yellow"
 									variant="light"
 								>
@@ -146,10 +147,10 @@ export default function UserModuleEditLayout({
 					>
 						<Tabs.List>
 							{canEdit && (
-								<Tabs.Tab value={ModuleEditTab.Setting}>Setting</Tabs.Tab>
+								<Tabs.Tab value={ModuleEditTab.Setting}>Pengaturan</Tabs.Tab>
 							)}
 							{canEdit && (
-								<Tabs.Tab value={ModuleEditTab.Access}>Access</Tabs.Tab>
+								<Tabs.Tab value={ModuleEditTab.Access}>Akses</Tabs.Tab>
 							)}
 						</Tabs.List>
 					</Tabs>

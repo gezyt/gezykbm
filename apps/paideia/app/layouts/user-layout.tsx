@@ -7,6 +7,7 @@ import {
 	Text,
 	Title,
 } from "@mantine/core";
+import { getUserRoleLabel } from "app/utils/course-view-utils";
 import { DefaultErrorBoundary } from "app/components/default-error-boundary";
 import { Outlet, useNavigate } from "react-router";
 import { globalContextKey } from "server/contexts/global-context";
@@ -78,7 +79,7 @@ export default function UserLayout({ loaderData }: Route.ComponentProps) {
 	const navigate = useNavigate();
 	const { user, pageInfo, isOwnData, canSeeModules } = loaderData;
 
-	const fullName = `${user.firstName} ${user.lastName}`.trim() || "Anonymous";
+	const fullName = `${user.firstName} ${user.lastName}`.trim() || "Anonim";
 
 	// Determine current tab based on route matches
 	const getCurrentTab = () => {
@@ -172,7 +173,7 @@ export default function UserLayout({ loaderData }: Route.ComponentProps) {
 									<Title order={2}>{fullName}</Title>
 									{user.role && (
 										<Badge variant="light" size="lg">
-											{user.role}
+											{getUserRoleLabel(user.role)}
 										</Badge>
 									)}
 								</Group>
@@ -192,13 +193,13 @@ export default function UserLayout({ loaderData }: Route.ComponentProps) {
 							}}
 						>
 							<Tabs.List>
-								<Tabs.Tab value={UserTab.Profile}>Profile</Tabs.Tab>
-								<Tabs.Tab value={UserTab.Preference}>Preference</Tabs.Tab>
+								<Tabs.Tab value={UserTab.Profile}>Profil</Tabs.Tab>
+								<Tabs.Tab value={UserTab.Preference}>Preferensi</Tabs.Tab>
 								{canSeeModules && (
-									<Tabs.Tab value={UserTab.Modules}>Modules</Tabs.Tab>
+									<Tabs.Tab value={UserTab.Modules}>Modul</Tabs.Tab>
 								)}
-								<Tabs.Tab value={UserTab.Grades}>Grades</Tabs.Tab>
-								<Tabs.Tab value={UserTab.Notes}>Notes</Tabs.Tab>
+								<Tabs.Tab value={UserTab.Grades}>Nilai</Tabs.Tab>
+								<Tabs.Tab value={UserTab.Notes}>Catatan</Tabs.Tab>
 								<Tabs.Tab value={UserTab.Media}>Media</Tabs.Tab>
 							</Tabs.List>
 						</Tabs>

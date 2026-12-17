@@ -49,6 +49,7 @@ import { ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import { NuqsAdapter } from "nuqs/adapters/react-router/v7";
 import { useEffect } from "react";
+import { readThemeCookie } from "app/utils/theme-cookie";
 import { useRevalidator } from "react-router";
 import { enrolmentContextKey } from "server/contexts/enrolment-context";
 import {
@@ -441,7 +442,7 @@ export const middleware = [
 	},
 ] satisfies Route.MiddlewareFunction[];
 
-export async function loader({ context }: Route.LoaderArgs) {
+export async function loader({ context, request }: Route.LoaderArgs) {
 	const {
 		environment,
 		payload,
@@ -464,10 +465,12 @@ export async function loader({ context }: Route.LoaderArgs) {
 		throw new InternalServerErrorResponse("Failed to get user count");
 	});
 
-	// Get current user's theme and direction preference
+	// Tema: pilihan ikon header (cookie) menang, selain itu tema
+	// akun pengguna login, selain itu terang.
 	const currentUser =
 		userSession?.effectiveUser || userSession?.authenticatedUser;
-	const theme = currentUser?.theme ?? "light";
+	const theme =
+		readThemeCookie(request.headers) ?? currentUser?.theme ?? "light";
 	const direction = currentUser?.direction ?? "ltr";
 
 	// Get theme settings from appearance settings

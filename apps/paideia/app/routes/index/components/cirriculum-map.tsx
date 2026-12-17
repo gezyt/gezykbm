@@ -1,4 +1,5 @@
 import { Badge, Box, Group, Stack, Text, Tooltip } from "@mantine/core";
+import { getSectionStatusLabel } from "app/utils/course-view-utils";
 import {
 	Background,
 	Controls,
@@ -221,7 +222,7 @@ export function CurriculumMap({
 														: "gray"
 											}
 										>
-											{course.status}
+											{getSectionStatusLabel(course.status)}
 										</Badge>
 										{!course.isCompulsory && (
 											<Badge size="xs" color="violet" variant="light">

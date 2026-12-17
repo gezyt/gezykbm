@@ -12,6 +12,7 @@ import {
 	Text,
 	Title,
 } from "@mantine/core";
+import { getSubmissionStatusLabel } from "app/utils/course-view-utils";
 import { IconChevronDown, IconChevronUp } from "@tabler/icons-react";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -121,14 +122,14 @@ export function AssignmentGradingView({
 											}
 											variant="light"
 										>
-											{submission.status}
+											{getSubmissionStatusLabel(submission.status)}
 										</Badge>
 									</Group>
 								</Group>
 								<Text size="sm" c="dimmed">
 									Dikirim:{" "}
 									{submission.submittedAt
-										? new Date(submission.submittedAt).toLocaleString()
+										? new Date(submission.submittedAt).toLocaleString("id-ID")
 										: "N/A"}
 								</Text>
 							</Stack>

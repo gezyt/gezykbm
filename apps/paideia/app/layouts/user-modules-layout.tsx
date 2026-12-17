@@ -117,7 +117,7 @@ function ModuleSearchInput({ search }: ModuleSearchInputProps) {
 
 	return (
 		<TextInput
-			placeholder="Search modules by title or type..."
+			placeholder="Cari modul berdasarkan judul atau jenis..."
 			leftSection={<IconSearch size={16} />}
 			value={input}
 			onChange={(e) => {
@@ -164,7 +164,7 @@ export default function UserModulesLayout({
 						<Box p="md">
 							<Paper withBorder shadow="sm" p="md" radius="md">
 								<Group justify="space-between" mb="md">
-									<Title order={3}>Activity Modules</Title>
+									<Title order={3}>Modul Aktivitas</Title>
 									{canCreateModules && (
 										<ActionIcon
 											component={Link}
@@ -172,7 +172,7 @@ export default function UserModulesLayout({
 											variant="filled"
 											color="blue"
 											size="lg"
-											aria-label="Create new module"
+											aria-label="Buat modul baru"
 										>
 											<IconPlus size={18} />
 										</ActionIcon>
@@ -220,7 +220,7 @@ export default function UserModulesLayout({
 																size="sm"
 																variant="subtle"
 																color="blue"
-																aria-label="Edit module"
+																aria-label="Ubah modul"
 															>
 																<IconEdit size={14} />
 															</ActionIcon>

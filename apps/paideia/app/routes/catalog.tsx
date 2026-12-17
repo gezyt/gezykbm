@@ -10,6 +10,7 @@ import {
 	Text,
 	Title,
 } from "@mantine/core";
+import { getSectionStatusLabel } from "app/utils/course-view-utils";
 import {
 	IconBook,
 	IconCalendar,
@@ -375,7 +376,7 @@ export default function CatalogPage({ loaderData }: Route.ComponentProps) {
 																	: "grape"
 													}
 												>
-													{section.status}
+													{getSectionStatusLabel(section.status)}
 												</Badge>
 											</Group>
 

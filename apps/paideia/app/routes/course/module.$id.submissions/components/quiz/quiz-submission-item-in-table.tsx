@@ -107,13 +107,13 @@ export function QuizSubmissionItemInTable({
 				<Group gap="sm">
 					{submission.startedAt && (
 						<Text size="sm" c="dimmed">
-							Dimulai: {new Date(submission.startedAt).toLocaleString()}
+							Dimulai: {new Date(submission.startedAt).toLocaleString("id-ID")}
 						</Text>
 					)}
 					{submission.submittedAt && (
 						<Text size="sm" c="dimmed">
 							{submission.startedAt ? "• " : ""}
-							Dikirim: {new Date(submission.submittedAt).toLocaleString()}
+							Dikirim: {new Date(submission.submittedAt).toLocaleString("id-ID")}
 						</Text>
 					)}
 					{submission.timeSpent && (

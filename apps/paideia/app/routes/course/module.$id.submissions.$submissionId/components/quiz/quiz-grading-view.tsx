@@ -12,6 +12,7 @@ import {
 	Text,
 	Title,
 } from "@mantine/core";
+import { getSubmissionStatusLabel } from "app/utils/course-view-utils";
 import { useForm } from "@mantine/form";
 import { notifications } from "@mantine/notifications";
 import { useEffectEvent } from "react";
@@ -167,14 +168,14 @@ export function QuizGradingView({
 											}
 											variant="light"
 										>
-											{submission.status}
+											{getSubmissionStatusLabel(submission.status)}
 										</Badge>
 									</Group>
 								</Group>
 								<Text size="sm" c="dimmed">
 									Dikirim:{" "}
 									{submission.submittedAt
-										? new Date(submission.submittedAt).toLocaleString()
+										? new Date(submission.submittedAt).toLocaleString("id-ID")
 										: "N/A"}
 								</Text>
 								{submission.timeSpent && (

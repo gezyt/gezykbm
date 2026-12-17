@@ -121,9 +121,9 @@ export default function CourseGradesLayout({
 				}}
 			>
 				<Tabs.List>
-					<Tabs.Tab value={GradesTab.Report}>Grader Report</Tabs.Tab>
-					<Tabs.Tab value={GradesTab.Setup}>Gradebook Setup</Tabs.Tab>
-					<Tabs.Tab value={GradesTab.SingleView}>Single View</Tabs.Tab>
+					<Tabs.Tab value={GradesTab.Report}>Laporan Penilai</Tabs.Tab>
+					<Tabs.Tab value={GradesTab.Setup}>Pengaturan Buku Nilai</Tabs.Tab>
+					<Tabs.Tab value={GradesTab.SingleView}>Tampilan Tunggal</Tabs.Tab>
 				</Tabs.List>
 			</Tabs>
 

@@ -170,10 +170,10 @@ export function getDiscussionGradingStatusLabel(
 ): string {
 	switch (status) {
 		case "graded":
-			return "Graded";
+			return "Sudah Dinilai";
 		case "partially-graded":
-			return "Partially Graded";
+			return "Sebagian Dinilai";
 		case "not-graded":
-			return "Not Graded";
+			return "Belum Dinilai";
 	}
 }

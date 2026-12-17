@@ -21,28 +21,32 @@ export const getStatusBadgeColor = (status: Course["status"]) => {
 export const getStatusLabel = (status: Course["status"]) => {
 	switch (status) {
 		case "published":
-			return "Published";
+			return "Diterbitkan";
 		case "draft":
-			return "Draft";
+			return "Draf";
 		case "archived":
-			return "Archived";
+			return "Diarsipkan";
 		default:
 			return status;
 	}
 };
 
-export const getTypeLabel = (type: ActivityModule["type"]) => {
+export const getTypeLabel = (type: ActivityModule["type"] | string) => {
 	switch (type) {
 		case "page":
-			return "Page";
+			return "Halaman";
 		case "whiteboard":
 			return "Whiteboard";
 		case "assignment":
-			return "Assignment";
+			return "Tugas";
 		case "quiz":
-			return "Quiz";
+			return "Kuis";
 		case "discussion":
-			return "Discussion";
+			return "Diskusi";
+		case "file":
+			return "Berkas";
+		case "category":
+			return "Kategori";
 		default:
 			return type;
 	}
@@ -66,13 +70,13 @@ export const getEnrolmentRoleBadgeColor = (role: Enrollment["role"]) => {
 export const getRoleLabel = (role: Enrollment["role"]) => {
 	switch (role) {
 		case "student":
-			return "Student";
+			return "Siswa";
 		case "teacher":
-			return "Teacher";
+			return "Guru";
 		case "ta":
-			return "Teaching Assistant";
+			return "Asisten Pengajar";
 		case "manager":
-			return "Manager";
+			return "Pengelola";
 		default:
 			return role;
 	}
@@ -96,13 +100,13 @@ export const getEnrollmentStatusBadgeColor = (status: Enrollment["status"]) => {
 export const getEnrollmentStatusLabel = (status: Enrollment["status"]) => {
 	switch (status) {
 		case "active":
-			return "Active";
+			return "Aktif";
 		case "inactive":
-			return "Inactive";
+			return "Tidak Aktif";
 		case "completed":
-			return "Completed";
+			return "Selesai";
 		case "dropped":
-			return "Dropped";
+			return "Berhenti";
 		default:
 			return status;
 	}
@@ -126,11 +130,86 @@ export const getUserRoleLabel = (role: User["role"]) => {
 		case "admin":
 			return "Admin";
 		case "content-manager":
-			return "Content Manager";
+			return "Pengelola Konten";
 		case "analytics-viewer":
-			return "Analytics Viewer";
+			return "Pelihat Analitik";
+		case "instructor":
+			return "Guru";
+		case "student":
+			return "Siswa";
 		default:
-			return "User";
+			return "Pengguna";
+	}
+};
+
+// Label Bahasa Indonesia untuk nilai enum yang ditampilkan langsung.
+// Nilai enum yang disimpan/dibandingkan logika tidak berubah.
+export const getSubmissionStatusLabel = (status: string) => {
+	switch (status) {
+		case "draft":
+			return "Draf";
+		case "submitted":
+			return "Terkumpul";
+		case "in_progress":
+			return "Sedang Dikerjakan";
+		case "completed":
+			return "Selesai";
+		case "graded":
+			return "Sudah Dinilai";
+		case "returned":
+			return "Dikembalikan";
+		default:
+			return status;
+	}
+};
+
+export const getPostStatusLabel = (status: string) => {
+	switch (status) {
+		case "draft":
+			return "DRAF";
+		case "published":
+			return "DITERBITKAN";
+		case "hidden":
+			return "DISEMBUNYIKAN";
+		case "deleted":
+			return "DIHAPUS";
+		default:
+			return status.toUpperCase();
+	}
+};
+
+export const getSectionStatusLabel = (status: string) => {
+	switch (status) {
+		case "open":
+			return "Terbuka";
+		case "in progress":
+		case "in_progress":
+			return "Berlangsung";
+		case "completed":
+			return "Selesai";
+		case "closed":
+			return "Tertutup";
+		case "future":
+			return "Mendatang";
+		default:
+			return status;
+	}
+};
+
+export const getDueItemTypeLabel = (type: string) => {
+	switch (type) {
+		case "assignment":
+			return "Tugas";
+		case "quiz":
+			return "Kuis";
+		case "discussion":
+			return "Diskusi";
+		case "file":
+			return "Berkas";
+		case "category":
+			return "Kategori";
+		default:
+			return type;
 	}
 };
 
@@ -149,7 +228,7 @@ export const formatSchedule = (course: {
 	}> | null;
 }) => {
 	const parts: string[] = [];
-	const DAY_ABBREVS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+	const DAY_ABBREVS = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
 
 	if (course.recurringSchedules && course.recurringSchedules.length > 0) {
 		for (const schedule of course.recurringSchedules) {
@@ -166,12 +245,14 @@ export const formatSchedule = (course: {
 	if (course.specificDates && course.specificDates.length > 0) {
 		for (const date of course.specificDates) {
 			if (date.date) {
-				const dateStr = dayjs(date.date).format("MMM D");
+				const BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+			const d = dayjs(date.date);
+			const dateStr = `${d.date()} ${BULAN[d.month()]}`;
 				parts.push(`${dateStr} ${date.startTime}-${date.endTime}`);
 			}
 		}
 	}
 
-	if (parts.length === 0) return "No schedule";
+	if (parts.length === 0) return "Tidak ada jadwal";
 	return parts.join("; ");
 };

@@ -267,7 +267,7 @@ function StudentSubmissionRow({
 					{latestSubmission &&
 					"submittedAt" in latestSubmission &&
 					latestSubmission.submittedAt
-						? new Date(latestSubmission.submittedAt).toLocaleString()
+						? new Date(latestSubmission.submittedAt).toLocaleString("id-ID")
 						: "-"}
 				</Table.Td>
 				<Table.Td>

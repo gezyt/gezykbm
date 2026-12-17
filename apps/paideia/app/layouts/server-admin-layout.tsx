@@ -130,7 +130,7 @@ const SearchInput = ({ search }: SearchInputProps) => {
 
 	return (
 		<TextInput
-			placeholder="Search"
+			placeholder="Cari"
 			w={300}
 			value={input}
 			onChange={(event) => {
@@ -180,7 +180,7 @@ export default function ServerAdminLayout({
 			<div className={classes.header}>
 				<Container size="xl" className={classes.mainSection}>
 					<Group justify="space-between" mb="md">
-						<Title order={1}>Site administration</Title>
+						<Title order={1}>Administrasi Situs</Title>
 						<SearchInput search={searchParams.search} />
 					</Group>
 					<Tabs
@@ -194,15 +194,15 @@ export default function ServerAdminLayout({
 						}}
 					>
 						<Tabs.List>
-							<Tabs.Tab value={AdminTab.General}>General</Tabs.Tab>
-							<Tabs.Tab value={AdminTab.Users}>Users</Tabs.Tab>
-							<Tabs.Tab value={AdminTab.Courses}>Courses</Tabs.Tab>
-							<Tabs.Tab value={AdminTab.Grades}>Grades</Tabs.Tab>
-							<Tabs.Tab value={AdminTab.Plugins}>Plugins</Tabs.Tab>
-							<Tabs.Tab value={AdminTab.Appearance}>Appearance</Tabs.Tab>
+							<Tabs.Tab value={AdminTab.General}>Umum</Tabs.Tab>
+							<Tabs.Tab value={AdminTab.Users}>Pengguna</Tabs.Tab>
+							<Tabs.Tab value={AdminTab.Courses}>Kursus</Tabs.Tab>
+							<Tabs.Tab value={AdminTab.Grades}>Nilai</Tabs.Tab>
+							<Tabs.Tab value={AdminTab.Plugins}>Plugin</Tabs.Tab>
+							<Tabs.Tab value={AdminTab.Appearance}>Tampilan</Tabs.Tab>
 							<Tabs.Tab value={AdminTab.Server}>Server</Tabs.Tab>
-							<Tabs.Tab value={AdminTab.Reports}>Reports</Tabs.Tab>
-							<Tabs.Tab value={AdminTab.Development}>Development</Tabs.Tab>
+							<Tabs.Tab value={AdminTab.Reports}>Laporan</Tabs.Tab>
+							<Tabs.Tab value={AdminTab.Development}>Pengembangan</Tabs.Tab>
 							<Tabs.Tab value={AdminTab.Sinkronisasi}>Sinkronisasi</Tabs.Tab>
 						</Tabs.List>
 					</Tabs>

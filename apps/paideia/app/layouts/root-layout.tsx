@@ -1,4 +1,5 @@
 import {
+	ActionIcon,
 	Alert,
 	Avatar,
 	Badge,
@@ -21,6 +22,8 @@ import {
 	IconLanguage,
 	IconLayoutGrid,
 	IconLogin,
+	IconMoon,
+	IconSun,
 	IconLogout,
 	IconPhoto,
 	IconSchool,
@@ -42,34 +45,39 @@ import classes from "./header-tabs.module.css";
 import { typeCreateLoader } from "app/utils/router/loader-utils";
 import { useStopImpersonating } from "app/routes/api/stop-impersonation";
 import { getRouteUrl } from "app/utils/router/search-params-utils";
+import { readThemeCookie, writeThemeCookie } from "app/utils/theme-cookie";
 
 const createLoader = typeCreateLoader<Route.LoaderArgs>();
 
 const createRouteLoader = createLoader({});
 
-export const loader = createRouteLoader(async ({ context, params }) => {
-	const { envVars, systemGlobals } = context.get(globalContextKey);
-	const userSession = context.get(userContextKey);
-	const currentUser =
-		userSession?.effectiveUser || userSession?.authenticatedUser;
-	const theme = currentUser?.theme ?? "light";
-	const isSandboxMode = envVars.SANDBOX_MODE.enabled;
+export const loader = createRouteLoader(
+	async ({ context, params, request }) => {
+		const { envVars, systemGlobals } = context.get(globalContextKey);
+		const userSession = context.get(userContextKey);
+		const currentUser =
+			userSession?.effectiveUser || userSession?.authenticatedUser;
+		// Sama seperti loader root: cookie ikon header menang.
+		const theme =
+			readThemeCookie(request.headers) ?? currentUser?.theme ?? "light";
+		const isSandboxMode = envVars.SANDBOX_MODE.enabled;
 
-	// Get logo media directly from system globals based on theme
-	const logoMedia =
-		theme === "dark"
-			? (systemGlobals.appearanceSettings.logoDark ?? null)
-			: (systemGlobals.appearanceSettings.logoLight ?? null);
+		// Get logo media directly from system globals based on theme
+		const logoMedia =
+			theme === "dark"
+				? (systemGlobals.appearanceSettings.logoDark ?? null)
+				: (systemGlobals.appearanceSettings.logoLight ?? null);
 
-	return {
-		userSession,
-		theme,
-		isSandboxMode,
-		canSeeUserModules: userSession?.permissions.canSeeUserModules ?? false,
-		logoMedia,
-		params,
-	};
-})!;
+		return {
+			userSession,
+			theme,
+			isSandboxMode,
+			canSeeUserModules: userSession?.permissions.canSeeUserModules ?? false,
+			logoMedia,
+			params,
+		};
+	},
+)!;
 
 // Button component for profile page
 export function StopImpersonatingButton({
@@ -93,7 +101,7 @@ export function StopImpersonatingButton({
 			loading={isLoading}
 			{...props}
 		>
-			Stop Impersonating
+			Berhenti Menyamar
 		</Button>
 	);
 }
@@ -117,7 +125,7 @@ const StopImpersonatingMenuItem = forwardRef<
 			disabled={isLoading}
 			{...props}
 		>
-			Stop Impersonating
+			Berhenti Menyamar
 		</Menu.Item>
 	);
 });
@@ -141,16 +149,16 @@ export default function UserLayout({
 			{loaderData.isSandboxMode && (
 				<Alert
 					icon={<IconAlertTriangle size={20} />}
-					title="Sandbox Mode Enabled"
+					title="Mode Sandbox Aktif"
 					color="yellow"
 					variant="light"
 				>
 					<Text size="sm">
-						<strong>Warning:</strong> Sandbox mode is currently enabled. In this
-						mode, everyone who registers will automatically receive admin role,
-						and all users can freely change their system role. This is intended
-						for testing and development purposes only. Data is temporary and
-						will be reset every midnight.
+						<strong>Peringatan:</strong> Mode sandbox sedang aktif. Dalam mode ini,
+						semua yang mendaftar otomatis mendapat peran admin, dan semua
+						pengguna dapat bebas mengubah peran sistemnya. Mode ini hanya
+						untuk pengujian dan pengembangan. Data bersifat sementara dan
+						akan diatur ulang setiap tengah malam.
 					</Text>
 				</Alert>
 			)}
@@ -163,6 +171,30 @@ export default function UserLayout({
 			{/* Sandbox Mode Warning */}
 			<Outlet />
 		</>
+	);
+}
+
+// Ikon pengalih tema gelap/terang di header. Bisa dipakai
+// pengunjung belum login; pilihan disimpan di cookie.
+export function ThemeToggleButton() {
+	const { colorScheme, setColorScheme } = useMantineColorScheme();
+	const gelap = colorScheme === "dark";
+	return (
+		<Tooltip label="Ganti tema gelap/terang" withArrow>
+			<ActionIcon
+				variant="subtle"
+				color="gray"
+				size="lg"
+				aria-label="Ganti tema gelap/terang"
+				onClick={() => {
+					const berikutnya = gelap ? "light" : "dark";
+					setColorScheme(berikutnya);
+					writeThemeCookie(berikutnya);
+				}}
+			>
+				{gelap ? <IconSun size={20} /> : <IconMoon size={20} />}
+			</ActionIcon>
+		</Tooltip>
 	);
 }
 
@@ -270,15 +302,24 @@ export function HeaderTabs({
 							}}
 						>
 							<Tabs.List>
-								<Tabs.Tab value={Tab.Dashboard}>Dashboard</Tabs.Tab>
-								<Tabs.Tab value={Tab.MyCourses}>My Courses</Tabs.Tab>
+								<Tabs.Tab value={Tab.Dashboard}>Dasbor</Tabs.Tab>
+								<Tabs.Tab value={Tab.MyCourses}>Kursus Saya</Tabs.Tab>
 								{isAuthenticated && currentUser?.role === "admin" && (
-									<Tabs.Tab value={Tab.SiteAdmin}>Site Admin</Tabs.Tab>
+									<Tabs.Tab value={Tab.SiteAdmin}>Admin Situs</Tabs.Tab>
 								)}
 							</Tabs.List>
 						</Tabs>
 					</Box>
-					<Box style={{ flex: 1, display: "flex", justifyContent: "flex-end" }}>
+					<Box
+						style={{
+							flex: 1,
+							display: "flex",
+							justifyContent: "flex-end",
+							alignItems: "center",
+							gap: 8,
+						}}
+					>
+						<ThemeToggleButton />
 						<Menu
 							width={260}
 							position="bottom-end"
@@ -300,7 +341,7 @@ export function HeaderTabs({
 													<Avatar.Group spacing="sm">
 														<Tooltip
 															label={
-																`Logged in as: ${authenticatedUser.firstName ?? ""} ${authenticatedUser.lastName ?? ""}`.trim() ||
+																`Masuk sebagai: ${authenticatedUser.firstName ?? ""} ${authenticatedUser.lastName ?? ""}`.trim() ||
 																"Admin"
 															}
 															withArrow
@@ -321,8 +362,8 @@ export function HeaderTabs({
 														</Tooltip>
 														<Tooltip
 															label={
-																`Impersonating: ${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim() ||
-																"Anonymous"
+																`Menyamar sebagai: ${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim() ||
+																"Anonim"
 															}
 															withArrow
 														>
@@ -332,7 +373,7 @@ export function HeaderTabs({
 																})}
 																alt={
 																	`${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim() ||
-																	"Anonymous"
+																	"Anonim"
 																}
 																radius="xl"
 																size={20}
@@ -347,7 +388,7 @@ export function HeaderTabs({
 													})}
 													alt={
 														`${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim() ||
-														"Anonymous"
+														"Anonim"
 													}
 													radius="xl"
 													size={20}
@@ -361,8 +402,8 @@ export function HeaderTabs({
 										<Text fw={500} size="sm" lh={1} mr={3}>
 											{isAuthenticated && currentUser
 												? `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim() ||
-													"Anonymous"
-												: "Not signed in"}
+													"Anonim"
+												: "Belum masuk"}
 										</Text>
 										{isAdmin && (
 											<Badge size="sm" color="red" variant="light">
@@ -383,7 +424,7 @@ export function HeaderTabs({
 												id: currentUser?.id ? String(currentUser.id) : "",
 											})}
 										>
-											Profile
+											Profil
 										</Menu.Item>
 										{canSeeUserModules && (
 											<Menu.Item
@@ -393,7 +434,7 @@ export function HeaderTabs({
 													id: currentUser?.id ? String(currentUser.id) : "",
 												})}
 											>
-												Modules
+												Modul
 											</Menu.Item>
 										)}
 										<Menu.Item
@@ -403,14 +444,14 @@ export function HeaderTabs({
 												id: currentUser?.id ? String(currentUser.id) : "",
 											})}
 										>
-											Grades
+											Nilai
 										</Menu.Item>
 										<Menu.Item
 											leftSection={<IconCalendar size={16} stroke={1.5} />}
 											// component={Link}
 											// to={href("/user/calendar/:id?", { id: currentUser?.id ? String(currentUser.id) : "" })}
 										>
-											Calendar
+											Kalender
 										</Menu.Item>
 										<Menu.Item
 											leftSection={<IconPhoto size={16} stroke={1.5} />}
@@ -431,12 +472,12 @@ export function HeaderTabs({
 												id: currentUser?.id ? String(currentUser.id) : "",
 											})}
 										>
-											Preferences
+											Preferensi
 										</Menu.Item>
 										<Menu.Item
 											leftSection={<IconLanguage size={16} stroke={1.5} />}
 										>
-											Languages
+											Bahasa
 										</Menu.Item>
 
 										<Menu.Divider />
@@ -452,7 +493,7 @@ export function HeaderTabs({
 											component={Link}
 											to={href("/logout")}
 										>
-											Logout
+											Keluar
 										</Menu.Item>
 									</>
 								) : (
@@ -461,7 +502,7 @@ export function HeaderTabs({
 										component={Link}
 										to={href("/login")}
 									>
-										Login
+										Masuk
 									</Menu.Item>
 								)}
 							</Menu.Dropdown>

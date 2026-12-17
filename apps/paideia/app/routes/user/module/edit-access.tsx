@@ -459,7 +459,7 @@ export function GrantAccessSection({
 									</Table.Td>
 									<Table.Td>
 										<Text size="sm">
-											{new Date(grant.grantedAt).toLocaleDateString()}
+											{new Date(grant.grantedAt).toLocaleDateString("id-ID")}
 										</Text>
 									</Table.Td>
 									<Table.Td>

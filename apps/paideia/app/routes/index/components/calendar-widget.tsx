@@ -1,4 +1,5 @@
 import dayjs from "dayjs";
+import { getDueItemTypeLabel } from "app/utils/course-view-utils";
 import {
 	Paper,
 	Stack,
@@ -103,7 +104,7 @@ export function CalendarWidget({
 												{dueItem.title}
 											</Text>
 											<Badge size="xs" color={badgeColor}>
-												{dueItem.type}
+												{getDueItemTypeLabel(dueItem.type)}
 											</Badge>
 										</Group>
 										<Text size="xs" c="dimmed">

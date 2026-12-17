@@ -314,45 +314,45 @@ export function getQuestionPoints(question: Question): number {
  */
 export function getScoringDescription(scoring?: ScoringConfig): string {
 	if (!scoring) {
-		return "1 point";
+		return "1 poin";
 	}
 
 	switch (scoring.type) {
 		case "simple":
-			return `${scoring.points} ${scoring.points === 1 ? "point" : "points"}`;
+			return `${scoring.points} "poin"`;
 
 		case "weighted":
 			if (scoring.mode === "all-or-nothing") {
-				return `${scoring.maxPoints} points (all or nothing)`;
+				return `${scoring.maxPoints} poin (semua atau tidak sama sekali)`;
 			}
 			if (scoring.mode === "partial-with-penalty") {
-				return `Up to ${scoring.maxPoints} points (${scoring.pointsPerCorrect} per correct, -${scoring.penaltyPerIncorrect} per incorrect)`;
+				return `Sampai ${scoring.maxPoints} poin (${scoring.pointsPerCorrect} per jawaban benar, -${scoring.penaltyPerIncorrect} per jawaban salah)`;
 			}
-			return `Up to ${scoring.maxPoints} points (${scoring.pointsPerCorrect} per correct, no penalty)`;
+			return `Sampai ${scoring.maxPoints} poin (${scoring.pointsPerCorrect} per jawaban benar, tanpa penalti)`;
 
 		case "rubric":
-			return `Up to ${scoring.maxPoints} points (rubric-based)`;
+			return `Sampai ${scoring.maxPoints} poin (berbasis rubrik)`;
 
 		case "manual":
-			return `Up to ${scoring.maxPoints} points (manual grading)`;
+			return `Sampai ${scoring.maxPoints} poin (penilaian manual)`;
 
 		case "partial-match":
-			return `Up to ${scoring.maxPoints} points (${scoring.caseSensitive ? "case-sensitive" : "case-insensitive"}, ${Math.round(scoring.matchThreshold * 100)}% match threshold)`;
+			return `Sampai ${scoring.maxPoints} poin (${scoring.caseSensitive ? "peka huruf besar/kecil" : "tidak peka huruf besar/kecil"}, ambang kecocokan ${Math.round(scoring.matchThreshold * 100)}%)`;
 
 		case "ranking":
 			if (scoring.mode === "exact-order") {
-				return `${scoring.maxPoints} points (exact order required)`;
+				return `${scoring.maxPoints} poin (urutan harus persis)`;
 			}
-			return `Up to ${scoring.maxPoints} points (${scoring.pointsPerCorrectPosition} per correct position)`;
+			return `Sampai ${scoring.maxPoints} poin (${scoring.pointsPerCorrectPosition} per posisi benar)`;
 
 		case "matrix":
 			if (scoring.mode === "all-or-nothing") {
-				return `${scoring.maxPoints} points (${scoring.pointsPerRow} per row, all or nothing)`;
+				return `${scoring.maxPoints} poin (${scoring.pointsPerRow} per baris, semua atau tidak sama sekali)`;
 			}
-			return `Up to ${scoring.maxPoints} points (${scoring.pointsPerRow} per row, partial credit)`;
+			return `Sampai ${scoring.maxPoints} poin (${scoring.pointsPerRow} per baris, kredit sebagian)`;
 
 		default:
-			return "1 point";
+			return "1 poin";
 	}
 }
 

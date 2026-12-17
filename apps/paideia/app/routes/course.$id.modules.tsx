@@ -422,7 +422,7 @@ function ActivityModulesSection({
 										</Table.Td>
 										<Table.Td>
 											<Text size="sm" c="dimmed">
-												{new Date(link.createdAt).toLocaleDateString()}
+												{new Date(link.createdAt).toLocaleDateString("id-ID")}
 											</Text>
 										</Table.Td>
 										{canEdit && (

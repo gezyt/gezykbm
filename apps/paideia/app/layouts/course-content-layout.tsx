@@ -131,7 +131,7 @@ function CourseStructureTree({
 			if (dragIds.length > 1) {
 				notifications.show({
 					title: "Error",
-					message: "Only single item move is supported",
+					message: "Hanya pemindahan satu item yang didukung",
 					color: "red",
 				});
 				return;
@@ -165,7 +165,7 @@ function CourseStructureTree({
 			if (!moveOperation) {
 				notifications.show({
 					title: "Error",
-					message: "Only single item move is supported",
+					message: "Hanya pemindahan satu item yang didukung",
 					color: "red",
 				});
 				return;
@@ -278,7 +278,7 @@ function CourseStructureTree({
 					<ActionIcon
 						variant="light"
 						size="sm"
-						aria-label="Expand all"
+						aria-label="Bentangkan semua"
 						onClick={() => tree.expandAll()}
 					>
 						<IconLibraryPlus stroke={1.5} />
@@ -286,7 +286,7 @@ function CourseStructureTree({
 					<ActionIcon
 						variant="light"
 						size="sm"
-						aria-label="Collapse all"
+						aria-label="Ciutkan semua"
 						onClick={() => tree.collapseAll()}
 					>
 						<IconLibraryMinus stroke={1.5} />
@@ -351,8 +351,8 @@ function CourseStructureTree({
 											style={{ cursor: "pointer" }}
 											aria-label={
 												item.isExpanded()
-													? "Collapse section"
-													: "Expand section"
+													? "Ciutkan bagian"
+													: "Bentangkan bagian"
 											}
 										>
 											{item.isExpanded() ? (
@@ -448,7 +448,7 @@ export default function CourseContentLayout({
 					<Grid columns={24}>
 						<Grid.Col span={navbarOpened ? 8 : 1}>
 							<Box p="xs">
-								<Tooltip label="Toggle sidebar">
+								<Tooltip label="Alihkan bilah sisi">
 									<ActionIcon variant="light" onClick={toggleNavbar}>
 										{navbarOpened ? (
 											<IconLayoutSidebarLeftCollapse />

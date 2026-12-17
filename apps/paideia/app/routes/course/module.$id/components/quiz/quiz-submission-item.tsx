@@ -110,13 +110,13 @@ export function QuizSubmissionItem({
 					<Group gap="xs">
 						{submission.startedAt && (
 							<Text size="xs" c="dimmed">
-								Dimulai: {new Date(submission.startedAt).toLocaleString()}
+								Dimulai: {new Date(submission.startedAt).toLocaleString("id-ID")}
 							</Text>
 						)}
 						{submission.submittedAt && (
 							<Text size="xs" c="dimmed">
 								{submission.startedAt ? "• " : ""}
-								Dikirim: {new Date(submission.submittedAt).toLocaleString()}
+								Dikirim: {new Date(submission.submittedAt).toLocaleString("id-ID")}
 							</Text>
 						)}
 						{submission.timeSpent && (
@@ -132,7 +132,7 @@ export function QuizSubmissionItem({
 								submission.timeSpent
 									? "• "
 									: ""}
-								Dinilai: {new Date(submission.grade.gradedAt).toLocaleString()}
+								Dinilai: {new Date(submission.grade.gradedAt).toLocaleString("id-ID")}
 							</Text>
 						)}
 						{canViewSubmission && viewSubmissionUrl && (

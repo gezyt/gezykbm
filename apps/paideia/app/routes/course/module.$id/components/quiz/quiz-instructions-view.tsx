@@ -14,7 +14,6 @@ import {
 	IconInfoCircle,
 	IconPlayerPlay,
 } from "@tabler/icons-react";
-import prettyMs from "pretty-ms";
 import {
 	useStartQuizAttempt,
 	usePreviewQuiz,
@@ -175,9 +174,11 @@ export function QuizInstructionsView({
 
 	const formatTimeLimit = (minutes: number | null) => {
 		if (!minutes) return null;
-		// Convert minutes to milliseconds for pretty-ms
-		const milliseconds = minutes * 60 * 1000;
-		return prettyMs(milliseconds, { verbose: true });
+		const jam = Math.floor(minutes / 60);
+		const menit = minutes % 60;
+		if (jam > 0 && menit > 0) return `${jam} jam ${menit} menit`;
+		if (jam > 0) return `${jam} jam`;
+		return `${menit} menit`;
 	};
 
 	// timeLimit is now derived from globalTimer in course-module-context.ts

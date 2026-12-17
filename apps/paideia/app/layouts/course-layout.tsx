@@ -140,9 +140,9 @@ export default function CourseLayout({ loaderData }: Route.ComponentProps) {
 							}}
 						>
 							<Tabs.List>
-								<Tabs.Tab value={CourseTab.Course}>Course</Tabs.Tab>
+								<Tabs.Tab value={CourseTab.Course}>Kursus</Tabs.Tab>
 								{permissions.canSeeSettings.allowed && (
-									<Tabs.Tab value={CourseTab.Settings}>Settings</Tabs.Tab>
+									<Tabs.Tab value={CourseTab.Settings}>Pengaturan</Tabs.Tab>
 								)}
 								{permissions.canSeeParticipants.allowed && (
 									<Tabs.Tab value={CourseTab.Participants}>
@@ -150,16 +150,16 @@ export default function CourseLayout({ loaderData }: Route.ComponentProps) {
 									</Tabs.Tab>
 								)}
 								{permissions.canSeeGrades.allowed && (
-									<Tabs.Tab value={CourseTab.Grades}>Grades</Tabs.Tab>
+									<Tabs.Tab value={CourseTab.Grades}>Nilai</Tabs.Tab>
 								)}
 								{permissions.canSeeModules.allowed && (
-									<Tabs.Tab value={CourseTab.Modules}>Modules</Tabs.Tab>
+									<Tabs.Tab value={CourseTab.Modules}>Modul</Tabs.Tab>
 								)}
 								{permissions.canSeeBin.allowed && (
-									<Tabs.Tab value={CourseTab.Bin}>Recycle Bin</Tabs.Tab>
+									<Tabs.Tab value={CourseTab.Bin}>Tempat Sampah</Tabs.Tab>
 								)}
 								{permissions.canSeeBackup.allowed && (
-									<Tabs.Tab value={CourseTab.Backup}>Course Reuse</Tabs.Tab>
+									<Tabs.Tab value={CourseTab.Backup}>Pakai Ulang Kursus</Tabs.Tab>
 								)}
 							</Tabs.List>
 						</Tabs>

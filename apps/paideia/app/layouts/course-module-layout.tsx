@@ -7,6 +7,7 @@ import {
 	Title,
 	useMantineTheme,
 } from "@mantine/core";
+import { getTypeLabel } from "app/utils/course-view-utils";
 import { DefaultErrorBoundary } from "app/components/default-error-boundary";
 import { href, Outlet, useNavigate } from "react-router";
 import { courseContextKey } from "server/contexts/course-context";
@@ -133,7 +134,7 @@ export default function CourseModuleLayout({
 									parseThemeColor({ color: "dimmed", theme }).value,
 								)}
 								<Text c="dimmed" size="sm">
-									{module.type.charAt(0).toUpperCase() + module.type.slice(1)}{" "}
+									{getTypeLabel(module.type)}{" "}
 									Module
 								</Text>
 							</Group>
@@ -161,10 +162,10 @@ export default function CourseModuleLayout({
 										)
 									}
 								>
-									{module.type.charAt(0).toUpperCase() + module.type.slice(1)}
+									{getTypeLabel(module.type)}
 								</Tabs.Tab>
 								{permissions.canSeeSettings.allowed && (
-									<Tabs.Tab value={ModuleTab.Setting}>Setting</Tabs.Tab>
+									<Tabs.Tab value={ModuleTab.Setting}>Pengaturan</Tabs.Tab>
 								)}
 								{hasSubmissions && permissions.canSeeSubmissions.allowed && (
 									<Tabs.Tab value={ModuleTab.Submissions}>

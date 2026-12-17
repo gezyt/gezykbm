@@ -232,7 +232,7 @@ export default function UsersPage({ loaderData }: Route.ComponentProps) {
 											</Table.Td>
 											<Table.Td>
 												<Text size="sm" c="dimmed">
-													{new Date(user.createdAt).toLocaleDateString()}
+													{new Date(user.createdAt).toLocaleDateString("id-ID")}
 												</Text>
 											</Table.Td>
 											<Table.Td>

@@ -8,6 +8,7 @@ import {
 	Table,
 	Text,
 } from "@mantine/core";
+import { getTypeLabel } from "app/utils/course-view-utils";
 import { href, Link } from "react-router";
 import type { UserGradesJsonRepresentation } from "@paideia/paideia-backend";
 import { getModuleIcon } from "../../utils/module-helper";
@@ -375,7 +376,7 @@ export function GraderReportView({
 											16,
 										)}
 									<Badge color={getTypeColor(cell.type)} size="sm">
-										{cell.type}
+										{getTypeLabel(cell.type)}
 									</Badge>
 								</Group>
 								{cell.name && (

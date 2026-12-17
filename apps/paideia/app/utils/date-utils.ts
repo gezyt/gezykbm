@@ -1,7 +1,9 @@
 import dayjs from "dayjs";
+import "dayjs/locale/id";
 import timezone from "dayjs/plugin/timezone";
 import utc from "dayjs/plugin/utc";
 
+dayjs.locale("id");
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -56,7 +58,7 @@ export function formatDateTimeForDisplay(
 			// Use Intl.DateTimeFormat for consistent medium style formatting
 			const date =
 				typeof dateString === "string" ? new Date(dateString) : dateString;
-			return new Intl.DateTimeFormat("en-US", {
+			return new Intl.DateTimeFormat("id-ID", {
 				dateStyle: "medium",
 				timeStyle: "medium",
 				timeZone,
@@ -69,9 +71,9 @@ export function formatDateTimeForDisplay(
 			: dayjs(dateString);
 
 		if (includeWeekday) {
-			return formatted.format("ddd, MMM DD, YYYY h:mm A");
+			return formatted.format("DD MMM YYYY HH.mm");
 		}
-		return formatted.format("MMM DD, YYYY h:mm A");
+		return formatted.format("DD MMM YYYY HH.mm");
 	} catch {
 		return typeof dateString === "string" ? dateString : "-";
 	}

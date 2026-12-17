@@ -10,6 +10,7 @@ import {
 	Text,
 	Title,
 } from "@mantine/core";
+import { getTypeLabel } from "app/utils/course-view-utils";
 import { IconFolder, IconPlus, IconWriting } from "@tabler/icons-react";
 import { useState } from "react";
 import { href, Link } from "react-router";
@@ -240,7 +241,7 @@ export default function SectionPage({ loaderData }: Route.ComponentProps) {
 									placeholder="Pilih modul untuk ditautkan"
 									data={availableModules.map((module) => ({
 										value: module.id.toString(),
-										label: `${module.title} (${module.type})`,
+										label: `${module.title} (${getTypeLabel(module.type)})`,
 									}))}
 									value={selectedModuleId}
 									onChange={setSelectedModuleId}
@@ -281,7 +282,7 @@ export default function SectionPage({ loaderData }: Route.ComponentProps) {
 												color={getModuleColor(item.module.type)}
 												variant="light"
 											>
-												{item.module.type}
+												{getTypeLabel(item.module.type)}
 											</Badge>
 										</Group>
 									</Card>

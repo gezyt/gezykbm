@@ -113,9 +113,9 @@ export default function CourseParticipantsLayout({
 				}}
 			>
 				<Tabs.List>
-					<Tabs.Tab value={ParticipantsTab.Participants}>Participants</Tabs.Tab>
-					<Tabs.Tab value={ParticipantsTab.Profile}>Profile</Tabs.Tab>
-					<Tabs.Tab value={ParticipantsTab.Groups}>Groups</Tabs.Tab>
+					<Tabs.Tab value={ParticipantsTab.Participants}>Peserta</Tabs.Tab>
+					<Tabs.Tab value={ParticipantsTab.Profile}>Profil</Tabs.Tab>
+					<Tabs.Tab value={ParticipantsTab.Groups}>Kelompok</Tabs.Tab>
 				</Tabs.List>
 			</Tabs>
 

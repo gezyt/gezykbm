@@ -7,6 +7,7 @@ import {
 	Stack,
 	Text,
 } from "@mantine/core";
+import { getSubmissionStatusLabel } from "app/utils/course-view-utils";
 import { IconDots, IconPencil, IconTrash, IconX } from "@tabler/icons-react";
 import {
 	Link,
@@ -222,7 +223,7 @@ export function AssignmentSubmissionItemInTable({
 							}
 							variant="light"
 						>
-							{submission.status}
+							{getSubmissionStatusLabel(submission.status)}
 						</Badge>
 						{submission.status === "graded" &&
 							submission.grade?.baseGrade !== null &&
@@ -241,19 +242,19 @@ export function AssignmentSubmissionItemInTable({
 					<Group gap="sm">
 						{startedAt && (
 							<Text size="sm" c="dimmed">
-								Dimulai: {new Date(startedAt).toLocaleString()}
+								Dimulai: {new Date(startedAt).toLocaleString("id-ID")}
 							</Text>
 						)}
 						{submission.submittedAt && (
 							<Text size="sm" c="dimmed">
 								{startedAt ? "• " : ""}
-								Dikirim: {new Date(submission.submittedAt).toLocaleString()}
+								Dikirim: {new Date(submission.submittedAt).toLocaleString("id-ID")}
 							</Text>
 						)}
 						{submission.status === "graded" && submission.grade?.gradedAt && (
 							<Text size="sm" c="dimmed">
 								{startedAt || submission.submittedAt ? "• " : ""}
-								Dinilai: {new Date(submission.grade.gradedAt).toLocaleString()}
+								Dinilai: {new Date(submission.grade.gradedAt).toLocaleString("id-ID")}
 							</Text>
 						)}
 						{(showDelete || showGrade) && (

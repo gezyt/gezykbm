@@ -175,14 +175,14 @@ function CourseInfo({ course }: CourseInfoProps) {
 						<Text fw={600} size="sm" c="dimmed" mb="xs">
 							Dibuat
 						</Text>
-						<Text>{new Date(course.createdAt).toLocaleDateString()}</Text>
+						<Text>{new Date(course.createdAt).toLocaleDateString("id-ID")}</Text>
 					</Card>
 
 					<Card withBorder>
 						<Text fw={600} size="sm" c="dimmed" mb="xs">
 							Diperbarui
 						</Text>
-						<Text>{new Date(course.updatedAt).toLocaleDateString()}</Text>
+						<Text>{new Date(course.updatedAt).toLocaleDateString("id-ID")}</Text>
 					</Card>
 				</Group>
 			</Stack>
