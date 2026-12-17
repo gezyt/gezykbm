@@ -154,6 +154,33 @@ export const envVars = {
 				.filter(Boolean);
 		},
 	},
+	// SSO GezyLogin (OAuth2 Authorization Code + PKCE S256)
+	GEZYLOGIN_BASE_URL: {
+		required: false,
+		sensitive: false,
+		value: process.env.GEZYLOGIN_BASE_URL,
+		default: "https://sso.pakgun.web.id",
+	},
+	GEZYLOGIN_CLIENT_ID: {
+		required: false,
+		sensitive: false,
+		value: process.env.GEZYLOGIN_CLIENT_ID,
+		default: "gezykbm",
+	},
+	// Diisi hanya bila klien GezyKBM dijadikan confidential di Panel
+	// Admin GezyLogin (mis. untuk Directory API nanti).
+	GEZYLOGIN_CLIENT_SECRET: {
+		required: false,
+		sensitive: true,
+		value: process.env.GEZYLOGIN_CLIENT_SECRET,
+	},
+	// Alamat publik GezyKBM, dipakai membangun redirect_uri SSO.
+	GEZYKBM_PUBLIC_URL: {
+		required: false,
+		sensitive: false,
+		value: process.env.GEZYKBM_PUBLIC_URL,
+		default: "http://localhost:3000",
+	},
 	// R2_URL: {
 	//     required: false,
 	//     sensitive: true,

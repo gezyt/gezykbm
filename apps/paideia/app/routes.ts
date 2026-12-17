@@ -9,6 +9,8 @@ export const routes = [
 	route("login", "routes/login.tsx"),
 	route("registration", "routes/registration.tsx"),
 	route("logout", "routes/logout.tsx"),
+	route("api/v1/auth/sso/start", "routes/api/v1/auth/sso/start.tsx"),
+	route("auth/callback", "routes/auth/callback.tsx"),
 	route("api/stop-impersonation", "routes/api/stop-impersonation.tsx"),
 	route("api/search-users", "routes/api/search-users.tsx"),
 	route("api/media/file/:mediaId", "routes/api/media/file.$id.tsx"),

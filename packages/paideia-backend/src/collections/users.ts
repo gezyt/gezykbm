@@ -1,10 +1,14 @@
 import type { AccessResult, CollectionConfig } from "payload";
 import { envVars } from "server/env";
+import { gezyLoginSsoStrategy } from "../internal/sso-gezylogin";
 
 // Enhanced Users collection with LMS fields
 export const Users = {
 	auth: {
 		verify: true,
+		// Login SSO GezyLogin lewat cookie gezykbm-sso (lihat
+		// internal/sso-gezylogin.ts); login email tetap jalan.
+		strategies: [gezyLoginSsoStrategy],
 	},
 	access: {
 		read: ({ req }): AccessResult => {
@@ -170,6 +174,21 @@ export const Users = {
 			type: "relationship",
 			relationTo: "media",
 			label: "Avatar",
+		},
+		{
+			// Username GezyLogin: NIP untuk guru, NISN untuk murid.
+			name: "gezyUsername",
+			type: "text",
+			unique: true,
+			index: true,
+			label: "NIP/NISN GezyLogin",
+		},
+		{
+			// Klaim sub GezyLogin / id pengguna Directory pusat.
+			name: "directoryUserId",
+			type: "text",
+			index: true,
+			label: "ID Directory GezyLogin",
 		},
 	],
 	slug: "users" as const,

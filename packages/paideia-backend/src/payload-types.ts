@@ -246,6 +246,8 @@ export interface User {
   theme: 'light' | 'dark';
   direction: 'ltr' | 'rtl';
   avatar?: (number | null) | Media;
+  gezyUsername?: string | null;
+  directoryUserId?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -1317,6 +1319,8 @@ export interface UsersSelect<T extends boolean = true> {
   theme?: T;
   direction?: T;
   avatar?: T;
+  gezyUsername?: T;
+  directoryUserId?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;

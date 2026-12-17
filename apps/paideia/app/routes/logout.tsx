@@ -3,6 +3,7 @@ import { href, redirect } from "react-router";
 import { globalContextKey } from "server/contexts/global-context";
 import { userContextKey } from "server/contexts/user-context";
 import { typeCreateLoader } from "app/utils/router/loader-utils";
+import { SSO_SESSION_COOKIE } from "@paideia/paideia-backend";
 import { removeCookie, removeImpersonationCookie } from "~/utils/cookie";
 import { UnauthorizedResponse } from "app/utils/router/responses";
 
@@ -29,11 +30,16 @@ export const loader = createRouteLoader()(async ({ context, request }) => {
 		payload,
 	);
 
-	// Redirect to login with both cookies removed
+	// Redirect to login with both cookies removed, termasuk cookie
+	// sesi SSO GezyLogin.
 	return redirect(href("/login"), {
 		headers: [
 			["Set-Cookie", loginCookieRemoval],
 			["Set-Cookie", impersonationCookieRemoval],
+			[
+				"Set-Cookie",
+				`${SSO_SESSION_COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`,
+			],
 		],
 	});
 });

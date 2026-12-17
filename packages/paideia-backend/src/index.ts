@@ -35,6 +35,7 @@ export * from "./internal/scheduled-tasks-management";
 export * from "./internal/cron-jobs-management";
 export * from "./internal/search-management";
 export * from "./internal/site-policies";
+export * from "./internal/sso-gezylogin";
 export * from "./internal/system-globals";
 export * from "./internal/user-grade-management";
 export * from "./internal/user-management";

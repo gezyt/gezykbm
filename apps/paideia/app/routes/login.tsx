@@ -30,7 +30,7 @@ import { getRouteUrl } from "app/utils/router/search-params-utils";
 
 const createRouteLoader = typeCreateLoader<Route.LoaderArgs>();
 
-export const loader = createRouteLoader()(async ({ context }) => {
+export const loader = createRouteLoader()(async ({ context, request }) => {
 	const { payloadRequest } = context.get(globalContextKey);
 	// Mock loader - just return some basic data
 	const userSession = context.get(userContextKey);
@@ -75,6 +75,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 	return {
 		user: null,
 		message: "Selamat datang di halaman masuk",
+		ssoError: new URL(request.url).searchParams.get("error"),
 		NODE_ENV: process.env.NODE_ENV,
 		DEV_CONSTANTS: devConstants,
 		registrationDisabled,
@@ -158,7 +159,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 }
 
 export default function LoginPage({ loaderData }: Route.ComponentProps) {
-	const { message, NODE_ENV, DEV_CONSTANTS, registrationDisabled } = loaderData;
+	const { message, NODE_ENV, DEV_CONSTANTS, registrationDisabled, ssoError } =
+		loaderData;
 	const { submit: login, isLoading } = useLogin();
 	const form = useForm({
 		mode: "uncontrolled",
@@ -216,6 +218,27 @@ export default function LoginPage({ loaderData }: Route.ComponentProps) {
 				</Title>
 				<Text ta="center" mb="lg">
 					{message}
+				</Text>
+
+				{ssoError && (
+					<Text ta="center" c="red" size="sm" mb="md">
+						{ssoError}
+					</Text>
+				)}
+
+				<Button
+					component="a"
+					href="/api/v1/auth/sso/start"
+					fullWidth
+					size="lg"
+					variant="light"
+					mb="md"
+				>
+					Masuk dengan GezyLogin
+				</Button>
+
+				<Text ta="center" c="dimmed" size="sm" mb="md">
+					atau masuk dengan email
 				</Text>
 
 				{NODE_ENV === "development" && (
