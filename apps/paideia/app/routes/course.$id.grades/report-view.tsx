@@ -260,7 +260,7 @@ export function GraderReportView({
 		return (
 			<Paper withBorder p="xl">
 				<Text c="dimmed" ta="center">
-					No gradebook has been set up for this course yet.
+					Buku nilai belum disiapkan untuk kursus ini.
 				</Text>
 			</Paper>
 		);
@@ -421,7 +421,7 @@ export function GraderReportView({
 										rowSpan={headerRows.length}
 										style={{ minWidth: 200 }}
 									>
-										Student
+										Siswa
 									</Table.Th>
 								)}
 								{renderRowCells(row)}
@@ -450,7 +450,7 @@ export function GraderReportView({
 							<Table.Tr>
 								<Table.Td colSpan={allItems.length + 2}>
 									<Text c="dimmed" ta="center" py="xl">
-										No active students enrolled in this course.
+										Tidak ada siswa aktif yang terdaftar di kursus ini.
 									</Text>
 								</Table.Td>
 							</Table.Tr>

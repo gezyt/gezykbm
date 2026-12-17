@@ -36,7 +36,7 @@ export function StartNestedQuizButton({
 			loading={isLoading}
 			disabled={disabled || isLoading}
 		>
-			Start Quiz
+			Mulai Kuis
 		</Button>
 	);
 }

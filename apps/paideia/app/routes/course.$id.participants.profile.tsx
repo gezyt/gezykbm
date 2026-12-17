@@ -116,10 +116,10 @@ export default function CourseParticipantsProfilePage({
 		<Stack gap="lg">
 			<Paper withBorder shadow="sm" p="lg" radius="md">
 				<Stack gap="md">
-					<Title order={3}>User Profile</Title>
+					<Title order={3}>Profil Pengguna</Title>
 					<Select
-						label="Select User"
-						placeholder="Choose a user to view their profile"
+						label="Pilih Pengguna"
+						placeholder="Pilih pengguna untuk melihat profilnya"
 						data={userOptions}
 						value={selectedUserId?.toString() || null}
 						onChange={(value) => {
@@ -134,8 +134,8 @@ export default function CourseParticipantsProfilePage({
 			{!selectedEnrollment && (
 				<Paper withBorder shadow="sm" p="xl" radius="md">
 					<Text c="dimmed" ta="center">
-						Select a user from the dropdown above to view their profile and
-						enrollment details.
+						Pilih pengguna dari dropdown di atas untuk melihat profil dan
+						rincian pendaftarannya.
 					</Text>
 				</Paper>
 			)}
@@ -152,7 +152,7 @@ export default function CourseParticipantsProfilePage({
 										id: selectedEnrollment.user.id.toString(),
 									})}
 								>
-									View Public Profile
+									Lihat Profil Publik
 								</Button>
 								{canImpersonate && (
 									<Button
@@ -167,7 +167,7 @@ export default function CourseParticipantsProfilePage({
 										loading={isLoading}
 										leftSection={<IconUserCheck size={16} />}
 									>
-										Impersonate User
+										Menyamar sebagai Pengguna
 									</Button>
 								)}
 							</Group>
@@ -203,12 +203,12 @@ export default function CourseParticipantsProfilePage({
 					{/* Enrollment Details Section */}
 					<Paper withBorder shadow="sm" p="xl" radius="md">
 						<Stack gap="lg">
-							<Title order={3}>Enrollment Details</Title>
+							<Title order={3}>Rincian Pendaftaran</Title>
 
 							<Group gap="lg">
 								<div>
 									<Text size="sm" fw={600} mb="xs">
-										Role
+										Peran
 									</Text>
 									<Badge
 										color={getEnrolmentRoleBadgeColor(selectedEnrollment.role)}
@@ -237,7 +237,7 @@ export default function CourseParticipantsProfilePage({
 							{selectedEnrollment.groups.length > 0 && (
 								<div>
 									<Text size="sm" fw={600} mb="xs">
-										Groups
+										Kelompok
 									</Text>
 									<Group gap="xs">
 										{selectedEnrollment.groups.map((group) => (
@@ -260,7 +260,7 @@ export default function CourseParticipantsProfilePage({
 							{selectedEnrollment.enrolledAt && (
 								<div>
 									<Text size="sm" fw={600} mb="xs">
-										Enrolled Date
+										Tanggal Terdaftar
 									</Text>
 									<Text size="sm">
 										{new Date(selectedEnrollment.enrolledAt).toLocaleDateString(
@@ -278,7 +278,7 @@ export default function CourseParticipantsProfilePage({
 							{selectedEnrollment.completedAt && (
 								<div>
 									<Text size="sm" fw={600} mb="xs">
-										Completion Date
+										Tanggal Selesai
 									</Text>
 									<Text size="sm">
 										{new Date(

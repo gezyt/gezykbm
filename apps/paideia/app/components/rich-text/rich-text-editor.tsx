@@ -207,7 +207,7 @@ const MentionList = forwardRef(
 					</Stack>
 				) : (
 					<Text size="sm" c="dimmed" p="xs">
-						No results
+						Tidak ada hasil
 					</Text>
 				)}
 			</Paper>
@@ -598,8 +598,8 @@ function InsertTableControl() {
 					.insertTable({ rows: 3, cols: 3, withHeaderRow: true })
 					.run()
 			}
-			aria-label="Insert table"
-			title="Insert table"
+			aria-label="Sisipkan tabel"
+			title="Sisipkan tabel"
 		>
 			<IconTable stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -611,8 +611,8 @@ function AddColumnBeforeControl() {
 	return (
 		<MantineRTE.Control
 			onClick={() => editor?.chain().focus().addColumnBefore().run()}
-			aria-label="Add column before"
-			title="Add column before"
+			aria-label="Tambah kolom sebelum"
+			title="Tambah kolom sebelum"
 		>
 			<IconColumnInsertLeft stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -624,8 +624,8 @@ function AddColumnAfterControl() {
 	return (
 		<MantineRTE.Control
 			onClick={() => editor?.chain().focus().addColumnAfter().run()}
-			aria-label="Add column after"
-			title="Add column after"
+			aria-label="Tambah kolom sesudah"
+			title="Tambah kolom sesudah"
 		>
 			<IconColumnInsertRight stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -637,8 +637,8 @@ function DeleteColumnControl() {
 	return (
 		<MantineRTE.Control
 			onClick={() => editor?.chain().focus().deleteColumn().run()}
-			aria-label="Delete column"
-			title="Delete column"
+			aria-label="Hapus kolom"
+			title="Hapus kolom"
 		>
 			<IconColumnRemove stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -650,8 +650,8 @@ function AddRowBeforeControl() {
 	return (
 		<MantineRTE.Control
 			onClick={() => editor?.chain().focus().addRowBefore().run()}
-			aria-label="Add row before"
-			title="Add row before"
+			aria-label="Tambah baris sebelum"
+			title="Tambah baris sebelum"
 		>
 			<IconRowInsertTop stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -663,8 +663,8 @@ function AddRowAfterControl() {
 	return (
 		<MantineRTE.Control
 			onClick={() => editor?.chain().focus().addRowAfter().run()}
-			aria-label="Add row after"
-			title="Add row after"
+			aria-label="Tambah baris sesudah"
+			title="Tambah baris sesudah"
 		>
 			<IconRowInsertBottom stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -676,8 +676,8 @@ function DeleteRowControl() {
 	return (
 		<MantineRTE.Control
 			onClick={() => editor?.chain().focus().deleteRow().run()}
-			aria-label="Delete row"
-			title="Delete row"
+			aria-label="Hapus baris"
+			title="Hapus baris"
 		>
 			<IconRowRemove stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -689,8 +689,8 @@ function DeleteTableControl() {
 	return (
 		<MantineRTE.Control
 			onClick={() => editor?.chain().focus().deleteTable().run()}
-			aria-label="Delete table"
-			title="Delete table"
+			aria-label="Hapus tabel"
+			title="Hapus tabel"
 		>
 			<IconTableOff stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -702,8 +702,8 @@ function MergeCellsControl() {
 	return (
 		<MantineRTE.Control
 			onClick={() => editor?.chain().focus().mergeCells().run()}
-			aria-label="Merge cells"
-			title="Merge cells"
+			aria-label="Gabungkan sel"
+			title="Gabungkan sel"
 		>
 			<IconContainer stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -715,8 +715,8 @@ function SplitCellControl() {
 	return (
 		<MantineRTE.Control
 			onClick={() => editor?.chain().focus().splitCell().run()}
-			aria-label="Split cell"
-			title="Split cell"
+			aria-label="Pisahkan sel"
+			title="Pisahkan sel"
 		>
 			<IconColumns3 stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -728,8 +728,8 @@ function ToggleHeaderColumnControl() {
 	return (
 		<MantineRTE.Control
 			onClick={() => editor?.chain().focus().toggleHeaderColumn().run()}
-			aria-label="Toggle header column"
-			title="Toggle header column"
+			aria-label="Alihkan kolom tajuk"
+			title="Alihkan kolom tajuk"
 		>
 			<IconLayoutSidebar stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -741,8 +741,8 @@ function ToggleHeaderRowControl() {
 	return (
 		<MantineRTE.Control
 			onClick={() => editor?.chain().focus().toggleHeaderRow().run()}
-			aria-label="Toggle header row"
-			title="Toggle header row"
+			aria-label="Alihkan baris tajuk"
+			title="Alihkan baris tajuk"
 		>
 			<IconLayoutNavbar stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -762,8 +762,8 @@ function CalloutNoteControl() {
 					.updateAttributes("blockquote", { type: "note" })
 					.run()
 			}
-			aria-label="Note callout"
-			title="Note callout"
+			aria-label="Kotak catatan"
+			title="Kotak catatan"
 			active={editor?.isActive("blockquote", { type: "note" })}
 		>
 			<IconInfoCircle stroke={1.5} size={16} />
@@ -783,8 +783,8 @@ function CalloutTipControl() {
 					.updateAttributes("blockquote", { type: "tip" })
 					.run()
 			}
-			aria-label="Tip callout"
-			title="Tip callout"
+			aria-label="Kotak tips"
+			title="Kotak tips"
 			active={editor?.isActive("blockquote", { type: "tip" })}
 		>
 			<IconBulb stroke={1.5} size={16} />
@@ -804,8 +804,8 @@ function CalloutImportantControl() {
 					.updateAttributes("blockquote", { type: "important" })
 					.run()
 			}
-			aria-label="Important callout"
-			title="Important callout"
+			aria-label="Kotak penting"
+			title="Kotak penting"
 			active={editor?.isActive("blockquote", { type: "important" })}
 		>
 			<IconExclamationCircle stroke={1.5} size={16} />
@@ -825,8 +825,8 @@ function CalloutWarningControl() {
 					.updateAttributes("blockquote", { type: "warning" })
 					.run()
 			}
-			aria-label="Warning callout"
-			title="Warning callout"
+			aria-label="Kotak peringatan"
+			title="Kotak peringatan"
 			active={editor?.isActive("blockquote", { type: "warning" })}
 		>
 			<IconAlertTriangle stroke={1.5} size={16} />
@@ -846,8 +846,8 @@ function CalloutCautionControl() {
 					.updateAttributes("blockquote", { type: "caution" })
 					.run()
 			}
-			aria-label="Caution callout"
-			title="Caution callout"
+			aria-label="Kotak kehati-hatian"
+			title="Kotak kehati-hatian"
 			active={editor?.isActive("blockquote", { type: "caution" })}
 		>
 			<IconAlertCircle stroke={1.5} size={16} />
@@ -861,8 +861,8 @@ function DetailsControl() {
 	return (
 		<MantineRTE.Control
 			onClick={() => editor?.chain().focus().setDetails().run()}
-			aria-label="Insert collapsible details"
-			title="Insert collapsible details"
+			aria-label="Sisipkan rincian yang dapat dilipat"
+			title="Sisipkan rincian yang dapat dilipat"
 			active={editor?.isActive("details")}
 			disabled={!editor?.can().setDetails()}
 		>
@@ -875,7 +875,7 @@ function AddYoutubeVideoControl() {
 	const { editor } = useRichTextEditorContext();
 
 	const addYoutubeVideo = () => {
-		const url = prompt("Enter YouTube URL");
+		const url = prompt("Masukkan URL YouTube");
 
 		if (url) {
 			editor?.commands.setYoutubeVideo({
@@ -889,8 +889,8 @@ function AddYoutubeVideoControl() {
 	return (
 		<MantineRTE.Control
 			onClick={addYoutubeVideo}
-			aria-label="Add YouTube video"
-			title="Add YouTube video"
+			aria-label="Tambah video YouTube"
+			title="Tambah video YouTube"
 		>
 			<IconBrandYoutube stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -933,8 +933,8 @@ function AddImageControl({
 	return (
 		<MantineRTE.Control
 			onClick={fileDialog.open}
-			aria-label="Add image"
-			title="Add image"
+			aria-label="Tambah gambar"
+			title="Tambah gambar"
 		>
 			<IconPhoto stroke={1.5} size={16} />
 		</MantineRTE.Control>
@@ -956,8 +956,8 @@ function ImageSizeSmallControl() {
 					})
 					.run()
 			}
-			aria-label="Small image"
-			title="Small image (300px)"
+			aria-label="Gambar kecil"
+			title="Gambar kecil (300px)"
 		>
 			<span style={{ fontSize: "10px" }}>S</span>
 		</MantineRTE.Control>
@@ -979,8 +979,8 @@ function ImageSizeMediumControl() {
 					})
 					.run()
 			}
-			aria-label="Medium image"
-			title="Medium image (500px)"
+			aria-label="Gambar sedang"
+			title="Gambar sedang (500px)"
 		>
 			<span style={{ fontSize: "12px" }}>M</span>
 		</MantineRTE.Control>
@@ -1002,8 +1002,8 @@ function ImageSizeLargeControl() {
 					})
 					.run()
 			}
-			aria-label="Large image"
-			title="Large image (800px)"
+			aria-label="Gambar besar"
+			title="Gambar besar (800px)"
 		>
 			<span style={{ fontSize: "14px" }}>L</span>
 		</MantineRTE.Control>
@@ -1025,8 +1025,8 @@ function ImageSizeFullControl() {
 					})
 					.run()
 			}
-			aria-label="Full width image"
-			title="Full width image"
+			aria-label="Gambar selebar penuh"
+			title="Gambar selebar penuh"
 		>
 			<span style={{ fontSize: "10px" }}>100%</span>
 		</MantineRTE.Control>
@@ -1098,7 +1098,7 @@ export const RichTextEditor = forwardRef<
 >(function RichTextEditor(
 	{
 		content = "",
-		placeholder = "Start typing...",
+		placeholder = "Mulai mengetik...",
 		onChange,
 		onEditorReady,
 		onImageAdd,
@@ -1181,7 +1181,7 @@ export const RichTextEditor = forwardRef<
 			Placeholder.configure({
 				placeholder: ({ node }) => {
 					if (node.type.name === "detailsSummary") {
-						return "Summary";
+						return "Ringkasan";
 					}
 					return placeholder;
 				},
@@ -1625,15 +1625,15 @@ export const RichTextEditor = forwardRef<
 					}}
 				>
 					<span>
-						{editorState.characterCount} character
-						{editorState.characterCount !== 1 ? "s" : ""}
+						{editorState.characterCount} karakter
+						{""}
 					</span>
 					<span>
-						{editorState.wordCount} word{editorState.wordCount !== 1 ? "s" : ""}
+						{editorState.wordCount} kata{""}
 					</span>
 					{editorState.isEmpty && (
 						<span style={{ color: "var(--mantine-color-yellow-6)" }}>
-							Empty
+							Kosong
 						</span>
 					)}
 				</div>

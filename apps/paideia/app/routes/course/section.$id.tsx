@@ -61,17 +61,17 @@ export const loader = createRouteLoader({
 	const courseSectionContext = context.get(courseSectionContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak Diizinkan");
 	}
 
 	// Get course context to ensure user has access to this course
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	// Get section context from layout
 	if (!courseSectionContext) {
-		throw new ForbiddenResponse("Section not found or access denied");
+		throw new ForbiddenResponse("Bagian tidak ditemukan atau akses ditolak");
 	}
 
 	const section = courseSectionContext;
@@ -137,19 +137,19 @@ export default function SectionPage({ loaderData }: Route.ComponentProps) {
 		}
 	};
 
-	const title = `${section.title} | ${course.title} | Paideia LMS`;
+	const title = `${section.title} | ${course.title} | GezyKBM`;
 
 	return (
 		<Container size="xl" py="xl">
 			<title>{title}</title>
 			<meta
 				name="description"
-				content={`View ${section.title} section in ${course.title}`}
+				content={`Lihat bagian ${section.title} di ${course.title}`}
 			/>
 			<meta property="og:title" content={title} />
 			<meta
 				property="og:description"
-				content={`View ${section.title} section in ${course.title}`}
+				content={`Lihat bagian ${section.title} di ${course.title}`}
 			/>
 
 			<Stack gap="xl">
@@ -166,7 +166,7 @@ export default function SectionPage({ loaderData }: Route.ComponentProps) {
 						<Group justify="space-between">
 							<Group>
 								<IconFolder size={24} />
-								<Title order={2}>Subsections</Title>
+								<Title order={2}>Subbagian</Title>
 								<Badge variant="light">{subsections.length}</Badge>
 							</Group>
 							{canEdit && (
@@ -179,7 +179,7 @@ export default function SectionPage({ loaderData }: Route.ComponentProps) {
 									leftSection={<IconPlus size={16} />}
 									size="sm"
 								>
-									Create Subsection
+									Buat Subbagian
 								</Button>
 							)}
 						</Group>
@@ -206,7 +206,7 @@ export default function SectionPage({ loaderData }: Route.ComponentProps) {
 												</Group>
 												<Badge variant="light">
 													{subsection.content.length} item
-													{subsection.content.length !== 1 ? "s" : ""}
+													{subsection.content.length !== 1 ? "" : ""}
 												</Badge>
 											</Group>
 											<Text size="sm" c="dimmed">
@@ -218,7 +218,7 @@ export default function SectionPage({ loaderData }: Route.ComponentProps) {
 							</Stack>
 						) : (
 							<Text c="dimmed" ta="center" py="md">
-								No subsections yet. Create one to organize your content.
+								Belum ada subbagian. Buat satu untuk mengatur konten Anda.
 							</Text>
 						)}
 					</Stack>
@@ -229,7 +229,7 @@ export default function SectionPage({ loaderData }: Route.ComponentProps) {
 					<Stack gap="md">
 						<Group>
 							<IconWriting size={24} />
-							<Title order={2}>Activity Modules</Title>
+							<Title order={2}>Modul Aktivitas</Title>
 							<Badge variant="light">{modules.length}</Badge>
 						</Group>
 
@@ -237,7 +237,7 @@ export default function SectionPage({ loaderData }: Route.ComponentProps) {
 						{canEdit && (
 							<Group align="flex-end">
 								<Select
-									placeholder="Select a module to link"
+									placeholder="Pilih modul untuk ditautkan"
 									data={availableModules.map((module) => ({
 										value: module.id.toString(),
 										label: `${module.title} (${module.type})`,
@@ -254,7 +254,7 @@ export default function SectionPage({ loaderData }: Route.ComponentProps) {
 									loading={isLoading}
 									leftSection={<IconPlus size={16} />}
 								>
-									Link Module
+									Tautkan Modul
 								</Button>
 							</Group>
 						)}
@@ -289,11 +289,11 @@ export default function SectionPage({ loaderData }: Route.ComponentProps) {
 							</Stack>
 						) : (
 							<Text c="dimmed" ta="center" py="md">
-								No activity modules yet.
+								Belum ada modul aktivitas.
 								{canEdit
 									? availableModules.length > 0
-										? " Link a module to get started."
-										: " Create activity modules first to link them here."
+										? " Tautkan modul untuk memulai."
+										: " Buat modul aktivitas terlebih dahulu untuk menautkannya di sini."
 									: ""}
 							</Text>
 						)}

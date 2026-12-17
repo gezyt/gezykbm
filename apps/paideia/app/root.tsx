@@ -645,8 +645,8 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 			<head>
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
-				<meta title="Paideia LMS" />
-				<meta name="description" content="Paideia LMS" />
+				<meta title="GezyKBM" />
+				<meta name="description" content="GezyKBM" />
 				<ClientHintCheck />
 				<link rel="icon" href={`/favicon.ico`} />
 				<link
@@ -706,8 +706,8 @@ export default function App({ loaderData }: Route.ComponentProps) {
 			<head>
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
-				<meta title="Paideia LMS" />
-				<meta name="description" content="Paideia LMS" />
+				<meta title="GezyKBM" />
+				<meta name="description" content="GezyKBM" />
 				<ClientHintCheck />
 				{/* Favicon based on theme */}
 				{loaderData.faviconMedia?.id ? (

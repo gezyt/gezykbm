@@ -126,7 +126,7 @@ export function ReplyCardWithUpvote({
 							size="xs"
 							onClick={() => setQueryParams({ replyTo: reply.id })}
 						>
-							Reply
+							Balas
 						</Button>
 						{totalNestedCount > 0 && (
 							<Button
@@ -142,8 +142,8 @@ export function ReplyCardWithUpvote({
 								}
 							>
 								{opened
-									? "Hide replies"
-									: `Show ${totalNestedCount} ${totalNestedCount === 1 ? "reply" : "replies"}`}
+									? "Sembunyikan balasan"
+									: `Tampilkan ${totalNestedCount} ${totalNestedCount === 1 ? "balasan" : "balasan"}`}
 							</Button>
 						)}
 					</Group>
@@ -170,14 +170,14 @@ export function ReplyCardWithUpvote({
 					>
 						<Stack gap="md">
 							<Text size="sm" fw={500}>
-								Replying to {reply.author}...
+								Membalas {reply.author}...
 							</Text>
 							<FormableSimpleRichTextEditor
 								form={form}
 								formKey="content"
 								key={form.key("content")}
-								label="Reply"
-								placeholder="Write your reply..."
+								label="Balasan"
+								placeholder="Tulis balasan Anda..."
 							/>
 							<Group justify="flex-end">
 								<Button
@@ -187,10 +187,10 @@ export function ReplyCardWithUpvote({
 									}}
 									disabled={isSubmitting}
 								>
-									Cancel
+									Batal
 								</Button>
 								<Button type="submit" loading={isSubmitting}>
-									Post Reply
+									Kirim Balasan
 								</Button>
 							</Group>
 						</Stack>

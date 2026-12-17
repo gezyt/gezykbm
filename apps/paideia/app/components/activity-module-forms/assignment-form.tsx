@@ -54,7 +54,7 @@ const useAssignmentForm = (
 		},
 		validate: {
 			title: (value) =>
-				value.trim().length === 0 ? "Title is required" : null,
+				value.trim().length === 0 ? "Judul wajib diisi" : null,
 		},
 	});
 
@@ -78,8 +78,8 @@ export function AssignmentForm({
 				<TextInput
 					{...form.getInputProps("title")}
 					key={form.key("title")}
-					label="Title"
-					placeholder="Enter module title"
+					label="Judul"
+					placeholder="Masukkan judul modul"
 					required
 					withAsterisk
 				/>
@@ -87,21 +87,21 @@ export function AssignmentForm({
 				<Textarea
 					{...form.getInputProps("description")}
 					key={form.key("description")}
-					label="Description"
-					placeholder="Enter module description"
+					label="Deskripsi"
+					placeholder="Masukkan deskripsi modul"
 					minRows={3}
 				/>
 
 				<Title order={4} mt="md">
-					Assignment Settings
+					Pengaturan Tugas
 				</Title>
 
 				<FormableSimpleRichTextEditor
 					form={form}
 					key={form.key("assignmentInstructions")}
 					formKey={"assignmentInstructions"}
-					label="Instructions"
-					placeholder="Enter assignment instructions..."
+					label="Petunjuk"
+					placeholder="Masukkan petunjuk tugas..."
 				/>
 
 				<Checkbox
@@ -109,7 +109,7 @@ export function AssignmentForm({
 						type: "checkbox",
 					})}
 					key={form.key("assignmentRequireTextSubmission")}
-					label="Require text submission"
+					label="Wajibkan pengumpulan teks"
 				/>
 
 				<Checkbox
@@ -117,13 +117,13 @@ export function AssignmentForm({
 						type: "checkbox",
 					})}
 					key={form.key("assignmentRequireFileSubmission")}
-					label="Require file submission"
+					label="Wajibkan pengumpulan berkas"
 				/>
 
 				{requireFileSubmission && <FileSubmissionSettings form={form} />}
 
 				<Button type="submit" size="lg" mt="lg" loading={isLoading}>
-					Save
+					Simpan
 				</Button>
 			</Stack>
 		</form>
@@ -148,14 +148,14 @@ function FileSubmissionSettings({
 
 	return (
 		<Stack gap="md">
-			<Title order={5}>File Submission Configuration</Title>
+			<Title order={5}>Konfigurasi Pengumpulan Berkas</Title>
 
 			<MultiSelect
 				{...form.getInputProps("assignmentAllowedFileTypes")}
 				key={form.key("assignmentAllowedFileTypes")}
-				label="Allowed File Types"
-				description={`Select file types students can submit. ${fileTypeDetails.length > 0 ? `Selected: ${fileTypeDetails.length} file type(s)` : ""}`}
-				placeholder="Select file types"
+				label="Jenis Berkas yang Diizinkan"
+				description={`Pilih jenis berkas yang dapat dikumpulkan siswa. ${fileTypeDetails.length > 0 ? `Terpilih: ${fileTypeDetails.length} jenis berkas` : ""}`}
+				placeholder="Pilih jenis berkas"
 				data={PRESET_FILE_TYPE_OPTIONS.map((opt) => ({
 					value: opt.value,
 					label: opt.label,
@@ -167,8 +167,8 @@ function FileSubmissionSettings({
 			<NumberInput
 				{...form.getInputProps("assignmentMaxFileSize")}
 				key={form.key("assignmentMaxFileSize")}
-				label="Maximum File Size (MB)"
-				description="Maximum size for each uploaded file"
+				label="Ukuran Berkas Maksimum (MB)"
+				description="Ukuran maksimum untuk setiap berkas yang diunggah"
 				placeholder="10"
 				min={1}
 				max={100}
@@ -177,8 +177,8 @@ function FileSubmissionSettings({
 			<NumberInput
 				{...form.getInputProps("assignmentMaxFiles")}
 				key={form.key("assignmentMaxFiles")}
-				label="Maximum Number of Files"
-				description="Maximum number of files students can upload"
+				label="Jumlah Berkas Maksimum"
+				description="Jumlah maksimum berkas yang dapat diunggah siswa"
 				placeholder="5"
 				min={1}
 				max={20}

@@ -42,7 +42,7 @@ export function CalendarWidget({
 					<ThemeIcon radius="md" variant="light" color="orange">
 						<IconCalendar size={20} />
 					</ThemeIcon>
-					<Title order={4}>Calendar</Title>
+					<Title order={4}>Kalender</Title>
 				</Group>
 				<MiniCalendar
 					value={currentDate}
@@ -67,7 +67,7 @@ export function CalendarWidget({
 													{meeting.title}
 												</Text>
 												<Badge size="xs" color="cyan" variant="light">
-													Class
+													Kelas
 												</Badge>
 											</Group>
 											<Text size="xs" c="dimmed" fw={500}>
@@ -110,7 +110,7 @@ export function CalendarWidget({
 											{dueItem.courseTitle}
 										</Text>
 										<Text size="xs" c="dimmed">
-											Due: {dayjs(dueItem.dueDate).format("h:mm A")}
+											Tenggat: {dayjs(dueItem.dueDate).format("h:mm A")}
 										</Text>
 									</Stack>
 								</Paper>
@@ -119,7 +119,7 @@ export function CalendarWidget({
 					</Stack>
 				) : (
 					<Text size="sm" c="dimmed" ta="center" py="md">
-						No scheduled items today
+						Tidak ada jadwal hari ini
 					</Text>
 				)}
 			</Stack>

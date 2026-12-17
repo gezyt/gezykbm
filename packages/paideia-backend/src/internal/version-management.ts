@@ -3,10 +3,9 @@ import semver from "semver";
 import { transformError, UnknownError } from "../errors";
 import type { BaseInternalFunctionArgs } from "./utils/internal-function-utils";
 
-// Docker Hub API configuration
-const DOCKER_HUB_USER = "hananoshikayomaru";
-const DOCKER_HUB_REPO = "paideia";
-const API_URL = `https://hub.docker.com/v2/repositories/${DOCKER_HUB_USER}/${DOCKER_HUB_REPO}/tags/?page_size=100`;
+// GezyKBM: cek versi ke Docker Hub upstream dimatikan. Pembaruan
+// didistribusikan lewat repo gezyt/gezykbm, bukan image Paideia.
+const API_URL = "";
 
 export interface LatestVersionResult {
 	latestVersion: string;
@@ -23,7 +22,14 @@ export function tryGetLatestVersion(args: { currentVersion: string }) {
 		async () => {
 			const { currentVersion } = args;
 
-			// Fetch tags from Docker Hub API
+			if (!API_URL) {
+				return {
+					latestVersion: currentVersion,
+					currentVersion,
+					isUpdateAvailable: false,
+				};
+			}
+
 			const response = await fetch(API_URL);
 
 			if (!response.ok) {

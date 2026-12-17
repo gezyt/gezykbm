@@ -18,7 +18,7 @@ export function RecentNotesSection({ recentNotes }: RecentNotesSectionProps) {
 						<ThemeIcon radius="md" variant="light" color="violet">
 							<IconNotes size={20} />
 						</ThemeIcon>
-						<Title order={4}>Recent Notes</Title>
+						<Title order={4}>Catatan Terbaru</Title>
 					</Group>
 					<Button
 						component={Link}
@@ -29,7 +29,7 @@ export function RecentNotesSection({ recentNotes }: RecentNotesSectionProps) {
 						variant="subtle"
 						size="xs"
 					>
-						View All
+						Lihat Semua
 					</Button>
 				</Group>
 				{recentNotes.length > 0 ? (
@@ -58,7 +58,7 @@ export function RecentNotesSection({ recentNotes }: RecentNotesSectionProps) {
 					</Stack>
 				) : (
 					<Text size="sm" c="dimmed" ta="center" py="md">
-						No notes yet
+						Belum ada catatan
 					</Text>
 				)}
 			</Stack>

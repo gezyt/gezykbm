@@ -49,19 +49,19 @@ function QuizHeader({ remainingTime, progressValue }: QuizHeaderProps) {
 						<Title order={2}>{quizConfig.title}</Title>
 						{grading?.enabled && (
 							<Tooltip
-								label={`Total: ${calculateTotalPoints(quizConfig)} points${grading.passingScore ? ` • Passing: ${grading.passingScore}%` : ""}`}
+								label={`Total: ${calculateTotalPoints(quizConfig)} poin${grading.passingScore ? ` • Nilai lulus: ${grading.passingScore}%` : ""}`}
 								position="bottom"
 								multiline
 								w={250}
 							>
 								<Badge size="lg" variant="light" color="grape">
-									Total: {calculateTotalPoints(quizConfig)} points
+									Total: {calculateTotalPoints(quizConfig)} poin
 								</Badge>
 							</Tooltip>
 						)}
 					</Group>
 					<Text size="sm" c="dimmed" mt="xs">
-						Page {quizPageIndex + 1} of {quizConfig.pages.length}
+						Halaman {quizPageIndex + 1} dari {quizConfig.pages.length}
 					</Text>
 				</div>
 				{quizConfig.globalTimer && !readonly && (
@@ -76,7 +76,7 @@ function QuizHeader({ remainingTime, progressValue }: QuizHeaderProps) {
 
 			{/* Progress Bar with Tooltip */}
 			<Tooltip
-				label={`Progress: ${progressValue?.toFixed?.(0) ?? 0}% complete`}
+				label={`Kemajuan: ${progressValue?.toFixed?.(0) ?? 0}% selesai`}
 				position="bottom"
 			>
 				<Progress value={progressValue} size="sm" />
@@ -111,9 +111,10 @@ export function RegularQuizAttemptComponent({
 		return (
 			<Paper withBorder p="xl" radius="md">
 				<Stack gap="md">
-					<Title order={3}>Quiz Configuration Error</Title>
+					<Title order={3}>Kesalahan Konfigurasi Kuis</Title>
 					<Text c="dimmed">
-						No quiz configuration provided or quiz has no pages.
+						Tidak ada konfigurasi kuis yang disediakan atau kuis tidak memiliki
+						halaman.
 					</Text>
 					<Code block>{JSON.stringify(quizConfig, null, 2)}</Code>
 				</Stack>
@@ -128,8 +129,10 @@ export function RegularQuizAttemptComponent({
 		return (
 			<Paper withBorder p="xl" radius="md">
 				<Stack gap="md">
-					<Title order={3}>Quiz Error</Title>
-					<Text c="dimmed">Invalid page index. Please restart the quiz.</Text>
+					<Title order={3}>Kesalahan Kuis</Title>
+					<Text c="dimmed">
+						Indeks halaman tidak valid. Silakan mulai ulang kuis.
+					</Text>
 				</Stack>
 			</Paper>
 		);
@@ -150,8 +153,9 @@ export function RegularQuizAttemptComponent({
 			<Stack gap="lg">
 				{/* Readonly Banner */}
 				{readonly && (
-					<Alert color="blue" title="Read-only Mode">
-						You are viewing a previously submitted quiz. No changes can be made.
+					<Alert color="blue" title="Mode Hanya Baca">
+						Anda sedang melihat kuis yang telah dikirim sebelumnya. Tidak ada
+						perubahan yang dapat dilakukan.
 					</Alert>
 				)}
 
@@ -172,7 +176,7 @@ export function RegularQuizAttemptComponent({
 						<Group gap="sm">
 							<IconClock size={20} color="var(--mantine-color-red-6)" />
 							<Text size="sm" c="red" fw={500}>
-								Time has expired! The quiz has been automatically submitted.
+								Waktu telah habis! Kuis telah dikirim secara otomatis.
 							</Text>
 						</Group>
 					</Paper>

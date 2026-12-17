@@ -81,7 +81,7 @@ function CourseCardGrid({ courses }: CourseCardGridProps) {
 							>
 								{!course.thumbnailUrl && (
 									<Text c="dimmed" size="sm">
-										No thumbnail
+										Tidak ada gambar sampul
 									</Text>
 								)}
 							</div>
@@ -118,7 +118,7 @@ function CourseCardGrid({ courses }: CourseCardGridProps) {
 								{course.completionPercentage > 0 && (
 									<Stack gap="xs">
 										<Text size="sm" c="dimmed">
-											{course.completionPercentage}% complete
+											{course.completionPercentage}% selesai
 										</Text>
 										<Progress
 											value={course.completionPercentage}
@@ -141,10 +141,10 @@ function CourseTable({ courses, onCourseClick }: CourseTableProps) {
 		<Table striped highlightOnHover>
 			<Table.Thead>
 				<Table.Tr>
-					<Table.Th>Title</Table.Th>
-					<Table.Th>Dates</Table.Th>
+					<Table.Th>Judul</Table.Th>
+					<Table.Th>Tanggal</Table.Th>
 					<Table.Th>Status</Table.Th>
-					<Table.Th>Completion</Table.Th>
+					<Table.Th>Penyelesaian</Table.Th>
 				</Table.Tr>
 			</Table.Thead>
 			<Table.Tbody>
@@ -216,7 +216,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 	const userSession = context.get(userContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak diizinkan");
 	}
 
 	const currentUser =
@@ -291,21 +291,21 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
 		navigate(href("/course/:courseId", { courseId: String(courseId) }));
 	};
 
-	// Filter courses based on "Created by me" filter
+	// Filter courses based on "Dibuat oleh saya" filter
 	const filteredCourses = showCreatedByMe
 		? courses.filter((course) => course.createdBy === currentUserId)
 		: courses;
 
 	return (
 		<Container size="xl" py="md">
-			<title>My Courses | Paideia LMS</title>
-			<meta name="description" content="Course information and content" />
-			<meta property="og:title" content="My Courses | Paideia LMS" />
+			<title>Kursus Saya | GezyKBM</title>
+			<meta name="description" content="Informasi dan isi kursus" />
+			<meta property="og:title" content="Kursus Saya | GezyKBM" />
 
 			<Stack gap="lg">
 				{/* Header Section */}
 				<Group justify="space-between" align="center">
-					<Title order={1}>Course overview</Title>
+					<Title order={1}>Ikhtisar Kursus</Title>
 					{canManageCourses && (
 						<Group gap="sm">
 							<Button
@@ -314,14 +314,14 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
 								component={Link}
 								to={href("/admin/courses")}
 							>
-								Manage courses
+								Kelola kursus
 							</Button>
 							<Button
 								leftSection={<IconPlus size={16} />}
 								component={Link}
 								to={href("/admin/course/new")}
 							>
-								Create course
+								Buat kursus
 							</Button>
 						</Group>
 					)}
@@ -330,20 +330,20 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
 				{/* Controls Section */}
 				<Group justify="space-between" align="center">
 					<Group gap="md">
-						<TextInput placeholder="Search" style={{ width: 200 }} />
+						<TextInput placeholder="Cari" style={{ width: 200 }} />
 						<Select
-							placeholder="Sort by last accessed"
+							placeholder="Urutkan menurut terakhir diakses"
 							data={[
-								{ value: "last-accessed", label: "Sort by last accessed" },
-								{ value: "name", label: "Sort by name" },
-								{ value: "created-date", label: "Sort by created date" },
+								{ value: "last-accessed", label: "Urutkan menurut terakhir diakses" },
+								{ value: "name", label: "Urutkan menurut nama" },
+								{ value: "created-date", label: "Urutkan menurut tanggal dibuat" },
 							]}
 							value={sortBy}
 							onChange={(value) => setSortBy(value || "last-accessed")}
 							style={{ width: 200 }}
 						/>
 						<Checkbox
-							label="Created by me"
+							label="Dibuat oleh saya"
 							checked={showCreatedByMe}
 							onChange={(event) =>
 								setShowCreatedByMe(event.currentTarget.checked)
@@ -357,7 +357,7 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
 								label: (
 									<Group gap="xs" w={64}>
 										<IconLayoutGrid size={16} />
-										<Text size="sm">Card</Text>
+										<Text size="sm">Kartu</Text>
 									</Group>
 								),
 							},
@@ -366,7 +366,7 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
 								label: (
 									<Group gap="xs" w={64}>
 										<IconList size={16} />
-										<Text size="sm">Table</Text>
+										<Text size="sm">Tabel</Text>
 									</Group>
 								),
 							},
@@ -390,7 +390,7 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
 				{filteredCourses.length === 0 && (
 					<Stack align="center" gap="md" py="xl">
 						<Text size="lg" c="dimmed">
-							No courses available
+							Tidak ada kursus yang tersedia
 						</Text>
 					</Stack>
 				)}

@@ -48,7 +48,7 @@ function RemoveQuizResourceButton({
 			}}
 			loading={isLoading}
 		>
-			Remove
+			Hapus
 		</Button>
 	);
 }
@@ -85,7 +85,7 @@ export function UpdateQuizResourceForm({
 				<Group justify="space-between" wrap="nowrap">
 					<Group gap="xs" style={{ flex: 1 }}>
 						<Text fw={500} size="sm">
-							Resource {resourceIndex + 1}
+							Sumber Daya {resourceIndex + 1}
 						</Text>
 						{!isExpanded && form.values.title && (
 							<Text size="sm" c="dimmed" truncate style={{ flex: 1 }}>
@@ -132,28 +132,28 @@ export function UpdateQuizResourceForm({
 						<Stack gap="md">
 							<TextInput
 								{...form.getInputProps("title")}
-								label="Resource Title (optional)"
-								placeholder="e.g., Reference Material"
+								label="Judul Sumber Daya (opsional)"
+								placeholder="mis., Materi Referensi"
 							/>
 
 							<FormableSimpleRichTextEditor
 								form={form}
 								formKey="content"
-								label="Content"
-								placeholder="Enter resource content..."
+								label="Isi"
+								placeholder="Masukkan isi sumber daya..."
 							/>
 
 							<div>
-								<label htmlFor="pages-selection">Display on Pages</label>
-								<p>Select which pages this resource should be visible on</p>
+								<label htmlFor="pages-selection">Tampilkan di Halaman</label>
+								<p>Pilih halaman tempat sumber daya ini ditampilkan</p>
 								{availablePages.length === 0 ? (
-									<p>No pages available. Add questions to create pages.</p>
+									<p>Tidak ada halaman tersedia. Tambahkan soal untuk membuat halaman.</p>
 								) : (
 									<Stack gap="xs">
 										{availablePages.map((page, index) => (
 											<Checkbox
 												key={page.id}
-												label={`Page ${index + 1}: ${page.title}`}
+												label={`Halaman ${index + 1}: ${page.title}`}
 												checked={form.values.pages.includes(page.id)}
 												onChange={(e) => {
 													const currentPages = form.values.pages;
@@ -176,7 +176,7 @@ export function UpdateQuizResourceForm({
 							</div>
 
 							<Button type="submit" loading={isLoading}>
-								Save Resource
+								Simpan Sumber Daya
 							</Button>
 						</Stack>
 					</form>

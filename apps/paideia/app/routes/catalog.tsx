@@ -93,7 +93,7 @@ function getCourseTitle(code: string): string {
 		"MATH 250": "Discrete Mathematics",
 		"STAT 260": "Statistics for Business",
 	};
-	return titles[code] || "Course Title";
+	return titles[code] || "Judul Kursus";
 }
 
 function getCourseDescription(code: string): string {
@@ -247,18 +247,18 @@ export default function CatalogPage({ loaderData }: Route.ComponentProps) {
 	const reversedInstances = [...courseInstances].reverse();
 	const paginatedInstances = reversedInstances.slice(startIndex, endIndex);
 
-	const title = `${courseInfo.code} - Course Catalog | Paideia LMS`;
+	const title = `${courseInfo.code} - Katalog Kursus | GezyKBM`;
 	return (
 		<Container size="xl" py="xl">
 			<title>{title}</title>
 			<meta
 				name="description"
-				content={`${courseInfo.code}: ${courseInfo.title} - Course catalog and sections`}
+				content={`${courseInfo.code}: ${courseInfo.title} - Katalog kursus dan bagian`}
 			/>
 			<meta property="og:title" content={title} />
 			<meta
 				property="og:description"
-				content={`${courseInfo.code}: ${courseInfo.title} - Course catalog and sections`}
+				content={`${courseInfo.code}: ${courseInfo.title} - Katalog kursus dan bagian`}
 			/>
 			<Stack gap="xl">
 				{/* Course Header */}
@@ -291,7 +291,7 @@ export default function CatalogPage({ loaderData }: Route.ComponentProps) {
 						<Group gap="xl">
 							<Group gap="xs">
 								<Text size="sm" fw={600}>
-									Credits:
+									Kredit:
 								</Text>
 								<Badge size="lg" variant="light">
 									{courseInfo.credits}
@@ -300,7 +300,7 @@ export default function CatalogPage({ loaderData }: Route.ComponentProps) {
 							{courseInfo.prerequisites.length > 0 && (
 								<Group gap="xs">
 									<Text size="sm" fw={600}>
-										Prerequisites:
+										Prasyarat:
 									</Text>
 									<Group gap="xs">
 										{courseInfo.prerequisites.map((prereq) => (
@@ -318,9 +318,9 @@ export default function CatalogPage({ loaderData }: Route.ComponentProps) {
 				{/* Course Instances by Semester */}
 				<Stack gap="xl">
 					<Group justify="space-between" align="center">
-						<Title order={3}>Available Sections</Title>
+						<Title order={3}>Bagian yang Tersedia</Title>
 						<Text size="sm" c="dimmed">
-							Showing semesters from 2023 to {dayjs().year() + 2}
+							Menampilkan semester dari 2023 hingga {dayjs().year() + 2}
 						</Text>
 					</Group>
 
@@ -360,7 +360,7 @@ export default function CatalogPage({ loaderData }: Route.ComponentProps) {
 														{section.shortcode}
 													</Text>
 													<Text size="sm" c="dimmed">
-														Section {section.section}
+														Bagian {section.section}
 													</Text>
 												</Stack>
 												<Badge
@@ -388,7 +388,7 @@ export default function CatalogPage({ loaderData }: Route.ComponentProps) {
 													/>
 													<Stack gap={0}>
 														<Text size="xs" c="dimmed">
-															Instructor
+															Guru
 														</Text>
 														<Text size="sm" fw={500}>
 															{section.instructor}
@@ -403,7 +403,7 @@ export default function CatalogPage({ loaderData }: Route.ComponentProps) {
 													/>
 													<Stack gap={0}>
 														<Text size="xs" c="dimmed">
-															Days
+															Hari
 														</Text>
 														<Text size="sm" fw={500}>
 															{section.days}
@@ -418,7 +418,7 @@ export default function CatalogPage({ loaderData }: Route.ComponentProps) {
 													/>
 													<Stack gap={0}>
 														<Text size="xs" c="dimmed">
-															Time
+															Waktu
 														</Text>
 														<Text size="sm" fw={500}>
 															{section.time}
@@ -433,7 +433,7 @@ export default function CatalogPage({ loaderData }: Route.ComponentProps) {
 													/>
 													<Stack gap={0}>
 														<Text size="xs" c="dimmed">
-															Location
+															Lokasi
 														</Text>
 														<Text size="sm" fw={500}>
 															{section.location}
@@ -448,7 +448,7 @@ export default function CatalogPage({ loaderData }: Route.ComponentProps) {
 													/>
 													<Stack gap={0}>
 														<Text size="xs" c="dimmed">
-															Enrollment
+															Pendaftaran
 														</Text>
 														<Text size="sm" fw={500}>
 															{section.enrolled} / {section.capacity}

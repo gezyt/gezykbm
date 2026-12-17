@@ -42,15 +42,15 @@ export function SimpleScoringForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Scoring</Title>
+				<Title order={5}>Penskoran</Title>
 				<NumberInput
 					{...form.getInputProps("points")}
-					label="Points"
-					description="Points awarded for correct answer"
+					label="Poin"
+					description="Poin yang diberikan untuk jawaban benar"
 					min={0}
 				/>
 				<Button type="submit" loading={isLoading}>
-					Save Scoring
+					Simpan Penskoran
 				</Button>
 			</Stack>
 		</form>

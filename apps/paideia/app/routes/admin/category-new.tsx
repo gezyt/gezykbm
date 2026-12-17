@@ -35,7 +35,7 @@ const createActionRpc = typeCreateActionRpc<Route.ActionArgs>({
 
 const createCategoryRpc = createActionRpc({
 	formDataSchema: z.object({
-		name: z.string().min(1, "Name is required"),
+		name: z.string().min(1, "Nama wajib diisi"),
 		parent: z.coerce.number().optional().nullable(),
 	}),
 	method: "POST",
@@ -52,7 +52,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 	}
 
 	if (userSession.authenticatedUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can create categories");
+		throw new ForbiddenResponse("Hanya admin yang dapat membuat kategori");
 	}
 
 	const categoriesResult = await tryFindAllCategories({
@@ -108,15 +108,15 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 	const actionData = await serverAction();
 	if (actionData?.success && actionData.status === 200) {
 		notifications.show({
-			title: "Category created",
-			message: "The category has been created",
+			title: "Kategori dibuat",
+			message: "Kategori telah dibuat",
 			color: "green",
 		});
 		return redirect(href("/admin/categories"));
 	}
 	if (actionData && "error" in actionData) {
 		notifications.show({
-			title: "Creation failed",
+			title: "Gagal membuat",
 			message: actionData.error,
 			color: "red",
 		});
@@ -130,7 +130,7 @@ export default function NewCategoryPage({ loaderData }: Route.ComponentProps) {
 	const form = useForm({
 		mode: "uncontrolled",
 		initialValues: { name: "", parent: "" },
-		validate: { name: (v) => (!v ? "Name is required" : null) },
+		validate: { name: (v) => (!v ? "Nama wajib diisi" : null) },
 	});
 
 	const handleSubmit = form.onSubmit((values) => {
@@ -144,38 +144,35 @@ export default function NewCategoryPage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Container size="sm" py="xl">
-			<title>Create Category | Admin | Paideia LMS</title>
-			<meta name="description" content="Create a new category" />
-			<meta
-				property="og:title"
-				content="Create Category | Admin | Paideia LMS"
-			/>
-			<meta property="og:description" content="Create a new category" />
+			<title>Buat Kategori | Admin | GezyKBM</title>
+			<meta name="description" content="Buat kategori baru" />
+			<meta property="og:title" content="Buat Kategori | Admin | GezyKBM" />
+			<meta property="og:description" content="Buat kategori baru" />
 
 			<Paper withBorder shadow="md" p="xl" radius="md">
 				<Title order={2} mb="xl">
-					Create New Category
+					Buat Kategori Baru
 				</Title>
 				<form method="POST" onSubmit={handleSubmit}>
 					<Stack gap="lg">
 						<TextInput
 							{...form.getInputProps("name")}
 							key={form.key("name")}
-							label="Name"
+							label="Nama"
 							placeholder="STEM"
 							required
 						/>
 						<Select
 							{...form.getInputProps("parent")}
 							key={form.key("parent")}
-							label="Parent"
-							placeholder="Select parent (optional)"
+							label="Induk"
+							placeholder="Pilih induk (opsional)"
 							data={loaderData.categories}
 							clearable
 						/>
 						<Group justify="flex-end" mt="md">
 							<Button type="submit" loading={isLoading} disabled={isLoading}>
-								Create Category
+								Buat Kategori
 							</Button>
 						</Group>
 					</Stack>

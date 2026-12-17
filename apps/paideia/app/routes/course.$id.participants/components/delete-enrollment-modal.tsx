@@ -16,7 +16,7 @@ export function DeleteEnrollmentButton({
 
 	const handleDelete = async () => {
 		const confirmed = window.confirm(
-			"Are you sure you want to delete this enrollment? This action cannot be undone.",
+			"Apakah Anda yakin ingin menghapus pendaftaran ini? Tindakan ini tidak dapat dibatalkan.",
 		);
 		if (!confirmed) return;
 
@@ -33,7 +33,7 @@ export function DeleteEnrollmentButton({
 			variant="light"
 			color="red"
 			size="md"
-			aria-label="Delete enrollment"
+			aria-label="Hapus pendaftaran"
 			onClick={handleDelete}
 			loading={isDeleting}
 		>

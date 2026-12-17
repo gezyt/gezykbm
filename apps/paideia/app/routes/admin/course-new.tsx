@@ -37,15 +37,15 @@ const createActionRpc = typeCreateActionRpc<Route.ActionArgs>({
 
 const createCourseRpc = createActionRpc({
 	formDataSchema: z.object({
-		title: z.string().min(1, "Title is required"),
+		title: z.string().min(1, "Judul wajib diisi"),
 		slug: z
 			.string()
-			.min(1, "Slug is required")
+			.min(1, "Slug wajib diisi")
 			.regex(
 				/^[a-z0-9-]+$/,
-				"Slug must contain only lowercase letters, numbers, and hyphens",
+				"Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung",
 			),
-		description: z.string().min(1, "Description is required"),
+		description: z.string().min(1, "Deskripsi wajib diisi"),
 		status: z.enum(["draft", "published", "archived"]),
 		category: z.coerce.number().optional().nullable(),
 	}),
@@ -67,7 +67,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		userSession.authenticatedUser.role !== "content-manager"
 	) {
 		throw new ForbiddenResponse(
-			"Only admins and content managers can create courses",
+			"Hanya admin dan pengelola konten yang dapat membuat kursus",
 		);
 	}
 
@@ -77,7 +77,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		req: payloadRequest,
 		sort: "name",
 	}).getOrElse(() => {
-		throw new InternalServerErrorResponse("Failed to get categories");
+		throw new InternalServerErrorResponse("Gagal mengambil kategori");
 	});
 
 	return {
@@ -125,7 +125,7 @@ const createCourseAction = createCourseRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Course created successfully",
+			message: "Kursus berhasil dibuat",
 			id: createResult.value.id,
 		});
 	},
@@ -144,8 +144,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 	if (actionData?.success) {
 		if (actionData.status === StatusCode.Ok) {
 			notifications.show({
-				title: "Course created",
-				message: "The course has been created successfully",
+				title: "Kursus dibuat",
+				message: "Kursus telah berhasil dibuat",
 				color: "green",
 			});
 			// Redirect to the newly created course's view page
@@ -156,7 +156,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData.status === StatusCode.Unauthorized
 	) {
 		notifications.show({
-			title: "Creation failed",
+			title: "Gagal membuat",
 			message: actionData?.error,
 			color: "red",
 		});
@@ -177,16 +177,16 @@ export default function NewCoursePage({ loaderData }: Route.ComponentProps) {
 			category: "",
 		},
 		validate: {
-			title: (value) => (!value ? "Title is required" : null),
+			title: (value) => (!value ? "Judul wajib diisi" : null),
 			slug: (value) => {
-				if (!value) return "Slug is required";
+				if (!value) return "Slug wajib diisi";
 				if (!/^[a-z0-9-]+$/.test(value)) {
-					return "Slug must contain only lowercase letters, numbers, and hyphens";
+					return "Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung";
 				}
 				return null;
 			},
-			description: (value) => (!value ? "Description is required" : null),
-			status: (value) => (!value ? "Status is required" : null),
+			description: (value) => (!value ? "Deskripsi wajib diisi" : null),
+			status: (value) => (!value ? "Status wajib diisi" : null),
 		},
 	});
 
@@ -204,17 +204,17 @@ export default function NewCoursePage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Container size="sm" py="xl">
-			<title>Create New Course | Paideia LMS</title>
-			<meta name="description" content="Create a new course in Paideia LMS" />
-			<meta property="og:title" content="Create New Course | Paideia LMS" />
+			<title>Buat Kursus Baru | GezyKBM</title>
+			<meta name="description" content="Buat kursus baru di GezyKBM" />
+			<meta property="og:title" content="Buat Kursus Baru | GezyKBM" />
 			<meta
 				property="og:description"
-				content="Create a new course in Paideia LMS"
+				content="Buat kursus baru di GezyKBM"
 			/>
 
 			<Paper withBorder shadow="md" p="xl" radius="md">
 				<Title order={2} mb="xl">
-					Create New Course
+					Buat Kursus Baru
 				</Title>
 
 				<form method="POST" onSubmit={handleSubmit}>
@@ -222,8 +222,8 @@ export default function NewCoursePage({ loaderData }: Route.ComponentProps) {
 						<TextInput
 							{...form.getInputProps("title")}
 							key={form.key("title")}
-							label="Title"
-							placeholder="Introduction to Computer Science"
+							label="Judul"
+							placeholder="Pengantar Ilmu Komputer"
 							required
 						/>
 
@@ -233,14 +233,14 @@ export default function NewCoursePage({ loaderData }: Route.ComponentProps) {
 							label="Slug"
 							placeholder="cs-101-spring-2025"
 							required
-							description="Only lowercase letters, numbers, and hyphens"
+							description="Hanya huruf kecil, angka, dan tanda hubung"
 						/>
 
 						<Textarea
 							{...form.getInputProps("description")}
 							key={form.key("description")}
-							label="Description"
-							placeholder="Enter course description"
+							label="Deskripsi"
+							placeholder="Masukkan deskripsi kursus"
 							required
 							minRows={4}
 							maxRows={8}
@@ -250,27 +250,27 @@ export default function NewCoursePage({ loaderData }: Route.ComponentProps) {
 							{...form.getInputProps("status")}
 							key={form.key("status")}
 							label="Status"
-							placeholder="Select status"
+							placeholder="Pilih status"
 							required
 							data={[
-								{ value: "draft", label: "Draft" },
-								{ value: "published", label: "Published" },
-								{ value: "archived", label: "Archived" },
+								{ value: "draft", label: "Draf" },
+								{ value: "published", label: "Terbit" },
+								{ value: "archived", label: "Diarsipkan" },
 							]}
 						/>
 
 						<Select
 							{...form.getInputProps("category")}
 							key={form.key("category")}
-							label="Category"
-							placeholder="Select category (optional)"
+							label="Kategori"
+							placeholder="Pilih kategori (opsional)"
 							data={loaderData.categories}
 							clearable
 						/>
 
 						<Group justify="flex-end" mt="md">
 							<Button type="submit" loading={isLoading} disabled={isLoading}>
-								Create Course
+								Buat Kursus
 							</Button>
 						</Group>
 					</Stack>

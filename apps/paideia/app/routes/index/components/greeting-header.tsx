@@ -30,10 +30,10 @@ export function GreetingHeader({
 						{greeting}, {userName}!
 					</Title>
 					<Text c="dimmed" size="lg">
-						It's {dayjs().format("dddd, MMMM D, YYYY")}
+						Hari ini {dayjs().format("dddd, MMMM D, YYYY")}
 					</Text>
 					<Text size="xs" c="dimmed">
-						Timezone: {timeZone || "Not detected"}
+						Zona waktu: {timeZone || "Tidak terdeteksi"}
 					</Text>
 				</Stack>
 			</Group>
@@ -44,7 +44,7 @@ export function GreetingHeader({
 					leftSection={<IconBooks size={16} />}
 					variant="light"
 				>
-					My Courses
+					Kursus Saya
 				</Button>
 				<Button
 					component={Link}
@@ -52,7 +52,7 @@ export function GreetingHeader({
 					leftSection={<IconSchool size={16} />}
 					variant="outline"
 				>
-					Profile
+					Profil
 				</Button>
 			</Group>
 		</Group>

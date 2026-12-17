@@ -78,7 +78,7 @@ export function configureCommands(payload: Payload): Command {
 		.description("Show help information")
 		.action(() => {
 			console.log(asciiLogo);
-			console.log(`Paideia LMS - ${packageJson.version}`);
+			console.log(`GezyKBM - ${packageJson.version}`);
 			displayHelp();
 			process.exit(0);
 		});

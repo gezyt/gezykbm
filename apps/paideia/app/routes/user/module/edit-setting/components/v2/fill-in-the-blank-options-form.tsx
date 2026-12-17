@@ -41,10 +41,10 @@ export function FillInTheBlankOptionsForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Correct Answers for Blanks</Title>
+				<Title order={5}>Jawaban Benar untuk Isian</Title>
 				<Text size="sm" c="dimmed">
-					Use <code>{"{{blank_id}}"}</code> in the prompt to mark blank
-					positions.
+					Gunakan <code>{"{{blank_id}}"}</code> di perintah untuk menandai posisi isian
+					kosong.
 				</Text>
 				{parsed.uniqueBlankIds.length > 0 ? (
 					<Stack gap="xs">
@@ -52,18 +52,18 @@ export function FillInTheBlankOptionsForm({
 							<TextInput
 								key={blankId}
 								{...form.getInputProps(`correctAnswers.${blankId}`)}
-								label={`Blank: ${blankId}`}
-								placeholder={`Answer for ${blankId}`}
+								label={`Isian: ${blankId}`}
+								placeholder={`Jawaban untuk ${blankId}`}
 							/>
 						))}
 					</Stack>
 				) : (
 					<Text size="sm" c="dimmed">
-						Add {"{{blank_id}}"} markers to the prompt above
+						Tambahkan penanda {"{{blank_id}}"} ke perintah di atas
 					</Text>
 				)}
 				<Button type="submit" loading={isLoading}>
-					Save Answers
+					Simpan Jawaban
 				</Button>
 			</Stack>
 		</form>

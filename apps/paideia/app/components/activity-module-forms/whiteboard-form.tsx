@@ -32,7 +32,7 @@ export function WhiteboardForm({
 		},
 		validate: {
 			title: (value) =>
-				value.trim().length === 0 ? "Title is required" : null,
+				value.trim().length === 0 ? "Judul wajib diisi" : null,
 		},
 	});
 
@@ -42,8 +42,8 @@ export function WhiteboardForm({
 				<TextInput
 					{...form.getInputProps("title")}
 					key={form.key("title")}
-					label="Title"
-					placeholder="Enter module title"
+					label="Judul"
+					placeholder="Masukkan judul modul"
 					required
 					withAsterisk
 				/>
@@ -51,8 +51,8 @@ export function WhiteboardForm({
 				<Textarea
 					{...form.getInputProps("description")}
 					key={form.key("description")}
-					label="Description"
-					placeholder="Enter module description"
+					label="Deskripsi"
+					placeholder="Masukkan deskripsi modul"
 					minRows={3}
 				/>
 
@@ -60,11 +60,11 @@ export function WhiteboardForm({
 					form={form}
 					formKey={"whiteboardContent"}
 					key={form.key("whiteboardContent")}
-					label="Whiteboard Canvas"
+					label="Kanvas Papan Tulis"
 				/>
 
 				<Button type="submit" size="lg" mt="lg" loading={isLoading}>
-					Save
+					Simpan
 				</Button>
 			</Stack>
 		</form>

@@ -61,8 +61,8 @@ export function AssignmentGradingForm({
 							: Number.parseFloat(String(values.score));
 					if (Number.isNaN(scoreValue)) {
 						notifications.show({
-							title: "Error",
-							message: "Invalid score value",
+							title: "Kesalahan",
+							message: "Nilai skor tidak valid",
 							color: "red",
 						});
 						return;
@@ -79,15 +79,15 @@ export function AssignmentGradingForm({
 				})}
 			>
 				<Stack gap="md">
-					<Title order={4}>Grade Submission</Title>
+					<Title order={4}>Beri Nilai Pengumpulan</Title>
 
 					<NumberInput
-						label="Score"
-						placeholder="Enter score"
+						label="Skor"
+						placeholder="Masukkan skor"
 						min={0}
 						max={maxGrade ?? 100}
 						key={form.key("score")}
-						description={`Maximum score is ${maxGrade}`}
+						description={`Skor maksimum adalah ${maxGrade}`}
 						{...form.getInputProps("score")}
 					/>
 
@@ -95,13 +95,13 @@ export function AssignmentGradingForm({
 						form={form}
 						formKey="feedback"
 						key={form.key("feedback")}
-						label="Feedback"
-						placeholder="Provide feedback for the student..."
+						label="Umpan Balik"
+						placeholder="Berikan umpan balik untuk siswa..."
 					/>
 
 					<Group justify="flex-end">
 						<Button type="submit" variant="filled" loading={isGrading}>
-							Submit Grade
+							Kirim Nilai
 						</Button>
 						{submission.status === "graded" &&
 							grade?.baseGrade !== null &&
@@ -154,7 +154,7 @@ function RemoveGradeButton({
 			onClick={async () => {
 				if (
 					!window.confirm(
-						"Are you sure you want to unset the grade? This action cannot be undone.",
+						"Apakah Anda yakin ingin membatalkan nilai ini? Tindakan ini tidak dapat dibatalkan.",
 					)
 				)
 					return;
@@ -168,7 +168,7 @@ function RemoveGradeButton({
 				});
 			}}
 		>
-			Unset Grade
+			Batalkan Nilai
 		</Button>
 	);
 }
@@ -209,7 +209,7 @@ function ReleaseGradeButton({
 				});
 			}}
 		>
-			Release Grade
+			Rilis Nilai
 		</Button>
 	);
 }

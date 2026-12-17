@@ -34,18 +34,18 @@ export function ToggleQuizTypeForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={4}>Quiz Type</Title>
+				<Title order={4}>Jenis Kuis</Title>
 				<Select
 					{...form.getInputProps("newType")}
-					label="Quiz Type"
-					description="Choose between a regular quiz or a container quiz with multiple quizzes"
+					label="Jenis Kuis"
+					description="Pilih antara kuis reguler atau kuis wadah dengan beberapa kuis"
 					data={[
-						{ value: "regular", label: "Regular Quiz" },
-						{ value: "container", label: "Container Quiz (Multiple Quizzes)" },
+						{ value: "regular", label: "Kuis Reguler" },
+						{ value: "container", label: "Kuis Wadah (Beberapa Kuis)" },
 					]}
 				/>
 				<Button type="submit" loading={isLoading} disabled={!form.isDirty()}>
-					Save Quiz Type
+					Simpan Jenis Kuis
 				</Button>
 			</Stack>
 		</form>

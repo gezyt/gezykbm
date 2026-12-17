@@ -37,7 +37,9 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		userSession.effectiveUser || userSession.authenticatedUser;
 
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can view system information");
+		throw new ForbiddenResponse(
+			"Hanya admin yang dapat melihat informasi sistem",
+		);
 	}
 
 	// Get platform info and Bun version from global context (static, detected at startup)
@@ -102,13 +104,13 @@ function PlatformInfoSection({
 		<Paper withBorder shadow="sm" p="md" radius="md">
 			<Stack gap="md">
 				<Group justify="space-between">
-					<Title order={2}>Platform Detection</Title>
+					<Title order={2}>Deteksi Platform</Title>
 					<Group gap="xs">
 						<Badge color={platformInfo.detected ? "green" : "red"}>
-							{platformInfo.detected ? "Detected" : "Not Detected"}
+							{platformInfo.detected ? "Terdeteksi" : "Tidak Terdeteksi"}
 						</Badge>
 						<Badge color={confidenceBadgeColorMap[platformInfo.confidence]}>
-							{platformInfo.confidence} confidence
+							Keyakinan: {platformInfo.confidence}
 						</Badge>
 					</Group>
 				</Group>
@@ -125,7 +127,7 @@ function PlatformInfoSection({
 				{platformInfo.info.region && (
 					<Box>
 						<Text size="sm" fw={500} c="dimmed">
-							Region
+							Wilayah
 						</Text>
 						<Text>{platformInfo.info.region}</Text>
 					</Box>
@@ -134,7 +136,7 @@ function PlatformInfoSection({
 				{platformInfo.info.instanceId && (
 					<Box>
 						<Text size="sm" fw={500} c="dimmed">
-							Instance ID
+							ID Instans
 						</Text>
 						<Text>{platformInfo.info.instanceId}</Text>
 					</Box>
@@ -143,7 +145,7 @@ function PlatformInfoSection({
 				{platformInfo.info.appName && (
 					<Box>
 						<Text size="sm" fw={500} c="dimmed">
-							App Name
+							Nama Aplikasi
 						</Text>
 						<Text>{platformInfo.info.appName}</Text>
 					</Box>
@@ -152,7 +154,7 @@ function PlatformInfoSection({
 				{platformInfo.info.version && (
 					<Box>
 						<Text size="sm" fw={500} c="dimmed">
-							Version
+							Versi
 						</Text>
 						<Text>{platformInfo.info.version}</Text>
 					</Box>
@@ -219,16 +221,16 @@ function SystemResourcesSection({
 	return (
 		<Paper withBorder shadow="sm" p="md" radius="md">
 			<Stack gap="md">
-				<Title order={2}>System Resources</Title>
+				<Title order={2}>Sumber Daya Sistem</Title>
 
 				{/* Memory */}
 				<Box>
 					<Group justify="space-between" mb="xs">
 						<Text size="sm" fw={500}>
-							Memory
+							Memori
 						</Text>
 						<Badge color={statusColorMap[memoryStatus]}>
-							{systemResources.memory.percentage.toFixed(1)}% used
+							{systemResources.memory.percentage.toFixed(1)}% terpakai
 						</Badge>
 					</Group>
 					<Progress
@@ -248,7 +250,7 @@ function SystemResourcesSection({
 						</Box>
 						<Box>
 							<Text size="xs" c="dimmed">
-								Used
+								Terpakai
 							</Text>
 							<Text size="sm" fw={500}>
 								{formatBytes(systemResources.memory.used)}
@@ -273,7 +275,7 @@ function SystemResourcesSection({
 					<Group gap="xl">
 						<Box>
 							<Text size="xs" c="dimmed">
-								Cores
+								Inti
 							</Text>
 							<Text size="sm" fw={500}>
 								{systemResources.cpu.cores}
@@ -281,7 +283,7 @@ function SystemResourcesSection({
 						</Box>
 						<Box>
 							<Text size="xs" c="dimmed">
-								Architecture
+								Arsitektur
 							</Text>
 							<Text size="sm" fw={500}>
 								{systemResources.cpu.architecture}
@@ -308,7 +310,7 @@ function SystemResourcesSection({
 								Disk
 							</Text>
 							<Badge color={statusColorMap[diskStatus]}>
-								{systemResources.disk.percentage.toFixed(1)}% used
+								{systemResources.disk.percentage.toFixed(1)}% terpakai
 							</Badge>
 						</Group>
 						<Progress
@@ -328,7 +330,7 @@ function SystemResourcesSection({
 							</Box>
 							<Box>
 								<Text size="xs" c="dimmed">
-									Used
+									Terpakai
 								</Text>
 								<Text size="sm" fw={500}>
 									{formatBytes(systemResources.disk.used)}
@@ -349,7 +351,7 @@ function SystemResourcesSection({
 				{/* OS */}
 				<Box>
 					<Text size="sm" fw={500} mb="xs">
-						Operating System
+						Sistem Operasi
 					</Text>
 					<Group gap="xl">
 						<Box>
@@ -363,7 +365,7 @@ function SystemResourcesSection({
 						{systemResources.os.distribution && (
 							<Box>
 								<Text size="xs" c="dimmed">
-									Distribution
+									Distribusi
 								</Text>
 								<Text size="sm" fw={500}>
 									{systemResources.os.distribution}
@@ -373,7 +375,7 @@ function SystemResourcesSection({
 						{systemResources.os.version && (
 							<Box>
 								<Text size="xs" c="dimmed">
-									Version
+									Versi
 								</Text>
 								<Text size="sm" fw={500}>
 									{systemResources.os.version}
@@ -383,7 +385,7 @@ function SystemResourcesSection({
 						{systemResources.os.codename && (
 							<Box>
 								<Text size="xs" c="dimmed">
-									Codename
+									Nama Kode
 								</Text>
 								<Text size="sm" fw={500}>
 									{systemResources.os.codename}
@@ -396,7 +398,7 @@ function SystemResourcesSection({
 				{/* Server Timezone */}
 				<Box>
 					<Text size="sm" fw={500} c="dimmed">
-						Server Timezone
+						Zona Waktu Server
 					</Text>
 					<Text size="lg" fw={600}>
 						{serverTimezone}
@@ -406,7 +408,7 @@ function SystemResourcesSection({
 				{/* Uptime */}
 				<Box>
 					<Text size="sm" fw={500} c="dimmed">
-						Uptime
+						Waktu Aktif
 					</Text>
 					<Text size="lg" fw={600}>
 						{formatUptime(systemResources.uptime)}
@@ -417,7 +419,7 @@ function SystemResourcesSection({
 				{systemResources.loadAverage && (
 					<Box>
 						<Text size="sm" fw={500} mb="xs">
-							Load Average
+							Rata-rata Beban
 						</Text>
 						<Group gap="xl">
 							<Box>
@@ -479,26 +481,26 @@ export default function SystemPage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Container size="xl" py="xl">
-			<title>System Information | Admin | Paideia LMS</title>
+			<title>Informasi Sistem | Admin | GezyKBM</title>
 			<meta
 				name="description"
-				content="View system and platform information for Paideia LMS"
+				content="Lihat informasi sistem dan platform untuk GezyKBM"
 			/>
 			<meta
 				property="og:title"
-				content="System Information | Admin | Paideia LMS"
+				content="Informasi Sistem | Admin | GezyKBM"
 			/>
 			<meta
 				property="og:description"
-				content="View system and platform information for Paideia LMS"
+				content="Lihat informasi sistem dan platform untuk GezyKBM"
 			/>
 
 			<Stack gap="lg">
 				<Group justify="space-between" align="flex-start">
 					<div>
-						<Title order={1}>System Information</Title>
+						<Title order={1}>Informasi Sistem</Title>
 						<Text c="dimmed" size="sm">
-							View platform detection and system resource information
+							Lihat informasi deteksi platform dan sumber daya sistem
 						</Text>
 					</div>
 					{/* {isRevalidating && (
@@ -510,24 +512,24 @@ export default function SystemPage({ loaderData }: Route.ComponentProps) {
 
 				{versionInfo?.isUpdateAvailable && (
 					<Alert
-						title="Update Available"
+						title="Pembaruan Tersedia"
 						color="blue"
 						variant="light"
 						radius="md"
 					>
 						<Stack gap="xs">
 							<Text size="sm">
-								A newer version of Paideia LMS is available. Current version:{" "}
-								<Code>{packageVersion}</Code>, Latest version:{" "}
+								Versi GezyKBM yang lebih baru tersedia. Versi saat ini:{" "}
+								<Code>{packageVersion}</Code>, Versi terbaru:{" "}
 								<Code>{versionInfo.latestVersion}</Code>
 							</Text>
 							<Box>
 								<Text size="sm" fw={500} mb="xs">
-									To update:
+									Untuk memperbarui:
 								</Text>
 								<Stack gap="xs">
 									<Text size="sm" component="div">
-										<strong>Docker users:</strong>
+										<strong>Pengguna Docker:</strong>
 									</Text>
 									<Code block>
 										docker compose pull{`\n`}
@@ -535,7 +537,7 @@ export default function SystemPage({ loaderData }: Route.ComponentProps) {
 										docker image prune -f
 									</Code>
 									<Text size="sm" component="div" mt="xs">
-										<strong>Other deployments:</strong> Please check{" "}
+										<strong>Penerapan lain:</strong> Silakan periksa{" "}
 										<a
 											href="https://docs.paideialms.com/en/upgrade/"
 											target="_blank"
@@ -551,9 +553,14 @@ export default function SystemPage({ loaderData }: Route.ComponentProps) {
 				)}
 
 				{versionInfo && !versionInfo.isUpdateAvailable && (
-					<Alert title="Up to Date" color="green" variant="light" radius="md">
+					<Alert
+						title="Sudah Terbaru"
+						color="green"
+						variant="light"
+						radius="md"
+					>
 						<Text size="sm">
-							You are running the latest version of Paideia LMS (
+							Anda menjalankan versi terbaru GezyKBM (
 							<Code>{packageVersion}</Code>).
 						</Text>
 					</Alert>
@@ -571,7 +578,7 @@ export default function SystemPage({ loaderData }: Route.ComponentProps) {
 						<Group gap="xl">
 							<Box>
 								<Text size="xs" c="dimmed">
-									Version
+									Versi
 								</Text>
 								<Text size="sm" fw={500}>
 									{bunVersion}
@@ -579,7 +586,7 @@ export default function SystemPage({ loaderData }: Route.ComponentProps) {
 							</Box>
 							<Box>
 								<Text size="xs" c="dimmed">
-									Revision
+									Revisi
 								</Text>
 								<Text size="sm" fw={500} style={{ fontFamily: "monospace" }}>
 									{bunRevision}
@@ -592,16 +599,16 @@ export default function SystemPage({ loaderData }: Route.ComponentProps) {
 				<Paper withBorder shadow="sm" p="md" radius="md">
 					<Stack gap="md">
 						<Group justify="space-between">
-							<Title order={2}>Application</Title>
+							<Title order={2}>Aplikasi</Title>
 							{versionInfo && !versionInfo.isUpdateAvailable && (
 								<Badge color="green" variant="light">
-									Latest
+									Terbaru
 								</Badge>
 							)}
 						</Group>
 						<Box>
 							<Text size="xs" c="dimmed">
-								Version
+								Versi
 							</Text>
 							<Text size="sm" fw={500}>
 								{packageVersion}

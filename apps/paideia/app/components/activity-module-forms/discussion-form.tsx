@@ -37,7 +37,7 @@ export function DiscussionForm({
 		},
 		validate: {
 			title: (value) =>
-				value.trim().length === 0 ? "Title is required" : null,
+				value.trim().length === 0 ? "Judul wajib diisi" : null,
 		},
 	});
 
@@ -47,8 +47,8 @@ export function DiscussionForm({
 				<TextInput
 					{...form.getInputProps("title")}
 					key={form.key("title")}
-					label="Title"
-					placeholder="Enter module title"
+					label="Judul"
+					placeholder="Masukkan judul modul"
 					required
 					withAsterisk
 				/>
@@ -56,25 +56,25 @@ export function DiscussionForm({
 				<Textarea
 					{...form.getInputProps("description")}
 					key={form.key("description")}
-					label="Description"
-					placeholder="Enter module description"
+					label="Deskripsi"
+					placeholder="Masukkan deskripsi modul"
 					minRows={3}
 				/>
 
 				<Title order={4} mt="md">
-					Discussion Settings
+					Pengaturan Diskusi
 				</Title>
 
 				<FormableSimpleRichTextEditor
 					form={form}
 					key={form.key("discussionInstructions")}
 					formKey={"discussionInstructions"}
-					label="Instructions"
-					placeholder="Enter discussion instructions..."
+					label="Petunjuk"
+					placeholder="Masukkan petunjuk diskusi..."
 				/>
 
 				<Button type="submit" size="lg" mt="lg" loading={isLoading}>
-					Save
+					Simpan
 				</Button>
 			</Stack>
 		</form>

@@ -37,7 +37,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		payload,
 		req: payloadRequest,
 	}).getOrElse(() => {
-		throw new ForbiddenResponse("Failed to get maintenance settings");
+		throw new ForbiddenResponse("Gagal mengambil pengaturan pemeliharaan");
 	});
 
 	return { settings };
@@ -80,7 +80,7 @@ const updateMaintenanceAction = updateMaintenanceRpc.createAction(
 		if (currentUser.role !== "admin") {
 			return forbidden({
 				success: false,
-				error: "Only admins can access this area",
+				error: "Hanya admin yang dapat mengakses area ini",
 			});
 		}
 
@@ -125,8 +125,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Maintenance settings updated",
-			message: "Your changes have been saved.",
+			title: "Pengaturan pemeliharaan diperbarui",
+			message: "Perubahan Anda telah disimpan.",
 			color: "green",
 		});
 	} else if (
@@ -135,8 +135,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData?.status === StatusCode.Forbidden
 	) {
 		notifications.show({
-			title: "Failed to update",
-			message: actionData?.error || "Failed to update maintenance settings",
+			title: "Gagal memperbarui",
+			message: actionData?.error || "Gagal memperbarui pengaturan pemeliharaan",
 			color: "red",
 		});
 	}
@@ -163,20 +163,20 @@ export default function AdminMaintenance({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Stack gap="md" my="lg">
-			<title>Maintenance Mode | Admin | Paideia LMS</title>
-			<meta name="description" content="Configure maintenance mode settings" />
+			<title>Mode Pemeliharaan | Admin | GezyKBM</title>
+			<meta name="description" content="Atur pengaturan mode pemeliharaan" />
 			<meta
 				property="og:title"
-				content="Maintenance Mode | Admin | Paideia LMS"
+				content="Mode Pemeliharaan | Admin | GezyKBM"
 			/>
 			<meta
 				property="og:description"
-				content="Configure maintenance mode settings"
+				content="Atur pengaturan mode pemeliharaan"
 			/>
-			<Title order={2}>Maintenance Mode</Title>
+			<Title order={2}>Mode Pemeliharaan</Title>
 			<Text c="dimmed" size="sm">
-				When maintenance mode is enabled, only administrators can access the
-				system. All other users will be blocked from logging in.
+				Ketika mode pemeliharaan diaktifkan, hanya administrator yang dapat
+				mengakses sistem. Semua pengguna lain akan diblokir untuk masuk.
 			</Text>
 			<form
 				onSubmit={form.onSubmit(async (values) => {
@@ -191,11 +191,11 @@ export default function AdminMaintenance({ loaderData }: Route.ComponentProps) {
 					<Switch
 						{...form.getInputProps("maintenanceMode", { type: "checkbox" })}
 						key={form.key("maintenanceMode")}
-						label="Enable Maintenance Mode"
+						label="Aktifkan Mode Pemeliharaan"
 					/>
 					<Group justify="flex-start" mt="sm">
 						<Button type="submit" loading={isLoading} disabled={isLoading}>
-							Save changes
+							Simpan perubahan
 						</Button>
 					</Group>
 				</Stack>

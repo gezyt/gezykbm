@@ -64,30 +64,30 @@ export function RankingScoringForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Scoring</Title>
+				<Title order={5}>Penskoran</Title>
 				<Select
 					{...form.getInputProps("mode")}
-					label="Scoring Mode"
+					label="Mode Penskoran"
 					data={[
-						{ value: "exact-order", label: "Exact Order Required" },
-						{ value: "partial-order", label: "Partial Credit Per Position" },
+						{ value: "exact-order", label: "Urutan Tepat Diperlukan" },
+						{ value: "partial-order", label: "Kredit Sebagian per Posisi" },
 					]}
 				/>
 				<NumberInput
 					{...form.getInputProps("maxPoints")}
-					label="Maximum Points"
+					label="Poin Maksimum"
 					min={0}
 				/>
 				{form.values.mode === "partial-order" && (
 					<NumberInput
 						{...form.getInputProps("pointsPerCorrectPosition")}
-						label="Points Per Correct Position"
+						label="Poin per Posisi Benar"
 						min={0}
 						step={0.1}
 					/>
 				)}
 				<Button type="submit" loading={isLoading}>
-					Save Scoring
+					Simpan Penskoran
 				</Button>
 			</Stack>
 		</form>

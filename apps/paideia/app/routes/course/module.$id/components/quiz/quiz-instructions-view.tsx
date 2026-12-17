@@ -78,7 +78,7 @@ function StartQuizButton({
 				onClick={handleStartQuiz}
 				loading={isLoading}
 			>
-				Continue Quiz (Attempt {attemptCount})
+				Lanjutkan Kuis (Percobaan {attemptCount})
 			</Button>
 		);
 	}
@@ -93,7 +93,7 @@ function StartQuizButton({
 			onClick={handleStartQuiz}
 			loading={isLoading}
 		>
-			{completedCount > 0 ? "Start New Attempt" : "Start Quiz"}
+			{completedCount > 0 ? "Mulai Percobaan Baru" : "Mulai Kuis"}
 		</Button>
 	);
 }
@@ -125,8 +125,8 @@ export function QuizInstructionsView({
 		return (
 			<Paper withBorder p="xl" radius="md">
 				<Stack gap="md">
-					<Title order={3}>Quiz Instructions</Title>
-					<Text c="dimmed">No quiz data available.</Text>
+					<Title order={3}>Petunjuk Kuis</Title>
+					<Text c="dimmed">Tidak ada data kuis tersedia.</Text>
 				</Stack>
 			</Paper>
 		);
@@ -188,7 +188,7 @@ export function QuizInstructionsView({
 		<Paper withBorder p="xl" radius="md">
 			<Stack gap="lg">
 				<Group justify="space-between" align="flex-start">
-					<Title order={3}>Quiz Instructions</Title>
+					<Title order={3}>Petunjuk Kuis</Title>
 					<Group gap="sm">
 						{canPreview && (
 							<Button
@@ -203,7 +203,7 @@ export function QuizInstructionsView({
 								}}
 								loading={isPreviewing}
 							>
-								Preview Quiz
+								Pratinjau Kuis
 							</Button>
 						)}
 						{moduleLinkId ? (
@@ -225,10 +225,10 @@ export function QuizInstructionsView({
 									}}
 								>
 									{hasInProgressAttempt
-										? `Continue Quiz (Attempt ${attemptCount})`
+										? `Lanjutkan Kuis (Percobaan ${attemptCount})`
 										: completedCount > 0
-											? "Start New Attempt"
-											: "Start Quiz"}
+											? "Mulai Percobaan Baru"
+											: "Mulai Kuis"}
 								</Button>
 							)
 						)}
@@ -240,35 +240,38 @@ export function QuizInstructionsView({
 						color={canStartMore ? "blue" : "yellow"}
 						icon={<IconInfoCircle size={16} />}
 					>
-						{attemptCount} of {maxAttempts} attempt
-						{maxAttempts !== 1 ? "s" : ""} used
-						{!canStartMore && !canStartAttempt && " - Maximum attempts reached"}
+						{attemptCount} dari {maxAttempts} percobaan
+						{maxAttempts !== 1 ? "" : ""} terpakai
+						{!canStartMore &&
+							!canStartAttempt &&
+							" - Percobaan maksimum tercapai"}
 					</Alert>
 				)}
 
 				{effectiveTimeLimit ? (
 					<Alert color="blue" icon={<IconClock size={16} />}>
 						<Text size="sm" fw={500}>
-							Time Limit: {formatTimeLimit(effectiveTimeLimit)}
+							Batas Waktu: {formatTimeLimit(effectiveTimeLimit)}
 						</Text>
 						<Text size="xs" c="dimmed" mt={4}>
-							The timer will start when you begin the quiz and cannot be paused.
+							Penghitung waktu akan mulai saat Anda memulai kuis dan tidak dapat
+							dijeda.
 						</Text>
 					</Alert>
 				) : (
-					<Text c="dimmed">Time limit: N/A</Text>
+					<Text c="dimmed">Batas waktu: N/A</Text>
 				)}
 
 				{Boolean(quiz.points) && (
 					<Text size="sm" c="dimmed">
-						Total Points: {quiz.points}
+						Total Poin: {quiz.points}
 					</Text>
 				)}
 
 				{quiz.instructions ? (
 					<div>
 						<Text size="sm" fw={500} mb="xs">
-							Instructions:
+							Petunjuk:
 						</Text>
 						<Typography
 							className="tiptap"
@@ -281,14 +284,14 @@ export function QuizInstructionsView({
 						/>
 					</div>
 				) : (
-					<Text c="dimmed">No instructions provided.</Text>
+					<Text c="dimmed">Tidak ada petunjuk.</Text>
 				)}
 
 				{shouldShowAlert && (
 					<Alert color="yellow" icon={<IconInfoCircle size={16} />}>
 						{isRegularQuiz
-							? "This quiz has no questions. Please add questions to the quiz before students can take it."
-							: "This quiz has no nested quizzes. Please add nested quizzes to the quiz before students can take it."}
+							? "Kuis ini belum memiliki soal. Silakan tambahkan soal ke kuis sebelum siswa dapat mengerjakannya."
+							: "Kuis ini belum memiliki kuis bersarang. Silakan tambahkan kuis bersarang ke kuis sebelum siswa dapat mengerjakannya."}
 					</Alert>
 				)}
 			</Stack>

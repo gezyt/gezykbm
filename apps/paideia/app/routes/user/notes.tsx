@@ -127,7 +127,7 @@ const createActionRpc = typeCreateActionRpc<Route.ActionArgs>({
 
 const createDeleteNoteActionRpc = createActionRpc({
 	formDataSchema: z.object({
-		noteId: z.coerce.number().int().positive("Invalid note ID"),
+		noteId: z.coerce.number().int().positive("ID catatan tidak valid"),
 	}),
 	method: "DELETE",
 });
@@ -138,14 +138,14 @@ const deleteNoteAction = createDeleteNoteActionRpc.createAction(
 		const userSession = context.get(userContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak berwenang" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser || userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak berwenang" });
 		}
 
 		const result = await tryDeleteNote({
@@ -158,7 +158,7 @@ const deleteNoteAction = createDeleteNoteActionRpc.createAction(
 			return badRequest({ error: result.error.message });
 		}
 
-		return ok({ message: "Note deleted successfully" });
+		return ok({ message: "Catatan berhasil dihapus" });
 	},
 );
 
@@ -175,8 +175,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Note deleted",
-			message: "Your note has been deleted successfully",
+			title: "Catatan dihapus",
+			message: "Catatan Anda berhasil dihapus",
 			color: "green",
 		});
 	} else if (
@@ -184,7 +184,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData?.status === StatusCode.Unauthorized
 	) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData.error,
 			color: "red",
 		});
@@ -209,7 +209,7 @@ function HeatmapSection({
 	return (
 		<Paper withBorder shadow="md" p="xl" radius="md">
 			<Title order={3} mb="md">
-				Activity Heatmap
+				Peta Panas Aktivitas
 			</Title>
 
 			{availableYears.length > 1 && (
@@ -235,8 +235,8 @@ function HeatmapSection({
 					getTooltipLabel={({ date, value }) =>
 						`${dayjs(date).format("DD MMM, YYYY")} – ${
 							value === null || value === 0
-								? "No notes"
-								: `${value} note${value > 1 ? "s" : ""}`
+								? "Tidak ada catatan"
+								: `${value} catatan`
 						}`
 					}
 					rectSize={16}
@@ -299,7 +299,7 @@ function CalendarSection({
 			style={{ flex: "0 0 auto" }}
 		>
 			<Title order={3} mb="md">
-				Calendar
+				Kalender
 			</Title>
 			<Calendar
 				getDayProps={getDayProps}
@@ -317,8 +317,8 @@ function CalendarSection({
 						<Tooltip
 							label={
 								noteCount > 0
-									? `${noteCount} note${noteCount > 1 ? "s" : ""} on ${dayjs(localDate).format("MMM D, YYYY")}`
-									: `No notes on ${dayjs(localDate).format("MMM D, YYYY")}`
+									? `${noteCount} catatan pada ${dayjs(localDate).format("MMM D, YYYY")}`
+									: `Tidak ada catatan pada ${dayjs(localDate).format("MMM D, YYYY")}`
 							}
 							withArrow
 						>
@@ -348,8 +348,7 @@ function CalendarSection({
 				<Text size="sm" c="dimmed" mt="md" ta="center">
 					{dayjs(selectedDate).format("MMMM D, YYYY")}
 					<br />
-					{filteredNotes.length} note
-					{filteredNotes.length !== 1 ? "s" : ""}
+					{filteredNotes.length} catatan
 				</Text>
 			)}
 			{selectedDate && (
@@ -361,7 +360,7 @@ function CalendarSection({
 					style={{ cursor: "pointer" }}
 					onClick={() => setQueryParams({ date: null })}
 				>
-					Clear filter
+					Hapus filter
 				</Text>
 			)}
 		</Paper>
@@ -386,7 +385,7 @@ function NotesSection({
 	const handleDeleteNote = (noteId: number) => {
 		if (
 			!window.confirm(
-				"Are you sure you want to delete this note? This action cannot be undone.",
+				"Apakah Anda yakin ingin menghapus catatan ini? Tindakan ini tidak dapat dibatalkan.",
 			)
 		) {
 			return;
@@ -413,8 +412,8 @@ function NotesSection({
 			<Group justify="space-between" mb="md">
 				<Title order={3}>
 					{selectedDate
-						? `${filteredNotes.length} Notes on ${dayjs(selectedDate).format("MMM DD, YYYY")}`
-						: "All Notes"}
+						? `${filteredNotes.length} Catatan pada ${dayjs(selectedDate).format("MMM DD, YYYY")}`
+						: "Semua Catatan"}
 				</Title>
 				{selectedDate && (
 					<Text
@@ -423,14 +422,14 @@ function NotesSection({
 						style={{ cursor: "pointer" }}
 						onClick={() => setQueryParams({ date: null })}
 					>
-						Clear filter
+						Hapus filter
 					</Text>
 				)}
 			</Group>
 
 			{filteredNotes.length === 0 ? (
 				<Text c="dimmed" ta="center" py="xl">
-					{selectedDate ? "No notes on this date." : "No notes yet."}
+					{selectedDate ? "Tidak ada catatan pada tanggal ini." : "Belum ada catatan."}
 				</Text>
 			) : (
 				<Stack gap="md">
@@ -463,7 +462,7 @@ function NotesSection({
 										<Text size="xs" c="dimmed">
 											{dayjs(note.createdAt).format("MMM DD, YYYY h:mm A")}
 										</Text>
-										{note.isPublic && <Badge size="xs">Public</Badge>}
+										{note.isPublic && <Badge size="xs">Publik</Badge>}
 									</Group>
 									{canEdit && (
 										<Group gap="xs">
@@ -473,7 +472,7 @@ function NotesSection({
 												variant="subtle"
 												color="blue"
 												size="sm"
-												aria-label="Edit note"
+												aria-label="Ubah catatan"
 											>
 												<IconEdit size={16} />
 											</ActionIcon>
@@ -482,7 +481,7 @@ function NotesSection({
 												variant="subtle"
 												color="red"
 												size="sm"
-												aria-label="Delete note"
+												aria-label="Hapus catatan"
 											>
 												<IconTrash size={16} />
 											</ActionIcon>
@@ -513,7 +512,7 @@ export default function NotesPage({ loaderData }: Route.ComponentProps) {
 		timeZone,
 		searchParams,
 	} = loaderData;
-	const fullName = `${user.firstName} ${user.lastName}`.trim() || "Anonymous";
+	const fullName = `${user.firstName} ${user.lastName}`.trim() || "Anonim";
 
 	const [selectedYear, setSelectedYear] = useState(
 		availableYears[0] || new Date().getFullYear(),
@@ -550,29 +549,29 @@ export default function NotesPage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Container size="lg" py="xl">
-			<title>{`Notes | ${fullName} | Paideia LMS`}</title>
+			<title>{`Catatan | ${fullName} | GezyKBM`}</title>
 			<meta
 				name="description"
-				content={`View ${isOwnProfile ? "your" : fullName + "'s"} notes`}
+				content={`Lihat catatan ${isOwnProfile ? "Anda" : fullName}`}
 			/>
-			<meta property="og:title" content={`Notes | ${fullName} | Paideia LMS`} />
+			<meta property="og:title" content={`Catatan | ${fullName} | GezyKBM`} />
 			<meta
 				property="og:description"
-				content={`View ${isOwnProfile ? "your" : fullName + "'s"} notes`}
+				content={`Lihat catatan ${isOwnProfile ? "Anda" : fullName}`}
 			/>
 
 			<Stack gap="xl">
 				<Group justify="space-between" align="center">
 					<Title order={1}>
-						{isOwnProfile ? "My Notes" : `${fullName}'s Notes`}
+						{isOwnProfile ? "Catatan Saya" : `Catatan ${fullName}`}
 					</Title>
 					<Group gap="md">
 						<Text size="sm" c="dimmed">
-							{notes.length} note{notes.length !== 1 ? "s" : ""}
+							{notes.length} catatan
 						</Text>
 						{canCreateNotes && isOwnProfile && (
 							<Button component={Link} to="/user/note/create">
-								Create Note
+								Buat Catatan
 							</Button>
 						)}
 					</Group>

@@ -45,15 +45,15 @@ import {
 } from "app/routes/course.$id.settings";
 
 const DAY_NAMES = [
-	"Sunday",
-	"Monday",
-	"Tuesday",
-	"Wednesday",
-	"Thursday",
-	"Friday",
-	"Saturday",
+	"Minggu",
+	"Senin",
+	"Selasa",
+	"Rabu",
+	"Kamis",
+	"Jumat",
+	"Sabtu",
 ];
-const DAY_ABBREVS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const DAY_ABBREVS = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
 const DEFAULT_START_TIME = "09:00";
 const DEFAULT_END_TIME = "12:00";
 
@@ -269,7 +269,7 @@ export function CourseScheduleManager({
 			// Show confirmation and delete recurring schedule
 			if (
 				confirm(
-					"Are you sure you want to delete this recurring schedule pattern?",
+					"Apakah Anda yakin ingin menghapus pola jadwal berulang ini?",
 				)
 			) {
 				removeRecurring({
@@ -279,7 +279,7 @@ export function CourseScheduleManager({
 			}
 		} else if (type === "specific" && typeof index === "number") {
 			// Show confirmation and delete specific date
-			if (confirm("Are you sure you want to delete this specific date?")) {
+			if (confirm("Apakah Anda yakin ingin menghapus tanggal tertentu ini?")) {
 				removeSpecific({
 					values: { index },
 					params: { courseId },
@@ -290,7 +290,7 @@ export function CourseScheduleManager({
 
 	return (
 		<Stack gap="lg">
-			<Title order={4}>Course Schedule</Title>
+			<Title order={4}>Jadwal Kursus</Title>
 
 			{/* FullCalendar View */}
 			<Paper withBorder p="md">
@@ -299,10 +299,10 @@ export function CourseScheduleManager({
 						leftSection={<IconPlus size={16} />}
 						onClick={() => addScheduleModalRef.current?.open()}
 					>
-						Add Schedule
+						Tambah Jadwal
 					</Button>
 					<MonthPickerInput
-						label="Navigate to month"
+						label="Ke bulan"
 						value={selectedMonth}
 						onChange={(value: string | null) => {
 							setSelectedMonth(value);
@@ -385,38 +385,38 @@ const AddScheduleModal = forwardRef<
 		validate: {
 			date: (value, values) => {
 				if (values.type === "specific") {
-					if (!value) return "Date is required";
+					if (!value) return "Tanggal wajib diisi";
 					// Check if value is a string before regex test, or if it is a Date object
 					const dateStr =
 						typeof value === "string"
 							? value
 							: dayjs(value).format("YYYY-MM-DD");
 					if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
-						return "Date must be in YYYY-MM-DD format";
+						return "Tanggal harus dalam format YYYY-MM-DD";
 					}
 				}
 				return null;
 			},
 			daysOfWeek: (value, values) => {
 				if (values.type === "recurring" && value.length === 0) {
-					return "Select at least one day";
+					return "Pilih minimal satu hari";
 				}
 				return null;
 			},
 			startTime: (value) => {
-				if (!value) return "Start time is required";
+				if (!value) return "Waktu mulai wajib diisi";
 				if (!/^([0-1][0-9]|2[0-3]):[0-5][0-9]$/.test(value)) {
-					return "Time must be in HH:mm format";
+					return "Waktu harus dalam format HH:mm";
 				}
 				return null;
 			},
 			endTime: (value, values) => {
-				if (!value) return "End time is required";
+				if (!value) return "Waktu selesai wajib diisi";
 				if (!/^([0-1][0-9]|2[0-3]):[0-5][0-9]$/.test(value)) {
-					return "Time must be in HH:mm format";
+					return "Waktu harus dalam format HH:mm";
 				}
 				if (values.startTime && value <= values.startTime) {
-					return "End time must be later than start time";
+					return "Waktu selesai harus lebih akhir daripada waktu mulai";
 				}
 				return null;
 			},
@@ -491,7 +491,7 @@ const AddScheduleModal = forwardRef<
 			opened={opened}
 			onClose={() => setOpened(false)}
 			onExitTransitionEnd={() => form.reset()}
-			title="Add Schedule"
+			title="Tambah Jadwal"
 			size="lg"
 		>
 			<form onSubmit={handleSubmit}>
@@ -499,15 +499,15 @@ const AddScheduleModal = forwardRef<
 					<SegmentedControl
 						fullWidth
 						data={[
-							{ label: "Specific Date", value: "specific" },
-							{ label: "Recurring Schedule", value: "recurring" },
+							{ label: "Tanggal Tertentu", value: "specific" },
+							{ label: "Jadwal Berulang", value: "recurring" },
 						]}
 						{...form.getInputProps("type")}
 					/>
 
 					{form.values.type === "recurring" ? (
 						<>
-							<Input.Wrapper label="Days of Week" required withAsterisk>
+							<Input.Wrapper label="Hari dalam Seminggu" required withAsterisk>
 								<Group gap="xs" mt="xs">
 									{DAY_NAMES.map((_, index) => (
 										<Checkbox
@@ -534,7 +534,7 @@ const AddScheduleModal = forwardRef<
 							<Group grow>
 								<DateInput
 									{...form.getInputProps("startDate")}
-									label="Start Date range (optional)"
+									label="Rentang Tanggal Mulai (opsional)"
 									value={
 										form.values.startDate
 											? new Date(form.values.startDate)
@@ -550,7 +550,7 @@ const AddScheduleModal = forwardRef<
 								/>
 								<DateInput
 									{...form.getInputProps("endDate")}
-									label="End Date range (optional)"
+									label="Rentang Tanggal Selesai (opsional)"
 									value={
 										form.values.endDate ? new Date(form.values.endDate) : null
 									}
@@ -567,7 +567,7 @@ const AddScheduleModal = forwardRef<
 					) : (
 						<DateInput
 							{...form.getInputProps("date")}
-							label="Date"
+							label="Tanggal"
 							value={form.values.date ? new Date(form.values.date) : null}
 							onChange={(date) =>
 								form.setFieldValue(
@@ -583,14 +583,14 @@ const AddScheduleModal = forwardRef<
 					<Group grow>
 						<TextInput
 							{...form.getInputProps("startTime")}
-							label="Start Time"
+							label="Waktu Mulai"
 							type="time"
 							required
 							withAsterisk
 						/>
 						<TextInput
 							{...form.getInputProps("endTime")}
-							label="End Time"
+							label="Waktu Selesai"
 							type="time"
 							required
 							withAsterisk
@@ -604,10 +604,10 @@ const AddScheduleModal = forwardRef<
 							disabled={isLoading}
 							type="button"
 						>
-							Cancel
+							Batal
 						</Button>
 						<Button type="submit" loading={isLoading}>
-							Add
+							Tambah
 						</Button>
 					</Group>
 				</Stack>

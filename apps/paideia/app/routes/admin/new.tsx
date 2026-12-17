@@ -76,7 +76,7 @@ export const loader = createRouteLoader()(
 		}
 
 		if (currentUser.role !== "admin") {
-			throw new ForbiddenResponse("Only admins can create users");
+			throw new ForbiddenResponse("Hanya admin yang dapat membuat pengguna");
 		}
 
 		return {
@@ -129,7 +129,7 @@ const createAction = createUserRpc.createAction(
 		if (currentUser.role !== "admin") {
 			return forbidden({
 				success: false,
-				error: "Only admins can create users",
+				error: "Hanya admin yang dapat membuat pengguna",
 			});
 		}
 
@@ -158,7 +158,7 @@ const createAction = createUserRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "User created successfully",
+			message: "Pengguna berhasil dibuat",
 			id: createResult.value.id,
 		});
 	},
@@ -180,8 +180,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "User created",
-			message: actionData.message || "The user has been created successfully",
+			title: "Pengguna dibuat",
+			message: actionData.message || "Pengguna telah berhasil dibuat",
 			color: "green",
 		});
 		// Redirect to the newly created user's profile using route param
@@ -194,8 +194,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData?.status === StatusCode.Forbidden
 	) {
 		notifications.show({
-			title: "Creation failed",
-			message: actionData?.error || "Failed to create user",
+			title: "Gagal membuat",
+			message: actionData?.error || "Gagal membuat pengguna",
 			color: "red",
 		});
 	}
@@ -221,20 +221,21 @@ export default function NewUserPage() {
 		},
 		validate: {
 			email: (value) => {
-				if (!value) return "Email is required";
+				if (!value) return "Email wajib diisi";
 				if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-					return "Invalid email format";
+					return "Format email tidak valid";
 				}
 				return null;
 			},
 			password: (value) => {
-				if (!value) return "Password is required";
-				if (value.length < 8) return "Password must be at least 8 characters";
+				if (!value) return "Kata sandi wajib diisi";
+				if (value.length < 8)
+					return "Kata sandi harus terdiri dari setidaknya 8 karakter";
 				return null;
 			},
-			firstName: (value) => (!value ? "First name is required" : null),
-			lastName: (value) => (!value ? "Last name is required" : null),
-			role: (value) => (!value ? "Role is required" : null),
+			firstName: (value) => (!value ? "Nama depan wajib diisi" : null),
+			lastName: (value) => (!value ? "Nama belakang wajib diisi" : null),
+			role: (value) => (!value ? "Peran wajib diisi" : null),
 		},
 	});
 
@@ -266,23 +267,23 @@ export default function NewUserPage() {
 
 	return (
 		<Container size="sm" py="xl">
-			<title>Create New User | Admin | Paideia LMS</title>
+			<title>Buat Pengguna Baru | Admin | GezyKBM</title>
 			<meta
 				name="description"
-				content="Create a new user account in Paideia LMS"
+				content="Buat akun pengguna baru di GezyKBM"
 			/>
 			<meta
 				property="og:title"
-				content="Create New User | Admin | Paideia LMS"
+				content="Buat Pengguna Baru | Admin | GezyKBM"
 			/>
 			<meta
 				property="og:description"
-				content="Create a new user account in Paideia LMS"
+				content="Buat akun pengguna baru di GezyKBM"
 			/>
 
 			<Paper withBorder shadow="md" p="xl" radius="md">
 				<Title order={2} mb="xl">
-					Create New User
+					Buat Pengguna Baru
 				</Title>
 
 				<form onSubmit={form.onSubmit(handleSubmit)}>
@@ -294,7 +295,7 @@ export default function NewUserPage() {
 							<Stack align="center" gap="md">
 								<Avatar
 									src={avatarPreview}
-									alt="Profile"
+									alt="Profil"
 									size={120}
 									radius={120}
 								/>
@@ -302,8 +303,8 @@ export default function NewUserPage() {
 									onDrop={handleDrop}
 									onReject={() => {
 										notifications.show({
-											title: "Upload failed",
-											message: "File must be an image under 5MB",
+											title: "Unggahan gagal",
+											message: "Berkas harus berupa gambar di bawah 5MB",
 											color: "red",
 										});
 									}}
@@ -343,10 +344,10 @@ export default function NewUserPage() {
 
 										<div>
 											<Text size="sm" inline>
-												Drag image here or click to select
+												Seret gambar ke sini atau klik untuk memilih
 											</Text>
 											<Text size="xs" c="dimmed" inline mt={7}>
-												Image should not exceed 5MB
+												Gambar tidak boleh melebihi 5MB
 											</Text>
 										</div>
 									</Group>
@@ -366,41 +367,41 @@ export default function NewUserPage() {
 						<PasswordInput
 							{...form.getInputProps("password")}
 							key={form.key("password")}
-							label="Password"
-							placeholder="Enter password"
+							label="Kata Sandi"
+							placeholder="Masukkan kata sandi"
 							required
-							description="Password must be at least 8 characters"
+							description="Kata sandi harus terdiri dari setidaknya 8 karakter"
 						/>
 
 						<TextInput
 							{...form.getInputProps("firstName")}
 							key={form.key("firstName")}
-							label="First Name"
-							placeholder="Enter first name"
+							label="Nama Depan"
+							placeholder="Masukkan nama depan"
 							required
 						/>
 
 						<TextInput
 							{...form.getInputProps("lastName")}
 							key={form.key("lastName")}
-							label="Last Name"
-							placeholder="Enter last name"
+							label="Nama Belakang"
+							placeholder="Masukkan nama belakang"
 							required
 						/>
 
 						<Select
 							{...form.getInputProps("role")}
 							key={form.key("role")}
-							label="Role"
-							placeholder="Select role"
+							label="Peran"
+							placeholder="Pilih peran"
 							required
 							data={
 								[
 									{ value: "admin", label: "Admin" },
-									{ value: "content-manager", label: "Content Manager" },
-									{ value: "analytics-viewer", label: "Analytics Viewer" },
-									{ value: "instructor", label: "Instructor" },
-									{ value: "student", label: "Student" },
+									{ value: "content-manager", label: "Pengelola Konten" },
+									{ value: "analytics-viewer", label: "Penampil Analitik" },
+									{ value: "instructor", label: "Guru" },
+									{ value: "student", label: "Siswa" },
 								] satisfies (typeof Users)["fields"][3]["options"]
 							}
 						/>
@@ -409,14 +410,14 @@ export default function NewUserPage() {
 							{...form.getInputProps("bio")}
 							key={form.key("bio")}
 							label="Bio"
-							placeholder="Tell us about this user"
+							placeholder="Ceritakan tentang pengguna ini"
 							minRows={4}
 							maxRows={8}
 						/>
 
 						<Group justify="flex-end" mt="md">
 							<Button type="submit" loading={isLoading} disabled={isLoading}>
-								Create User
+								Buat Pengguna
 							</Button>
 						</Group>
 					</Stack>

@@ -48,7 +48,7 @@ export async function loader({ context }: Route.LoaderArgs) {
 	const currentUser =
 		userSession.effectiveUser ?? userSession.authenticatedUser;
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can access this area");
+		throw new ForbiddenResponse("Hanya admin yang dapat mengakses area ini");
 	}
 
 	const settings = await tryGetAppearanceSettings({
@@ -59,7 +59,7 @@ export async function loader({ context }: Route.LoaderArgs) {
 	});
 
 	if (!settings.ok) {
-		throw new ForbiddenResponse("Failed to get appearance settings");
+		throw new ForbiddenResponse("Gagal mengambil pengaturan tampilan");
 	}
 
 	return { settings: settings.value };
@@ -74,7 +74,7 @@ const updateAppearanceSettingsRpc = createActionRpc({
 		additionalCssStylesheets: z
 			.array(
 				z.object({
-					url: z.url("Must be a valid URL"),
+					url: z.url("Harus berupa URL yang valid"),
 				}),
 			)
 			.optional(),
@@ -93,7 +93,7 @@ const updateAppearanceSettingsAction = updateAppearanceSettingsRpc.createAction(
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 		if (currentUser.role !== "admin") {
-			return forbidden({ error: "Only admins can access this area" });
+			return forbidden({ error: "Hanya admin yang dapat mengakses area ini" });
 		}
 
 		const updateResult = await tryUpdateAppearanceSettings({
@@ -132,8 +132,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Appearance settings updated",
-			message: "Your changes have been saved.",
+			title: "Pengaturan tampilan diperbarui",
+			message: "Perubahan Anda telah disimpan.",
 			color: "green",
 		});
 	} else if (
@@ -142,7 +142,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData?.status === StatusCode.Forbidden
 	) {
 		notifications.show({
-			title: "Failed to update",
+			title: "Gagal memperbarui",
 			message: actionData.error,
 			color: "red",
 		});
@@ -207,24 +207,25 @@ export default function AdminAppearance({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Stack gap="md" my="lg">
-			<title>Additional CSS Stylesheets | Admin | Paideia LMS</title>
+			<title>Lembar Gaya CSS Tambahan | Admin | GezyKBM</title>
 			<meta
 				name="description"
-				content="Add external CSS stylesheet URLs that will be loaded on all pages. Stylesheets are loaded in the order listed, allowing you to control CSS cascade precedence. Only HTTP and HTTPS URLs are supported."
+				content="Tambahkan URL lembar gaya CSS eksternal yang akan dimuat di semua halaman. Lembar gaya dimuat sesuai urutan yang tercantum, sehingga Anda dapat mengendalikan prioritas kaskade CSS. Hanya URL HTTP dan HTTPS yang didukung."
 			/>
 			<meta
 				property="og:title"
-				content="Additional CSS Stylesheets | Admin | Paideia LMS"
+				content="Lembar Gaya CSS Tambahan | Admin | GezyKBM"
 			/>
 			<meta
 				property="og:description"
-				content="Add external CSS stylesheet URLs that will be loaded on all pages. Stylesheets are loaded in the order listed, allowing you to control CSS cascade precedence. Only HTTP and HTTPS URLs are supported."
+				content="Tambahkan URL lembar gaya CSS eksternal yang akan dimuat di semua halaman. Lembar gaya dimuat sesuai urutan yang tercantum, sehingga Anda dapat mengendalikan prioritas kaskade CSS. Hanya URL HTTP dan HTTPS yang didukung."
 			/>
-			<Title order={2}>Additional CSS Stylesheets</Title>
+			<Title order={2}>Lembar Gaya CSS Tambahan</Title>
 			<Text c="dimmed" size="sm">
-				Add external CSS stylesheet URLs that will be loaded on all pages.
-				Stylesheets are loaded in the order listed, allowing you to control CSS
-				cascade precedence. Only HTTP and HTTPS URLs are supported.
+				Tambahkan URL lembar gaya CSS eksternal yang akan dimuat di semua
+				halaman. Lembar gaya dimuat sesuai urutan yang tercantum, sehingga Anda
+				dapat mengendalikan prioritas kaskade CSS. Hanya URL HTTP dan HTTPS yang
+				didukung.
 			</Text>
 			<form method="post" onSubmit={handleSubmit}>
 				<Stack gap="sm">
@@ -247,7 +248,7 @@ export default function AdminAppearance({ loaderData }: Route.ComponentProps) {
 									!form
 										.getValues()
 										.stylesheets[index]?.url.match(/^https?:\/\/.+/)
-										? "Must be a valid HTTP or HTTPS URL"
+										? "Harus berupa URL HTTP atau HTTPS yang valid"
 										: undefined
 								}
 							/>
@@ -256,7 +257,7 @@ export default function AdminAppearance({ loaderData }: Route.ComponentProps) {
 									variant="subtle"
 									onClick={() => moveStylesheet(index, "up")}
 									disabled={index === 0}
-									aria-label="Move up"
+									aria-label="Pindah ke atas"
 								>
 									<IconArrowUp size={16} />
 								</ActionIcon>
@@ -264,7 +265,7 @@ export default function AdminAppearance({ loaderData }: Route.ComponentProps) {
 									variant="subtle"
 									onClick={() => moveStylesheet(index, "down")}
 									disabled={index === stylesheets.length - 1}
-									aria-label="Move down"
+									aria-label="Pindah ke bawah"
 								>
 									<IconArrowDown size={16} />
 								</ActionIcon>
@@ -272,7 +273,7 @@ export default function AdminAppearance({ loaderData }: Route.ComponentProps) {
 									variant="subtle"
 									color="red"
 									onClick={() => removeStylesheet(index)}
-									aria-label="Remove"
+									aria-label="Hapus"
 								>
 									<IconTrash size={16} />
 								</ActionIcon>
@@ -285,16 +286,17 @@ export default function AdminAppearance({ loaderData }: Route.ComponentProps) {
 						onClick={addStylesheet}
 						type="button"
 					>
-						Add Stylesheet
+						Tambah Lembar Gaya
 					</Button>
 					{stylesheets.length === 0 && (
 						<Text c="dimmed" size="sm" ta="center" py="md">
-							No stylesheets configured. Click "Add Stylesheet" to add one.
+							Belum ada lembar gaya yang dikonfigurasi. Klik "Tambah Lembar
+							Gaya" untuk menambahkannya.
 						</Text>
 					)}
 					<Group justify="flex-start" mt="sm">
 						<Button type="submit" loading={isLoading}>
-							Save changes
+							Simpan perubahan
 						</Button>
 					</Group>
 				</Stack>

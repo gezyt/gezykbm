@@ -42,15 +42,15 @@ export function ManualScoringForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Scoring</Title>
+				<Title order={5}>Penskoran</Title>
 				<NumberInput
 					{...form.getInputProps("maxPoints")}
-					label="Maximum Points"
-					description="Maximum points for manual grading"
+					label="Poin Maksimum"
+					description="Poin maksimum untuk penilaian manual"
 					min={0}
 				/>
 				<Button type="submit" loading={isLoading}>
-					Save Scoring
+					Simpan Penskoran
 				</Button>
 			</Stack>
 		</form>

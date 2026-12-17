@@ -45,8 +45,8 @@ const createActionRpc = typeCreateActionRpc<Route.ActionArgs>({
 
 const createSectionRpc = createActionRpc({
 	formDataSchema: z.object({
-		title: z.string().min(1, "Section title is required"),
-		description: z.string().min(1, "Section description is required"),
+		title: z.string().min(1, "Judul bagian wajib diisi"),
+		description: z.string().min(1, "Deskripsi bagian wajib diisi"),
 		parentSection: z.string().optional(),
 	}),
 	method: "POST",
@@ -59,7 +59,7 @@ const createSectionAction = createSectionRpc.createAction(
 		const { courseId } = params;
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const parentSectionId =
@@ -68,7 +68,7 @@ const createSectionAction = createSectionRpc.createAction(
 				: undefined;
 
 		if (formData.parentSection && Number.isNaN(parentSectionId)) {
-			return badRequest({ error: "Invalid parent section ID" });
+			return badRequest({ error: "ID bagian induk tidak valid" });
 		}
 
 		// Create the section
@@ -115,10 +115,10 @@ export const loader = createRouteLoader({
 	const { courseId } = params;
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak Diizinkan");
 	}
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	const currentUser =
@@ -164,11 +164,11 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
+			title: "Kesalahan",
 			message:
 				typeof actionData.error === "string"
 					? actionData.error
-					: "Failed to create section",
+					: "Gagal membuat bagian",
 			color: "red",
 		});
 	}
@@ -188,7 +188,7 @@ export default function SectionNewPage({ loaderData }: Route.ComponentProps) {
 	const { submit: createSection, isLoading } = useCreateSection();
 
 	const sectionOptions = [
-		{ value: "", label: "None (Root Level)" },
+		{ value: "", label: "Tidak Ada (Tingkat Akar)" },
 		...sections.map((section) => ({
 			value: section.id.toString(),
 			label: section.title,
@@ -204,26 +204,24 @@ export default function SectionNewPage({ loaderData }: Route.ComponentProps) {
 		},
 		validate: {
 			title: (value) =>
-				!value || value.trim().length === 0
-					? "Section title is required"
-					: null,
+				!value || value.trim().length === 0 ? "Judul bagian wajib diisi" : null,
 			description: (value) =>
 				!value || value.trim().length === 0
-					? "Section description is required"
+					? "Deskripsi bagian wajib diisi"
 					: null,
 		},
 	});
 
 	return (
 		<Container size="md" py="xl">
-			<title>Create Section | {course.title} | Paideia LMS</title>
-			<meta name="description" content="Create a new section" />
+			<title>Buat Bagian | {course.title} | GezyKBM</title>
+			<meta name="description" content="Buat bagian baru" />
 
 			<Stack gap="xl">
 				<div>
-					<Title order={1}>Create New Section</Title>
+					<Title order={1}>Buat Bagian Baru</Title>
 					<Text c="dimmed" size="sm">
-						Course: {course.title}
+						Kursus: {course.title}
 					</Text>
 				</div>
 
@@ -244,8 +242,8 @@ export default function SectionNewPage({ loaderData }: Route.ComponentProps) {
 							<TextInput
 								{...form.getInputProps("title")}
 								key={form.key("title")}
-								label="Section Title"
-								placeholder="Enter section title"
+								label="Judul Bagian"
+								placeholder="Masukkan judul bagian"
 								required
 								disabled={isLoading}
 							/>
@@ -253,8 +251,8 @@ export default function SectionNewPage({ loaderData }: Route.ComponentProps) {
 							<Textarea
 								{...form.getInputProps("description")}
 								key={form.key("description")}
-								label="Description"
-								placeholder="Enter section description"
+								label="Deskripsi"
+								placeholder="Masukkan deskripsi bagian"
 								required
 								minRows={3}
 								disabled={isLoading}
@@ -263,12 +261,12 @@ export default function SectionNewPage({ loaderData }: Route.ComponentProps) {
 							<Select
 								{...form.getInputProps("parentSection")}
 								key={form.key("parentSection")}
-								label="Parent Section"
-								placeholder="Select parent section (optional)"
+								label="Bagian Induk"
+								placeholder="Pilih bagian induk (opsional)"
 								data={sectionOptions}
 								clearable
 								disabled={isLoading}
-								description="Leave empty to create a root-level section"
+								description="Kosongkan untuk membuat bagian tingkat akar"
 							/>
 
 							<Group justify="flex-end" mt="md">
@@ -284,10 +282,10 @@ export default function SectionNewPage({ loaderData }: Route.ComponentProps) {
 									}
 									disabled={isLoading}
 								>
-									Cancel
+									Batal
 								</Button>
 								<Button type="submit" loading={isLoading}>
-									Create Section
+									Buat Bagian
 								</Button>
 							</Group>
 						</Stack>

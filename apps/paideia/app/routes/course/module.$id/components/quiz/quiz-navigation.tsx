@@ -88,7 +88,7 @@ export function QuizNavigation() {
 		<Paper withBorder p="md" radius="sm">
 			<Stack gap="sm">
 				<Text size="sm" fw={500}>
-					Question Navigation
+					Navigasi Soal
 				</Text>
 				<Group gap="xs">
 					{questionMap.map((item) => {
@@ -152,7 +152,7 @@ export function QuizNavigation() {
 							}}
 						/>
 						<Text size="xs" c="dimmed">
-							Current
+							Saat Ini
 						</Text>
 					</Group>
 					<Group gap="xs">
@@ -165,13 +165,13 @@ export function QuizNavigation() {
 							}}
 						/>
 						<Text size="xs" c="dimmed">
-							Answered
+							Dijawab
 						</Text>
 					</Group>
 					<Group gap="xs">
 						<IconFlag size={16} color="var(--mantine-color-red-6)" />
 						<Text size="xs" c="dimmed">
-							Flagged
+							Ditandai
 						</Text>
 					</Group>
 				</Group>
@@ -222,7 +222,7 @@ export function QuizNavigationButtons({
 						<Group gap="sm">
 							{isInNestedQuiz && (
 								<Button variant="default" onClick={handleExitNestedQuiz}>
-									Exit
+									Keluar
 								</Button>
 							)}
 						</Group>
@@ -234,7 +234,7 @@ export function QuizNavigationButtons({
 								}}
 								disabled={isFirstPage}
 							>
-								Previous
+								Sebelumnya
 							</Button>
 							<Button
 								onClick={() => {
@@ -242,7 +242,7 @@ export function QuizNavigationButtons({
 								}}
 								disabled={isLastPage}
 							>
-								Next
+								Berikutnya
 							</Button>
 						</Group>
 					</>
@@ -251,7 +251,7 @@ export function QuizNavigationButtons({
 						<Group gap="sm">
 							{isInNestedQuiz && (
 								<Button variant="default" onClick={handleExitNestedQuiz}>
-									Exit
+									Keluar
 								</Button>
 							)}
 							<Button
@@ -261,7 +261,7 @@ export function QuizNavigationButtons({
 								}}
 								disabled={isFirstPage || isDisabled}
 							>
-								Previous
+								Sebelumnya
 							</Button>
 						</Group>
 
@@ -271,14 +271,14 @@ export function QuizNavigationButtons({
 									onClick={() => modalRef.current?.open()}
 									disabled={isDisabled}
 								>
-									View Results
+									Lihat Hasil
 								</Button>
 							) : (
 								<Button
 									onClick={() => modalRef.current?.open()}
 									disabled={isDisabled || readonly}
 								>
-									Submit Quiz
+									Kirim Kuis
 								</Button>
 							)
 						) : (
@@ -288,7 +288,7 @@ export function QuizNavigationButtons({
 								}}
 								disabled={isDisabled}
 							>
-								Next
+								Berikutnya
 							</Button>
 						)}
 					</>

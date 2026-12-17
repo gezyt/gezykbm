@@ -45,12 +45,12 @@ export const loader = createRouteLoader({
 	const courseContext = context.get(courseContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak diizinkan");
 	}
 
 	// Get course view data using the course context
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	return {
@@ -90,7 +90,7 @@ function CourseInfo({ course }: CourseInfoProps) {
 
 				<div>
 					<Text fw={600} size="sm" c="dimmed" mb="xs">
-						Description
+						Deskripsi
 					</Text>
 					<Typography
 						classNames={{
@@ -104,7 +104,7 @@ function CourseInfo({ course }: CourseInfoProps) {
 				<Group grow>
 					<Card withBorder>
 						<Text fw={600} size="sm" c="dimmed" mb="xs">
-							Schedule
+							Jadwal
 						</Text>
 						{/* biome-ignore lint/suspicious/noExplicitAny: <explanation> */}
 						<Text>{formatSchedule(course as any)}</Text>
@@ -112,7 +112,7 @@ function CourseInfo({ course }: CourseInfoProps) {
 
 					<Card withBorder>
 						<Text fw={600} size="sm" c="dimmed" mb="xs">
-							Instructors
+							Guru
 						</Text>
 						{course.enrollments.length > 0 ? (
 							<Avatar.Group>
@@ -126,8 +126,8 @@ function CourseInfo({ course }: CourseInfoProps) {
 												</Text>
 												<Text size="xs" c="dimmed">
 													{instructor.role === "teacher"
-														? "Teacher"
-														: "Teaching Assistant"}
+														? "Guru"
+														: "Asisten Guru"}
 												</Text>
 											</div>
 										}
@@ -159,28 +159,28 @@ function CourseInfo({ course }: CourseInfoProps) {
 							</Avatar.Group>
 						) : (
 							<Text size="sm" c="dimmed">
-								No instructors assigned
+								Belum ada guru yang ditugaskan
 							</Text>
 						)}
 					</Card>
 
 					<Card withBorder>
 						<Text fw={600} size="sm" c="dimmed" mb="xs">
-							Enrollments
+							Pendaftaran
 						</Text>
 						<Text>{course.enrollments.length}</Text>
 					</Card>
 
 					<Card withBorder>
 						<Text fw={600} size="sm" c="dimmed" mb="xs">
-							Created
+							Dibuat
 						</Text>
 						<Text>{new Date(course.createdAt).toLocaleDateString()}</Text>
 					</Card>
 
 					<Card withBorder>
 						<Text fw={600} size="sm" c="dimmed" mb="xs">
-							Updated
+							Diperbarui
 						</Text>
 						<Text>{new Date(course.updatedAt).toLocaleDateString()}</Text>
 					</Card>
@@ -197,9 +197,9 @@ export default function CourseViewPage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Container size="xl" py="sm">
-			<title>{`${course.title} | Paideia LMS`}</title>
+			<title>{`${course.title} | GezyKBM`}</title>
 			<meta name="description" content={course.description} />
-			<meta property="og:title" content={`${course.title} | Paideia LMS`} />
+			<meta property="og:title" content={`${course.title} | GezyKBM`} />
 			<meta property="og:description" content={course.description} />
 
 			<Stack gap="lg">
@@ -223,7 +223,7 @@ export default function CourseViewPage({ loaderData }: Route.ComponentProps) {
 							to={`/course/${course.id}/settings`}
 							leftSection={<IconEdit size={16} />}
 						>
-							Edit Course
+							Ubah Kursus
 						</Button>
 					)}
 				</Group>
@@ -242,7 +242,7 @@ export default function CourseViewPage({ loaderData }: Route.ComponentProps) {
 						<Group justify="space-between">
 							<Group>
 								<IconFolder size={24} />
-								<Title order={2}>Course Sections</Title>
+								<Title order={2}>Bagian Kursus</Title>
 							</Group>
 							{canEdit && (
 								<Button
@@ -253,13 +253,13 @@ export default function CourseViewPage({ loaderData }: Route.ComponentProps) {
 									leftSection={<IconPlus size={16} />}
 									size="sm"
 								>
-									Add Section
+									Tambah Bagian
 								</Button>
 							)}
 						</Group>
 
 						{directSections.length === 0 ? (
-							<Text c="dimmed">No sections available</Text>
+							<Text c="dimmed">Tidak ada bagian yang tersedia</Text>
 						) : (
 							<Stack gap="sm">
 								{directSections.map((section) => (
@@ -278,7 +278,7 @@ export default function CourseViewPage({ loaderData }: Route.ComponentProps) {
 												<Title order={3}>{section.title}</Title>
 												<Badge variant="light">
 													{section.content.length} item
-													{section.content.length !== 1 ? "s" : ""}
+													{""}
 												</Badge>
 											</Group>
 											<Text size="sm" c="dimmed">

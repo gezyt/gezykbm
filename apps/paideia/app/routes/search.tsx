@@ -85,7 +85,7 @@ function SearchInput({ query }: { query: string }) {
 
 	return (
 		<TextInput
-			placeholder="Search... (e.g., 'John' or 'John in:users' or 'John in:users,courses')"
+			placeholder="Cari... (mis., 'John' atau 'John in:users' atau 'John in:users,courses')"
 			leftSection={<IconSearch size={16} />}
 			value={input}
 			onChange={(e) => {
@@ -99,9 +99,9 @@ function SearchInput({ query }: { query: string }) {
 }
 
 const collectionLabels = {
-	users: "User",
-	courses: "Course",
-	default: "Unknown",
+	users: "Pengguna",
+	courses: "Kursus",
+	default: "Tidak Diketahui",
 } as const;
 
 const collectionIcons = {
@@ -187,25 +187,25 @@ export default function SearchPage({ loaderData }: Route.ComponentProps) {
 	const setQueryParams = useNuqsSearchParams(searchSearchParams);
 
 	const title = searchParams.query
-		? `Search: ${searchParams.query} | Paideia LMS`
-		: "Search | Paideia LMS";
+		? `Cari: ${searchParams.query} | GezyKBM`
+		: "Cari | GezyKBM";
 
 	return (
 		<Container size="xl" py="xl">
 			<title>{title}</title>
-			<meta name="description" content="Global search across all content" />
+			<meta name="description" content="Pencarian global di semua konten" />
 			<meta property="og:title" content={title} />
 
 			<Stack gap="xl">
 				{/* Header */}
 				<Stack gap="md">
-					<Title order={1}>Search</Title>
+					<Title order={1}>Cari</Title>
 					<Text c="dimmed">
-						Search across users, courses, and other content. Use{" "}
+						Cari di antara pengguna, kursus, dan konten lain. Gunakan{" "}
 						<Text component="span" fw={600} c="blue">
 							in:collection
 						</Text>{" "}
-						to filter by collection (e.g.,{" "}
+						untuk memfilter berdasarkan koleksi (mis.,{" "}
 						<Text component="span" fw={600}>
 							in:users
 						</Text>
@@ -226,7 +226,7 @@ export default function SearchPage({ loaderData }: Route.ComponentProps) {
 						<>
 							<Group justify="space-between" align="center">
 								<Text size="sm" c="dimmed">
-									Found {totalDocs} result{totalDocs !== 1 ? "s" : ""}
+									Ditemukan {totalDocs} hasil
 								</Text>
 							</Group>
 
@@ -303,10 +303,10 @@ export default function SearchPage({ loaderData }: Route.ComponentProps) {
 							<Stack align="center" gap="md">
 								<IconSearch size={48} color="var(--mantine-color-dimmed)" />
 								<Text size="lg" c="dimmed">
-									No results found
+									Tidak ada hasil ditemukan
 								</Text>
 								<Text size="sm" c="dimmed" ta="center">
-									Try adjusting your search query or filters
+									Coba sesuaikan kata pencarian atau filter Anda
 								</Text>
 							</Stack>
 						</Paper>
@@ -316,10 +316,10 @@ export default function SearchPage({ loaderData }: Route.ComponentProps) {
 						<Stack align="center" gap="md">
 							<IconSearch size={48} color="var(--mantine-color-dimmed)" />
 							<Text size="lg" c="dimmed">
-								Enter a search query to begin
+								Masukkan kata pencarian untuk memulai
 							</Text>
 							<Text size="sm" c="dimmed" ta="center">
-								Search syntax:{" "}
+								Sintaks pencarian:{" "}
 								<Text component="span" fw={600}>
 									"query" in:collection
 								</Text>

@@ -39,8 +39,8 @@ export function EditEnrollmentButton({
 			groups: enrollment.groups.map((g) => g.id.toString()),
 		},
 		validate: {
-			role: (value) => (!value ? "Role is required" : null),
-			status: (value) => (!value ? "Status is required" : null),
+			role: (value) => (!value ? "Peran wajib diisi" : null),
+			status: (value) => (!value ? "Status wajib diisi" : null),
 		},
 	});
 
@@ -64,23 +64,23 @@ export function EditEnrollmentButton({
 				variant="light"
 				color="blue"
 				size="md"
-				aria-label="Edit enrollment"
+				aria-label="Ubah pendaftaran"
 				onClick={open}
 				disabled={disabled || isEditing}
 			>
 				<IconEdit size={16} />
 			</ActionIcon>
-			<Modal opened={opened} onClose={close} title="Edit Enrollment" centered>
+			<Modal opened={opened} onClose={close} title="Ubah Pendaftaran" centered>
 				<form onSubmit={handleSubmit}>
 					<Stack gap="md">
 						<Select
-							label="Role"
-							placeholder="Select role"
+							label="Peran"
+							placeholder="Pilih peran"
 							data={[
-								{ value: "student", label: "Student" },
-								{ value: "teacher", label: "Teacher" },
-								{ value: "ta", label: "Teaching Assistant" },
-								{ value: "manager", label: "Manager" },
+								{ value: "student", label: "Siswa" },
+								{ value: "teacher", label: "Guru" },
+								{ value: "ta", label: "Asisten Guru" },
+								{ value: "manager", label: "Manajer" },
 							]}
 							key={form.key("role")}
 							{...form.getInputProps("role")}
@@ -88,20 +88,20 @@ export function EditEnrollmentButton({
 						/>
 						<Select
 							label="Status"
-							placeholder="Select status"
+							placeholder="Pilih status"
 							data={[
-								{ value: "active", label: "Active" },
-								{ value: "inactive", label: "Inactive" },
-								{ value: "completed", label: "Completed" },
-								{ value: "dropped", label: "Dropped" },
+								{ value: "active", label: "Aktif" },
+								{ value: "inactive", label: "Tidak Aktif" },
+								{ value: "completed", label: "Selesai" },
+								{ value: "dropped", label: "Berhenti" },
 							]}
 							key={form.key("status")}
 							{...form.getInputProps("status")}
 							disabled={isEditing}
 						/>
 						<MultiSelect
-							label="Groups"
-							placeholder="Select groups (optional)"
+							label="Kelompok"
+							placeholder="Pilih kelompok (opsional)"
 							data={availableGroups}
 							key={form.key("groups")}
 							{...form.getInputProps("groups")}
@@ -111,10 +111,10 @@ export function EditEnrollmentButton({
 						/>
 						<Group justify="flex-end" gap="sm">
 							<Button variant="default" onClick={close}>
-								Cancel
+								Batal
 							</Button>
 							<Button type="submit" loading={isEditing}>
-								Update Enrollment
+								Perbarui Pendaftaran
 							</Button>
 						</Group>
 					</Stack>

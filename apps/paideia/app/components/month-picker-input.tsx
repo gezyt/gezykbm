@@ -37,7 +37,7 @@ export function MonthPickerInput({
 						style={{ textAlign: "left" }}
 					>
 						{displayValue || (
-							<Input.Placeholder>Select month</Input.Placeholder>
+							<Input.Placeholder>Pilih bulan</Input.Placeholder>
 						)}
 					</Input>
 				</Popover.Target>

@@ -33,7 +33,7 @@ export function QuizSubmissionItemInTable({
 				<Group justify="space-between">
 					<Group gap="sm">
 						<Badge size="sm" variant="light">
-							Attempt {attemptNumber}
+							Percobaan {attemptNumber}
 						</Badge>
 						<Badge
 							color={
@@ -48,12 +48,12 @@ export function QuizSubmissionItemInTable({
 							variant="light"
 						>
 							{submission.status === "in_progress"
-								? "In Progress"
+								? "Berlangsung"
 								: submission.status === "completed"
-									? "Completed"
+									? "Selesai"
 									: submission.status === "graded"
-										? "Graded"
-										: "Returned"}
+										? "Dinilai"
+										: "Dikembalikan"}
 						</Badge>
 						{submission.status === "graded" ||
 						submission.status === "returned" ? (
@@ -80,7 +80,7 @@ export function QuizSubmissionItemInTable({
 					{showGrade && moduleLinkId && (
 						<Menu position="bottom-end" shadow="md">
 							<Menu.Target>
-								<ActionIcon variant="light" aria-label="Actions">
+								<ActionIcon variant="light" aria-label="Tindakan">
 									<IconDots size={16} />
 								</ActionIcon>
 							</Menu.Target>
@@ -98,7 +98,7 @@ export function QuizSubmissionItemInTable({
 									)}
 									leftSection={<IconPencil size={16} />}
 								>
-									Grade
+									Beri Nilai
 								</Menu.Item>
 							</Menu.Dropdown>
 						</Menu>
@@ -107,19 +107,19 @@ export function QuizSubmissionItemInTable({
 				<Group gap="sm">
 					{submission.startedAt && (
 						<Text size="sm" c="dimmed">
-							Started: {new Date(submission.startedAt).toLocaleString()}
+							Dimulai: {new Date(submission.startedAt).toLocaleString()}
 						</Text>
 					)}
 					{submission.submittedAt && (
 						<Text size="sm" c="dimmed">
 							{submission.startedAt ? "• " : ""}
-							Submitted: {new Date(submission.submittedAt).toLocaleString()}
+							Dikirim: {new Date(submission.submittedAt).toLocaleString()}
 						</Text>
 					)}
 					{submission.timeSpent && (
 						<Text size="sm" c="dimmed">
 							{submission.startedAt || submission.submittedAt ? "• " : ""}
-							Time Spent: {Math.round(submission.timeSpent)} min
+							Durasi: {Math.round(submission.timeSpent)} menit
 						</Text>
 					)}
 				</Group>

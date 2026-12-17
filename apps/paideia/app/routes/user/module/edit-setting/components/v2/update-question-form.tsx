@@ -42,20 +42,20 @@ export function UpdateQuestionForm({
 			<Stack gap="md">
 				<Textarea
 					{...form.getInputProps("prompt")}
-					label="Question Prompt"
+					label="Isi Soal"
 					minRows={2}
 					required
 				/>
 
 				<Textarea
 					{...form.getInputProps("feedback")}
-					label="Feedback (optional)"
-					description="Shown to students after answering"
+					label="Umpan Balik (opsional)"
+					description="Ditampilkan ke siswa setelah menjawab"
 					minRows={2}
 				/>
 
 				<Button type="submit" loading={isUpdating}>
-					Save Question
+					Simpan Soal
 				</Button>
 			</Stack>
 		</form>

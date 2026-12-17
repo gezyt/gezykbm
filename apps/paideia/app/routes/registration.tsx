@@ -43,7 +43,7 @@ export async function loader({ context }: Route.LoaderArgs) {
 		overrideAccess: true,
 		req: payloadRequest,
 	}).getOrElse(() => {
-		throw new InternalServerErrorResponse("Failed to get user count");
+		throw new InternalServerErrorResponse("Gagal mengambil jumlah pengguna");
 	});
 
 	const isFirstUser = userCount === 0;
@@ -62,7 +62,7 @@ export async function loader({ context }: Route.LoaderArgs) {
 		overrideAccess: true,
 		req: payloadRequest,
 	}).getOrElse(() => {
-		throw new ForbiddenResponse("Failed to get registration settings");
+		throw new ForbiddenResponse("Gagal mengambil pengaturan pendaftaran");
 	});
 
 	const registrationDisabled = settingsResult.disableRegistration;
@@ -70,7 +70,7 @@ export async function loader({ context }: Route.LoaderArgs) {
 	// console.log("registrationDisabled", registrationDisabled);
 
 	if (registrationDisabled && !isFirstUser) {
-		throw new ForbiddenResponse("Registration is disabled");
+		throw new ForbiddenResponse("Pendaftaran dinonaktifkan");
 	}
 
 	return {
@@ -132,7 +132,7 @@ const registerAction = registerRpc.createAction(
 		) {
 			return badRequest({
 				success: false,
-				error: "Registration is disabled",
+				error: "Pendaftaran dinonaktifkan",
 			});
 		}
 
@@ -213,13 +213,13 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.success) {
 		notifications.show({
-			title: "Registration successful",
-			message: "Welcome to Paideia LMS!",
+			title: "Pendaftaran berhasil",
+			message: "Selamat datang di GezyKBM!",
 			color: "green",
 		});
 	} else if ("error" in actionData) {
 		notifications.show({
-			title: "Registration failed",
+			title: "Pendaftaran gagal",
 			message: actionData?.error,
 			color: "red",
 		});
@@ -248,12 +248,12 @@ export default function RegistrationView({ loaderData }: Route.ComponentProps) {
 				alignItems: "center",
 			}}
 		>
-			<title>Register | Paideia LMS</title>
-			<meta name="description" content="Create your Paideia LMS account" />
-			<meta property="og:title" content="Register | Paideia LMS" />
+			<title>Daftar | GezyKBM</title>
+			<meta name="description" content="Buat akun GezyKBM Anda" />
+			<meta property="og:title" content="Daftar | GezyKBM" />
 			<meta
 				property="og:description"
-				content="Create your Paideia LMS account"
+				content="Buat akun GezyKBM Anda"
 			/>
 
 			<Paper
@@ -265,28 +265,28 @@ export default function RegistrationView({ loaderData }: Route.ComponentProps) {
 			>
 				<Stack gap="md">
 					<Title order={1} ta="center">
-						Register
+						Daftar
 					</Title>
 					{isSandboxMode && (
 						<Alert
 							icon={<IconAlertTriangle size={20} />}
-							title="Sandbox Mode Enabled"
+							title="Mode Sandbox Aktif"
 							color="yellow"
 							variant="light"
 						>
 							<Text size="sm">
-								<strong>Warning:</strong> Sandbox mode is currently enabled. You
-								will automatically receive admin role upon registration, and you
-								can freely change your system role. This is intended for testing
-								and development purposes only. Data is temporary and will be
-								reset every midnight.
+								<strong>Peringatan:</strong> Mode sandbox saat ini aktif. Anda
+								akan otomatis menerima peran admin setelah mendaftar, dan Anda
+								dapat bebas mengubah peran sistem Anda. Ini dimaksudkan untuk pengujian
+								dan pengembangan saja. Data bersifat sementara dan akan
+								diatur ulang setiap tengah malam.
 							</Text>
 						</Alert>
 					)}
 					{isFirstUser && (
-						<Alert color="green" title="First user">
-							You are creating the first account. It will be granted admin
-							access.
+						<Alert color="green" title="Pengguna pertama">
+							Anda sedang membuat akun pertama. Akun ini akan diberi akses
+							admin.
 						</Alert>
 					)}
 					<RegistrationClient
@@ -296,7 +296,7 @@ export default function RegistrationView({ loaderData }: Route.ComponentProps) {
 					{!registrationDisabled && !isFirstUser && (
 						<Text ta="center" c="dimmed" size="sm" style={{ marginTop: "4px" }}>
 							<Anchor component={Link} to={href("/login")} underline="always">
-								Already have an account? Login
+								Sudah punya akun? Masuk
 							</Anchor>
 						</Text>
 					)}
@@ -325,13 +325,13 @@ export function RegistrationClient({
 			lastName: "",
 		},
 		validate: {
-			email: isEmail("Invalid email"),
+			email: isEmail("Email tidak valid"),
 			password: (value) =>
-				value.length < 8 ? "Password must be at least 8 characters" : null,
+				value.length < 8 ? "Kata sandi harus minimal 8 karakter" : null,
 			confirmPassword: (value, values) =>
-				value !== values.password ? "Passwords do not match" : null,
-			firstName: (value) => (!value ? "First name is required" : null),
-			lastName: (value) => (!value ? "Last name is required" : null),
+				value !== values.password ? "Kata sandi tidak cocok" : null,
+			firstName: (value) => (!value ? "Nama depan wajib diisi" : null),
+			lastName: (value) => (!value ? "Nama belakang wajib diisi" : null),
 		},
 	});
 
@@ -367,7 +367,7 @@ export function RegistrationClient({
 					fullWidth
 					size="sm"
 				>
-					🚀 Auto-fill (Dev Only)
+					🚀 Isi Otomatis (Khusus Dev)
 				</Button>
 			)}
 
@@ -375,44 +375,44 @@ export function RegistrationClient({
 				{...form.getInputProps("email")}
 				key={form.key("email")}
 				label="Email"
-				placeholder="Enter your email"
+				placeholder="Masukkan email Anda"
 				required
 			/>
 
 			<TextInput
 				{...form.getInputProps("firstName")}
 				key={form.key("firstName")}
-				label="First Name"
-				placeholder="Enter your first name"
+				label="Nama Depan"
+				placeholder="Masukkan nama depan Anda"
 				required
 			/>
 
 			<TextInput
 				{...form.getInputProps("lastName")}
 				key={form.key("lastName")}
-				label="Last Name"
-				placeholder="Enter your last name"
+				label="Nama Belakang"
+				placeholder="Masukkan nama belakang Anda"
 				required
 			/>
 
 			<PasswordInput
 				{...form.getInputProps("password")}
 				key={form.key("password")}
-				label="Password"
-				placeholder="Enter your password"
+				label="Kata Sandi"
+				placeholder="Masukkan kata sandi Anda"
 				required
 			/>
 
 			<PasswordInput
 				{...form.getInputProps("confirmPassword")}
 				key={form.key("confirmPassword")}
-				label="Confirm Password"
-				placeholder="Confirm your password"
+				label="Konfirmasi Kata Sandi"
+				placeholder="Konfirmasi kata sandi Anda"
 				required
 			/>
 
 			<Button type="submit" loading={isLoading} style={{ marginTop: "16px" }}>
-				Create Account
+				Buat Akun
 			</Button>
 		</form>
 	);

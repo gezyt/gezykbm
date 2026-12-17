@@ -39,14 +39,14 @@ export const loader = createRouteLoader()(async ({ context }) => {
 	const currentUser =
 		userSession.effectiveUser ?? userSession.authenticatedUser;
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can access this area");
+		throw new ForbiddenResponse("Hanya admin yang dapat mengakses area ini");
 	}
 
 	const settings = await tryGetRegistrationSettings({
 		payload,
 		req: payloadRequest,
 	}).getOrElse(() => {
-		throw new ForbiddenResponse("Failed to get registration settings");
+		throw new ForbiddenResponse("Gagal mengambil pengaturan pendaftaran");
 	});
 
 	return { settings };
@@ -90,7 +90,7 @@ const updateRegistrationAction = updateRegistrationRpc.createAction(
 		if (currentUser.role !== "admin") {
 			return forbidden({
 				success: false,
-				error: "Only admins can access this area",
+				error: "Hanya admin yang dapat mengakses area ini",
 			});
 		}
 
@@ -137,8 +137,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Registration settings updated",
-			message: "Your changes have been saved.",
+			title: "Pengaturan pendaftaran diperbarui",
+			message: "Perubahan Anda telah disimpan.",
 			color: "green",
 		});
 	} else if (
@@ -147,8 +147,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData?.status === StatusCode.Forbidden
 	) {
 		notifications.show({
-			title: "Failed to update",
-			message: actionData?.error || "Failed to update registration settings",
+			title: "Gagal memperbarui",
+			message: actionData?.error || "Gagal memperbarui pengaturan pendaftaran",
 			color: "red",
 		});
 	}
@@ -174,20 +174,20 @@ export default function AdminRegistration({
 
 	return (
 		<Stack gap="md" my="lg">
-			<title>Registration Settings | Admin | Paideia LMS</title>
-			<meta name="description" content="Configure user registration settings" />
+			<title>Pengaturan Pendaftaran | Admin | GezyKBM</title>
+			<meta name="description" content="Atur pengaturan pendaftaran pengguna" />
 			<meta
 				property="og:title"
-				content="Registration Settings | Admin | Paideia LMS"
+				content="Pengaturan Pendaftaran | Admin | GezyKBM"
 			/>
 			<meta
 				property="og:description"
-				content="Configure user registration settings"
+				content="Atur pengaturan pendaftaran pengguna"
 			/>
 			{/* <pre>
                 {JSON.stringify(loaderData, null, 2)}
             </pre> */}
-			<Title order={2}>Registration</Title>
+			<Title order={2}>Pendaftaran</Title>
 			<form
 				onSubmit={form.onSubmit(async (values) => {
 					await updateRegistration({
@@ -202,7 +202,7 @@ export default function AdminRegistration({
 					<Switch
 						{...form.getInputProps("disableRegistration", { type: "checkbox" })}
 						key={form.key("disableRegistration")}
-						label="Disable Self-Registration"
+						label="Nonaktifkan Pendaftaran Mandiri"
 					/>
 					{!form.values.disableRegistration && (
 						<Switch
@@ -210,12 +210,12 @@ export default function AdminRegistration({
 								type: "checkbox",
 							})}
 							key={form.key("showRegistrationButton")}
-							label="Show Registration Button"
+							label="Tampilkan Tombol Daftar"
 						/>
 					)}
 					<Group justify="flex-start" mt="sm">
 						<Button type="submit" loading={isLoading} disabled={isLoading}>
-							Save changes
+							Simpan perubahan
 						</Button>
 					</Group>
 				</Stack>

@@ -96,7 +96,7 @@ export const loader = createRouteLoader(async ({ context, params }) => {
 	// Check if user can edit this module
 	if (userModuleContext.accessType === "readonly") {
 		throw new ForbiddenResponse(
-			"You only have read-only access to this module",
+			"Anda hanya memiliki akses baca-saja ke modul ini",
 		);
 	}
 
@@ -607,7 +607,7 @@ const updatePageAction = createUpdatePageActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Module updated successfully",
+			message: "Modul berhasil diperbarui",
 		});
 	},
 );
@@ -638,7 +638,7 @@ const updateWhiteboardAction = createUpdateWhiteboardActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Module updated successfully",
+			message: "Modul berhasil diperbarui",
 		});
 	},
 );
@@ -672,7 +672,7 @@ const updateFileAction = createUpdateFileActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Module updated successfully",
+			message: "Modul berhasil diperbarui",
 		});
 	},
 );
@@ -713,7 +713,7 @@ const updateAssignmentAction = createUpdateAssignmentActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Module updated successfully",
+			message: "Modul berhasil diperbarui",
 		});
 	},
 );
@@ -743,7 +743,7 @@ const updateQuizAction = createUpdateQuizActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Module updated successfully",
+			message: "Modul berhasil diperbarui",
 		});
 	},
 );
@@ -777,7 +777,7 @@ const updateDiscussionAction = createUpdateDiscussionActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Module updated successfully",
+			message: "Modul berhasil diperbarui",
 		});
 	},
 );
@@ -805,7 +805,7 @@ const toggleQuizTypeAction = createToggleQuizTypeActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Quiz type toggled successfully",
+			message: "Jenis kuis berhasil diubah",
 		});
 	},
 );
@@ -833,7 +833,7 @@ const updateGlobalTimerAction = createUpdateGlobalTimerActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Global timer updated successfully",
+			message: "Pengatur waktu global berhasil diperbarui",
 		});
 	},
 );
@@ -863,7 +863,7 @@ const updateNestedQuizTimerAction =
 
 			return ok({
 				success: true,
-				message: "Nested quiz timer updated successfully",
+				message: "Pengatur waktu kuis bersarang berhasil diperbarui",
 			});
 		},
 	);
@@ -894,7 +894,7 @@ const updateGradingConfigAction =
 
 			return ok({
 				success: true,
-				message: "Grading config updated successfully",
+				message: "Konfigurasi penilaian berhasil diperbarui",
 			});
 		},
 	);
@@ -930,7 +930,7 @@ const addQuizResourceAction = createAddQuizResourceActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Quiz resource added successfully",
+			message: "Sumber daya kuis berhasil ditambahkan",
 		});
 	},
 );
@@ -959,7 +959,7 @@ const removeQuizResourceAction = createRemoveQuizResourceActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Quiz resource removed successfully",
+			message: "Sumber daya kuis berhasil dihapus",
 		});
 	},
 );
@@ -991,7 +991,7 @@ const updateQuizResourceAction = createUpdateQuizResourceActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Quiz resource updated successfully",
+			message: "Sumber daya kuis berhasil diperbarui",
 		});
 	},
 );
@@ -1024,7 +1024,7 @@ const addQuestionAction = createAddQuestionActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Question added successfully",
+			message: "Soal berhasil ditambahkan",
 		});
 	},
 );
@@ -1053,7 +1053,7 @@ const removeQuestionAction = createRemoveQuestionActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Question removed successfully",
+			message: "Soal berhasil dihapus",
 		});
 	},
 );
@@ -1083,7 +1083,7 @@ const updateQuestionAction = createUpdateQuestionActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Question updated successfully",
+			message: "Soal berhasil diperbarui",
 		});
 	},
 );
@@ -1111,7 +1111,7 @@ const addPageAction = createAddPageActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Page added successfully",
+			message: "Halaman berhasil ditambahkan",
 		});
 	},
 );
@@ -1139,7 +1139,7 @@ const removePageAction = createRemovePageActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Page removed successfully",
+			message: "Halaman berhasil dihapus",
 		});
 	},
 );
@@ -1166,7 +1166,7 @@ const addNestedQuizAction = createAddNestedQuizActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Nested quiz added successfully",
+			message: "Kuis bersarang berhasil ditambahkan",
 		});
 	},
 );
@@ -1194,7 +1194,7 @@ const removeNestedQuizAction = createRemoveNestedQuizActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Nested quiz removed successfully",
+			message: "Kuis bersarang berhasil dihapus",
 		});
 	},
 );
@@ -1224,7 +1224,7 @@ const updateNestedQuizInfoAction =
 
 			return ok({
 				success: true,
-				message: "Nested quiz info updated successfully",
+				message: "Info kuis bersarang berhasil diperbarui",
 			});
 		},
 	);
@@ -1255,7 +1255,7 @@ const reorderNestedQuizzesAction =
 
 			return ok({
 				success: true,
-				message: "Nested quizzes reordered successfully",
+				message: "Urutan kuis bersarang berhasil diubah",
 			});
 		},
 	);
@@ -1286,7 +1286,7 @@ const updateContainerSettingsAction =
 
 			return ok({
 				success: true,
-				message: "Container settings updated successfully",
+				message: "Pengaturan wadah berhasil diperbarui",
 			});
 		},
 	);
@@ -1318,7 +1318,7 @@ const updatePageInfoAction = createUpdatePageInfoActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Page info updated successfully",
+			message: "Info halaman berhasil diperbarui",
 		});
 	},
 );
@@ -1347,7 +1347,7 @@ const reorderPagesAction = createReorderPagesActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Pages reordered successfully",
+			message: "Urutan halaman berhasil diubah",
 		});
 	},
 );
@@ -1378,7 +1378,7 @@ const moveQuestionToPageAction = createMoveQuestionToPageActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Question moved successfully",
+			message: "Soal berhasil dipindahkan",
 		});
 	},
 );
@@ -1411,7 +1411,7 @@ const updateQuestionScoringAction =
 
 			return ok({
 				success: true,
-				message: "Question scoring updated successfully",
+				message: "Penskoran soal berhasil diperbarui",
 			});
 		},
 	);
@@ -1444,7 +1444,7 @@ const updateMultipleChoiceQuestionAction =
 
 			return ok({
 				success: true,
-				message: "Multiple choice question updated successfully",
+				message: "Soal pilihan ganda berhasil diperbarui",
 			});
 		},
 	);
@@ -1477,7 +1477,7 @@ const updateChoiceQuestionAction =
 
 			return ok({
 				success: true,
-				message: "Choice question updated successfully",
+				message: "Soal pilihan berhasil diperbarui",
 			});
 		},
 	);
@@ -1510,7 +1510,7 @@ const updateShortAnswerQuestionAction =
 
 			return ok({
 				success: true,
-				message: "Short answer question updated successfully",
+				message: "Soal jawaban singkat berhasil diperbarui",
 			});
 		},
 	);
@@ -1543,7 +1543,7 @@ const updateLongAnswerQuestionAction =
 
 			return ok({
 				success: true,
-				message: "Long answer question updated successfully",
+				message: "Soal jawaban panjang berhasil diperbarui",
 			});
 		},
 	);
@@ -1576,7 +1576,7 @@ const updateFillInTheBlankQuestionAction =
 
 			return ok({
 				success: true,
-				message: "Fill-in-the-blank question updated successfully",
+				message: "Soal isian berhasil diperbarui",
 			});
 		},
 	);
@@ -1609,7 +1609,7 @@ const updateRankingQuestionAction =
 
 			return ok({
 				success: true,
-				message: "Ranking question updated successfully",
+				message: "Soal peringkat berhasil diperbarui",
 			});
 		},
 	);
@@ -1642,7 +1642,7 @@ const updateSingleSelectionMatrixQuestionAction =
 
 			return ok({
 				success: true,
-				message: "Single selection matrix question updated successfully",
+				message: "Soal matriks pilihan tunggal berhasil diperbarui",
 			});
 		},
 	);
@@ -1675,7 +1675,7 @@ const updateMultipleSelectionMatrixQuestionAction =
 
 			return ok({
 				success: true,
-				message: "Multiple selection matrix question updated successfully",
+				message: "Soal matriks pilihan ganda berhasil diperbarui",
 			});
 		},
 	);
@@ -1699,7 +1699,7 @@ function DeleteActivityModule({
 
 	const handleDelete = async () => {
 		const confirmed = window.confirm(
-			"Are you sure you want to delete this activity module? This action cannot be undone. The module must not be linked to any courses to be deleted.",
+			"Apakah Anda yakin ingin menghapus modul aktivitas ini? Tindakan ini tidak dapat dibatalkan. Modul tidak boleh terhubung ke kursus mana pun agar dapat dihapus.",
 		);
 		if (confirmed) {
 			await deleteModule({
@@ -1720,10 +1720,10 @@ function DeleteActivityModule({
 			<Stack gap="md">
 				<div>
 					<Title order={3} c="red">
-						Danger Zone
+						Zona Bahaya
 					</Title>
 					<Text size="sm" c="dimmed" mt="xs">
-						Irreversible and destructive actions
+						Tindakan yang tidak dapat dibatalkan dan merusak
 					</Text>
 				</div>
 
@@ -1732,18 +1732,18 @@ function DeleteActivityModule({
 				<Group justify="space-between" align="flex-start">
 					<div style={{ flex: 1 }}>
 						<Text fw={500} mb="xs">
-							Delete this activity module
+							Hapus modul aktivitas ini
 						</Text>
 						{hasLinkedCourses ? (
 							<Text size="sm" c="dimmed">
-								This activity module cannot be deleted because it is linked to
-								one or more courses. Please remove it from all courses before
-								deleting.
+								Modul aktivitas ini tidak dapat dihapus karena terhubung ke
+								satu atau beberapa kursus. Harap hapus dari semua kursus sebelum
+								menghapusnya.
 							</Text>
 						) : (
 							<Text size="sm" c="dimmed">
-								Once you delete an activity module, there is no going back.
-								Please be certain.
+								Setelah Anda menghapus modul aktivitas, tidak ada jalan kembali.
+								Harap pastikan.
 							</Text>
 						)}
 					</div>
@@ -1756,7 +1756,7 @@ function DeleteActivityModule({
 						disabled={hasLinkedCourses}
 						style={{ minWidth: "150px" }}
 					>
-						Delete Module
+						Hapus Modul
 					</Button>
 				</Group>
 			</Stack>
@@ -1852,13 +1852,13 @@ export const clientAction = async ({
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
+			title: "Berhasil",
 			message: actionData.message,
 			color: "green",
 		});
 	} else if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData.error,
 			color: "red",
 		});
@@ -2120,36 +2120,36 @@ export default function EditModulePage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Container size="md" py="xl">
-			<title>Edit Activity Module | Paideia LMS</title>
+			<title>Ubah Modul Aktivitas | GezyKBM</title>
 			<meta
 				name="description"
-				content="Edit an activity module in Paideia LMS"
+				content="Ubah modul aktivitas di GezyKBM"
 			/>
-			<meta property="og:title" content="Edit Activity Module | Paideia LMS" />
+			<meta property="og:title" content="Ubah Modul Aktivitas | GezyKBM" />
 			<meta
 				property="og:description"
-				content="Edit an activity module in Paideia LMS"
+				content="Ubah modul aktivitas di GezyKBM"
 			/>
 
 			<Stack gap="xl">
 				{/* Edit Form */}
 				<Paper withBorder shadow="md" p="xl" radius="md">
 					<Title order={2} mb="lg">
-						Edit Activity Module
+						Ubah Modul Aktivitas
 					</Title>
 					<Stack gap="md">
 						<Select
 							value={module.type}
-							label="Module Type"
-							placeholder="Select module type"
+							label="Jenis Modul"
+							placeholder="Pilih jenis modul"
 							disabled
 							data={[
-								{ value: "page", label: "Page" },
-								{ value: "whiteboard", label: "Whiteboard" },
-								{ value: "file", label: "File" },
-								{ value: "assignment", label: "Assignment" },
-								{ value: "quiz", label: "Quiz" },
-								{ value: "discussion", label: "Discussion" },
+								{ value: "page", label: "Halaman" },
+								{ value: "whiteboard", label: "Papan Tulis" },
+								{ value: "file", label: "Berkas" },
+								{ value: "assignment", label: "Tugas" },
+								{ value: "quiz", label: "Kuis" },
+								{ value: "discussion", label: "Diskusi" },
 							]}
 						/>
 

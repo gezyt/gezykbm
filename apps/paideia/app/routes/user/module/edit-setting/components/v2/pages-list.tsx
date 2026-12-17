@@ -94,13 +94,13 @@ export function PagesList({
 	return (
 		<Stack gap="md">
 			<Title order={4}>
-				Pages
+				Halaman
 				<AddPageButton moduleId={moduleId} nestedQuizId={nestedQuizId} />
 			</Title>
 
 			{orderedPages.length === 0 ? (
 				<Paper withBorder p="xl" radius="md">
-					<p>No pages yet. Add a page above.</p>
+					<p>Belum ada halaman. Tambahkan halaman di atas.</p>
 				</Paper>
 			) : (
 				<DndContext
@@ -129,7 +129,7 @@ export function PagesList({
 							))}
 						</Stack>
 						<DragOverlay>
-							<div>Dragging: {activePageId}</div>
+							<div>Menyeret: {activePageId}</div>
 						</DragOverlay>
 					</SortableContext>
 				</DndContext>

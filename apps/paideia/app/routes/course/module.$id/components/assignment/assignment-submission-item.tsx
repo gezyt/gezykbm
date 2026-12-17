@@ -69,26 +69,26 @@ export function AssignmentSubmissionItem({
 				<Group justify="space-between">
 					<Group gap="xs">
 						<Text size="sm" fw={600}>
-							Attempt {attemptNumber}
+							Percobaan {attemptNumber}
 						</Text>
 						{submission.status === "draft" && (
 							<Badge color="gray" size="sm">
-								Draft
+								Draf
 							</Badge>
 						)}
 						{submission.status === "submitted" && (
 							<Badge color="blue" size="sm">
-								Submitted
+								Dikirim
 							</Badge>
 						)}
 						{submission.status === "graded" && (
 							<Badge color="green" size="sm">
-								Graded
+								Dinilai
 							</Badge>
 						)}
 						{submission.status === "returned" && (
 							<Badge color="orange" size="sm">
-								Returned
+								Dikembalikan
 							</Badge>
 						)}
 						{submission.status === "graded" &&
@@ -105,19 +105,19 @@ export function AssignmentSubmissionItem({
 					<Group gap="xs">
 						{submission.startedAt && (
 							<Text size="xs" c="dimmed">
-								Started: {new Date(submission.startedAt).toLocaleString()}
+								Dimulai: {new Date(submission.startedAt).toLocaleString()}
 							</Text>
 						)}
 						{submission.submittedAt && (
 							<Text size="xs" c="dimmed">
 								{submission.startedAt ? "• " : ""}
-								Submitted: {new Date(submission.submittedAt).toLocaleString()}
+								Dikirim: {new Date(submission.submittedAt).toLocaleString()}
 							</Text>
 						)}
 						{submission.status === "graded" && submission.grade?.gradedAt && (
 							<Text size="xs" c="dimmed">
 								{submission.startedAt || submission.submittedAt ? "• " : ""}
-								Graded: {new Date(submission.grade.gradedAt).toLocaleString()}
+								Dinilai: {new Date(submission.grade.gradedAt).toLocaleString()}
 							</Text>
 						)}
 					</Group>
@@ -125,7 +125,7 @@ export function AssignmentSubmissionItem({
 				{content && (
 					<div>
 						<Text size="xs" fw={500} c="dimmed" mb="xs">
-							Text Submission:
+							Pengumpulan Teks:
 						</Text>
 						<Typography
 							className="tiptap"
@@ -142,7 +142,7 @@ export function AssignmentSubmissionItem({
 				{attachments && attachments.length > 0 && (
 					<div>
 						<Text size="xs" fw={500} c="dimmed" mb="xs">
-							Attached Files ({attachments.length}):
+							Berkas Terlampir ({attachments.length}):
 						</Text>
 						<Stack gap="xs">
 							{attachments.map((attachment) => {
@@ -150,8 +150,8 @@ export function AssignmentSubmissionItem({
 								const fileId = typeof file === "object" ? file.id : file;
 								const filename =
 									typeof file === "object"
-										? file.filename || `File ${fileId}`
-										: `File ${fileId}`;
+										? file.filename || `Berkas ${fileId}`
+										: `Berkas ${fileId}`;
 								const mimeType =
 									typeof file === "object" ? file.mimeType : null;
 								const filesize =

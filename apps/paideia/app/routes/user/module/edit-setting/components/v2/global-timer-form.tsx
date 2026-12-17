@@ -35,15 +35,15 @@ export function GlobalTimerForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={4}>Global Timer</Title>
+				<Title order={4}>Pengatur Waktu Global</Title>
 				<NumberInput
 					{...form.getInputProps("seconds")}
-					label="Global Timer (seconds)"
-					description="Timer for the entire quiz (optional)"
+					label="Pengatur Waktu Global (detik)"
+					description="Pengatur waktu untuk seluruh kuis (opsional)"
 					min={0}
 				/>
 				<Button type="submit" loading={isLoading} disabled={!form.isDirty()}>
-					Save Global Timer
+					Simpan Pengatur Waktu Global
 				</Button>
 			</Stack>
 		</form>

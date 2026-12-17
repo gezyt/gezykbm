@@ -18,7 +18,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		userSession.effectiveUser || userSession.authenticatedUser;
 
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can view dependencies");
+		throw new ForbiddenResponse("Hanya admin yang dapat melihat dependensi");
 	}
 
 	// Check all dependencies
@@ -28,7 +28,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		dependencies: [
 			{
 				name: "D2 CLI",
-				description: "Required for rendering D2 diagrams to SVG",
+				description: "Diperlukan untuk merender diagram D2 ke SVG",
 				available: d2Available,
 				installationLink: "https://d2lang.com/install",
 			},
@@ -45,9 +45,9 @@ export default function DependenciesPage({ loaderData }: Route.ComponentProps) {
 			<Table.Td>{dep.description}</Table.Td>
 			<Table.Td>
 				{dep.available ? (
-					<Badge color="green">Available</Badge>
+					<Badge color="green">Tersedia</Badge>
 				) : (
-					<Badge color="red">Not Available</Badge>
+					<Badge color="red">Tidak Tersedia</Badge>
 				)}
 			</Table.Td>
 		</Table.Tr>
@@ -58,26 +58,26 @@ export default function DependenciesPage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Box pt="xl">
-			<title>CLI Dependencies | Paideia LMS</title>
+			<title>Dependensi CLI | GezyKBM</title>
 			<meta
 				name="description"
-				content="Check CLI dependencies status in Paideia LMS"
+				content="Periksa status dependensi CLI di GezyKBM"
 			/>
-			<meta property="og:title" content="CLI Dependencies | Paideia LMS" />
+			<meta property="og:title" content="Dependensi CLI | GezyKBM" />
 			<meta
 				property="og:description"
-				content="Check CLI dependencies status in Paideia LMS"
+				content="Periksa status dependensi CLI di GezyKBM"
 			/>
 
 			<Stack gap="lg">
-				<Title order={1}>CLI Dependencies</Title>
+				<Title order={1}>Dependensi CLI</Title>
 
 				{!allAvailable && (
-					<Alert variant="light" color="yellow" title="Missing Dependencies">
+					<Alert variant="light" color="yellow" title="Dependensi yang Hilang">
 						<Stack gap="xs">
 							<div>
-								The following CLI tools are not available but may be required
-								for certain features:
+								Alat CLI berikut tidak tersedia tetapi mungkin diperlukan untuk
+								fitur tertentu:
 							</div>
 							<ul>
 								{missingDependencies.map((dep) => (
@@ -92,7 +92,7 @@ export default function DependenciesPage({ loaderData }: Route.ComponentProps) {
 													target="_blank"
 													rel="noopener noreferrer"
 												>
-													Installation guide
+													Panduan pemasangan
 												</a>
 												)
 											</>
@@ -104,16 +104,16 @@ export default function DependenciesPage({ loaderData }: Route.ComponentProps) {
 					</Alert>
 				)}
 
-				<Alert variant="light" color="blue" title="About CLI Dependencies">
+				<Alert variant="light" color="blue" title="Tentang Dependensi CLI">
 					<Stack gap="xs">
 						<div>
-							Some features in Paideia LMS require external CLI tools to be
-							installed on the server. This page shows the availability of these
-							tools.
+							Beberapa fitur di GezyKBM memerlukan alat CLI eksternal yang
+							terpasang di server. Halaman ini menunjukkan ketersediaan
+							alat-alat tersebut.
 						</div>
 						<div>
-							<strong>Note:</strong> If a dependency is not available, the
-							related features will be disabled or show error messages.
+							<strong>Catatan:</strong> Jika dependensi tidak tersedia, fitur
+							terkait akan dinonaktifkan atau menampilkan pesan kesalahan.
 						</div>
 					</Stack>
 				</Alert>
@@ -122,8 +122,8 @@ export default function DependenciesPage({ loaderData }: Route.ComponentProps) {
 					<Table>
 						<Table.Thead>
 							<Table.Tr>
-								<Table.Th>Tool</Table.Th>
-								<Table.Th>Description</Table.Th>
+								<Table.Th>Alat</Table.Th>
+								<Table.Th>Deskripsi</Table.Th>
 								<Table.Th>Status</Table.Th>
 							</Table.Tr>
 						</Table.Thead>
@@ -133,7 +133,7 @@ export default function DependenciesPage({ loaderData }: Route.ComponentProps) {
 							) : (
 								<Table.Tr>
 									<Table.Td colSpan={3} style={{ textAlign: "center" }}>
-										No dependencies found
+										Tidak ada dependensi yang ditemukan
 									</Table.Td>
 								</Table.Tr>
 							)}

@@ -77,7 +77,7 @@ export const loader = createRouteLoader({
 		userSession.effectiveUser || userSession.authenticatedUser;
 
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can view all courses");
+		throw new ForbiddenResponse("Hanya admin yang dapat melihat semua kursus");
 	}
 
 	// Get search params from URL
@@ -92,7 +92,7 @@ export const loader = createRouteLoader({
 		sort: "-createdAt",
 		req: payloadRequest,
 	}).getOrElse(() => {
-		throw new ForbiddenResponse("Failed to get courses");
+		throw new ForbiddenResponse("Gagal mengambil kursus");
 	});
 
 	// categories for batch update select
@@ -120,7 +120,7 @@ export const loader = createRouteLoader({
 			createdBy !== null
 				? `${createdBy.firstName || ""} ${createdBy.lastName || ""}`.trim() ||
 					createdBy.email
-				: "Unknown";
+				: "Tidak diketahui";
 
 		const category = course.category;
 		const categoryName = category ? category.name : "-";
@@ -166,7 +166,7 @@ function CourseSearchInput({ query }: CourseSearchInputProps) {
 
 	return (
 		<TextInput
-			placeholder='Search... e.g. status:published category:123 category:none category:"computer science"'
+			placeholder='Cari... mis. status:published category:123 category:none category:"computer science"'
 			leftSection={<IconSearch size={16} />}
 			value={input}
 			onChange={(e) => {
@@ -177,7 +177,7 @@ function CourseSearchInput({ query }: CourseSearchInputProps) {
 			mb="md"
 			label={
 				<Group gap="xs" wrap="nowrap" align="center">
-					<Text>Search</Text>
+					<Text>Cari</Text>
 					<Tooltip
 						withArrow
 						multiline
@@ -185,15 +185,15 @@ function CourseSearchInput({ query }: CourseSearchInputProps) {
 						label={
 							<div>
 								<Text size="xs">
-									Free text matches title, description, slug. You can also use
-									filters:
+									Teks bebas mencocokkan judul, deskripsi, slug. Anda juga dapat
+									menggunakan filter:
 								</Text>
 								<Text size="xs">- status:published</Text>
-								<Text size="xs">- category:123 (by ID)</Text>
-								<Text size="xs">- category:none (uncategorized)</Text>
+								<Text size="xs">- category:123 (berdasarkan ID)</Text>
+								<Text size="xs">- category:none (tanpa kategori)</Text>
 								<Text size="xs">
-									- category:&quot;computer science&quot; (by name, partial
-									match)
+									- category:&quot;computer science&quot; (berdasarkan nama,
+									kecocokan sebagian)
 								</Text>
 							</div>
 						}
@@ -253,16 +253,16 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 	const handleBatchUpdateCategory = async () => {
 		if (!selectedCategory) {
 			notifications.show({
-				title: "Select a category",
-				message: "Please choose a category to set",
+				title: "Pilih kategori",
+				message: "Silakan pilih kategori yang akan ditetapkan",
 				color: "yellow",
 			});
 			return;
 		}
 		if (selectedCourseIds.length === 0) {
 			notifications.show({
-				title: "No courses selected",
-				message: "Select at least one course",
+				title: "Tidak ada kursus yang dipilih",
+				message: "Pilih setidaknya satu kursus",
 				color: "yellow",
 			});
 			return;
@@ -277,17 +277,17 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Container size="xl" py="xl">
-			<title>Courses | Admin | Paideia LMS</title>
-			<meta name="description" content="Manage courses in Paideia LMS" />
-			<meta property="og:title" content="Courses | Admin | Paideia LMS" />
-			<meta property="og:description" content="Manage courses in Paideia LMS" />
+			<title>Kursus | Admin | GezyKBM</title>
+			<meta name="description" content="Kelola kursus di GezyKBM" />
+			<meta property="og:title" content="Kursus | Admin | GezyKBM" />
+			<meta property="og:description" content="Kelola kursus di GezyKBM" />
 
 			<Stack gap="lg">
 				<Group justify="space-between">
 					<div>
-						<Title order={1}>Courses</Title>
+						<Title order={1}>Kursus</Title>
 						<Text c="dimmed" size="sm">
-							Manage all courses in the system ({totalCourses} total)
+							Kelola semua kursus di sistem (total {totalCourses})
 						</Text>
 					</div>
 					<Button
@@ -295,7 +295,7 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 						to={href("/admin/course/new")}
 						leftSection={<IconPlus size={16} />}
 					>
-						Add Course
+						Tambah Kursus
 					</Button>
 				</Group>
 
@@ -304,10 +304,10 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 						<Group justify="space-between" mb="md">
 							<Group gap="md">
 								<Badge size="lg" variant="filled">
-									{selectedCourseIds.length} selected
+									{selectedCourseIds.length} dipilih
 								</Badge>
 								<Text size="sm" c="dimmed">
-									Batch actions available
+									Tindakan massal tersedia
 								</Text>
 							</Group>
 							<Menu position="bottom-end" withinPortal>
@@ -315,17 +315,17 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 									<ActionIcon
 										variant="light"
 										size="lg"
-										aria-label="Row actions"
+										aria-label="Tindakan baris"
 									>
 										<IconDots size={18} />
 									</ActionIcon>
 								</Menu.Target>
 								<Menu.Dropdown>
 									<Menu.Item onClick={() => setCategoryModalOpened(true)}>
-										Change category
+										Ubah kategori
 									</Menu.Item>
 									<Menu.Item onClick={() => setStatusModalOpened(true)}>
-										Change status
+										Ubah status
 									</Menu.Item>
 								</Menu.Dropdown>
 							</Menu>
@@ -339,19 +339,19 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 								<Table.Tr>
 									<Table.Th>
 										<Checkbox
-											aria-label="Select all rows"
+											aria-label="Pilih semua baris"
 											checked={allSelectedOnPage}
 											indeterminate={!allSelectedOnPage && someSelectedOnPage}
 											onChange={(e) => toggleAllOnPage(e.currentTarget.checked)}
 										/>
 									</Table.Th>
-									<Table.Th>Title</Table.Th>
+									<Table.Th>Judul</Table.Th>
 									<Table.Th>Slug</Table.Th>
-									<Table.Th>Description</Table.Th>
-									<Table.Th>Category</Table.Th>
+									<Table.Th>Deskripsi</Table.Th>
+									<Table.Th>Kategori</Table.Th>
 									<Table.Th>Status</Table.Th>
-									<Table.Th>Created By</Table.Th>
-									<Table.Th>Actions</Table.Th>
+									<Table.Th>Dibuat Oleh</Table.Th>
+									<Table.Th>Tindakan</Table.Th>
 								</Table.Tr>
 							</Table.Thead>
 							<Table.Tbody>
@@ -359,7 +359,7 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 									<Table.Tr>
 										<Table.Td colSpan={7}>
 											<Text ta="center" c="dimmed" py="xl">
-												No courses found
+												Tidak ada kursus yang ditemukan
 											</Text>
 										</Table.Td>
 									</Table.Tr>
@@ -375,7 +375,7 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 										>
 											<Table.Td>
 												<Checkbox
-													aria-label="Select row"
+													aria-label="Pilih baris"
 													checked={selectedCourseIds.includes(course.id)}
 													onChange={(event) =>
 														setSelectedCourseIds(
@@ -438,7 +438,7 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 															})}
 															leftSection={<IconEye size={16} />}
 														>
-															View
+															Lihat
 														</Menu.Item>
 														<Menu.Item
 															component={Link}
@@ -447,7 +447,7 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 															})}
 															leftSection={<IconSettings size={16} />}
 														>
-															Settings
+															Pengaturan
 														</Menu.Item>
 														<Menu.Divider />
 														<Menu.Item
@@ -457,7 +457,7 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 															})}
 															leftSection={<IconFolder size={16} />}
 														>
-															Modules
+															Modul
 														</Menu.Item>
 														<Menu.Item
 															component={Link}
@@ -466,7 +466,7 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 															})}
 															leftSection={<IconUsers size={16} />}
 														>
-															Participants
+															Peserta
 														</Menu.Item>
 														<Menu.Item
 															component={Link}
@@ -475,7 +475,7 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 															})}
 															leftSection={<IconReportAnalytics size={16} />}
 														>
-															Grades
+															Nilai
 														</Menu.Item>
 														<Menu.Item
 															component={Link}
@@ -484,7 +484,7 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 															})}
 															leftSection={<IconDatabase size={16} />}
 														>
-															Backup
+															Cadangan
 														</Menu.Item>
 													</Menu.Dropdown>
 												</Menu>
@@ -509,12 +509,12 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 				<Modal
 					opened={categoryModalOpened}
 					onClose={() => setCategoryModalOpened(false)}
-					title="Change category"
+					title="Ubah kategori"
 					centered
 				>
 					<Stack>
 						<Select
-							placeholder="Select category"
+							placeholder="Pilih kategori"
 							data={categories}
 							value={selectedCategory}
 							onChange={setSelectedCategory}
@@ -525,7 +525,7 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 								variant="default"
 								onClick={() => setCategoryModalOpened(false)}
 							>
-								Cancel
+								Batal
 							</Button>
 							<Button
 								onClick={async () => {
@@ -535,7 +535,7 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 								loading={isLoading}
 								disabled={isLoading}
 							>
-								Apply
+								Terapkan
 							</Button>
 						</Group>
 					</Stack>
@@ -543,16 +543,16 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 				<Modal
 					opened={statusModalOpened}
 					onClose={() => setStatusModalOpened(false)}
-					title="Change status"
+					title="Ubah status"
 					centered
 				>
 					<Stack>
 						<Select
-							placeholder="Select status"
+							placeholder="Pilih status"
 							data={[
-								{ value: "draft", label: "Draft" },
-								{ value: "published", label: "Published" },
-								{ value: "archived", label: "Archived" },
+								{ value: "draft", label: "Draf" },
+								{ value: "published", label: "Terbit" },
+								{ value: "archived", label: "Diarsipkan" },
 							]}
 							value={selectedStatus}
 							onChange={setSelectedStatus}
@@ -563,22 +563,22 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 								variant="default"
 								onClick={() => setStatusModalOpened(false)}
 							>
-								Cancel
+								Batal
 							</Button>
 							<Button
 								onClick={async () => {
 									if (!selectedStatus) {
 										notifications.show({
-											title: "Select a status",
-											message: "Please choose a status to set",
+											title: "Pilih status",
+											message: "Silakan pilih status yang akan ditetapkan",
 											color: "yellow",
 										});
 										return;
 									}
 									if (selectedCourseIds.length === 0) {
 										notifications.show({
-											title: "No courses selected",
-											message: "Select at least one course",
+											title: "Tidak ada kursus yang dipilih",
+											message: "Pilih setidaknya satu kursus",
 											color: "yellow",
 										});
 										return;
@@ -594,7 +594,7 @@ export default function CoursesPage({ loaderData }: Route.ComponentProps) {
 								loading={isLoading}
 								disabled={isLoading}
 							>
-								Apply
+								Terapkan
 							</Button>
 						</Group>
 					</Stack>

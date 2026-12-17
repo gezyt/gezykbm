@@ -46,7 +46,7 @@ export const loader = createRouteLoader(async ({ context, params }) => {
 	if (id !== undefined) {
 		// If id is provided, check if the user is admin
 		if (Number(id) !== currentUser.id && currentUser.role !== "admin") {
-			throw new ForbiddenResponse("Only admins can edit other users");
+			throw new ForbiddenResponse("Hanya admin yang dapat mengubah pengguna lain");
 		}
 		targetUserId = Number(id);
 	} else {
@@ -115,7 +115,7 @@ const updatePreferenceAction = createUpdatePreferenceActionRpc.createAction(
 		if (!updateResult.ok) {
 			return badRequest({
 				success: false,
-				error: "Failed to update preferences.",
+				error: "Gagal memperbarui preferensi.",
 			});
 		}
 
@@ -136,13 +136,13 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.success) {
 		notifications.show({
-			title: "Success",
-			message: "Preferences updated successfully!",
+			title: "Berhasil",
+			message: "Preferensi berhasil diperbarui!",
 			color: "green",
 		});
 	} else if (actionData && "error" in actionData) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData.error as string,
 			color: "red",
 		});
@@ -176,18 +176,18 @@ export default function PreferencesPage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Container size="lg" py="xl">
-			<title>Preferences | Paideia LMS</title>
-			<meta name="description" content="Manage your preferences and settings" />
-			<meta property="og:title" content="Preferences | Paideia LMS" />
+			<title>Preferensi | GezyKBM</title>
+			<meta name="description" content="Kelola preferensi dan pengaturan Anda" />
+			<meta property="og:title" content="Preferensi | GezyKBM" />
 			<meta
 				property="og:description"
-				content="Manage your preferences and settings"
+				content="Kelola preferensi dan pengaturan Anda"
 			/>
 
 			<Stack gap="xl">
 				<Paper withBorder shadow="md" p="xl" radius="md">
 					<Title order={2} mb="md">
-						Preferences
+						Preferensi
 					</Title>
 
 					<form onSubmit={handleSubmit}>
@@ -195,30 +195,30 @@ export default function PreferencesPage({ loaderData }: Route.ComponentProps) {
 							<Radio.Group
 								{...form.getInputProps("theme")}
 								key={form.key("theme")}
-								label="Theme"
-								description="Choose your preferred color scheme"
+								label="Tema"
+								description="Pilih skema warna yang Anda sukai"
 							>
 								<Group mt="xs">
-									<Radio value="light" label="Light" />
-									<Radio value="dark" label="Dark" />
+									<Radio value="light" label="Terang" />
+									<Radio value="dark" label="Gelap" />
 								</Group>
 							</Radio.Group>
 
 							<Radio.Group
 								{...form.getInputProps("direction")}
 								key={form.key("direction")}
-								label="Text Direction"
-								description="Choose your preferred text direction"
+								label="Arah Teks"
+								description="Pilih arah teks yang Anda sukai"
 							>
 								<Group mt="xs">
-									<Radio value="ltr" label="Left to Right" />
-									<Radio value="rtl" label="Right to Left" />
+									<Radio value="ltr" label="Kiri ke Kanan" />
+									<Radio value="rtl" label="Kanan ke Kiri" />
 								</Group>
 							</Radio.Group>
 
 							<Group justify="flex-end">
 								<Button type="submit" loading={isLoading}>
-									Save Preferences
+									Simpan Preferensi
 								</Button>
 							</Group>
 						</Stack>

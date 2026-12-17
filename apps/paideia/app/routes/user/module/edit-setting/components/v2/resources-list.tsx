@@ -34,7 +34,7 @@ export function ResourcesList({
 	return (
 		<Stack gap="md">
 			<Title order={4}>
-				Resources
+				Sumber Daya
 				<AddQuizResourceButton
 					moduleId={moduleId}
 					nestedQuizId={nestedQuizId}
@@ -43,7 +43,7 @@ export function ResourcesList({
 
 			{resources.length === 0 ? (
 				<Paper withBorder p="xl" radius="md">
-					<p>No resources yet. Add a resource above.</p>
+					<p>Belum ada sumber daya. Tambahkan sumber daya di atas.</p>
 				</Paper>
 			) : (
 				<Stack gap="md">

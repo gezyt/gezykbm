@@ -86,8 +86,8 @@ export function CurriculumMap({
 	// Create semester label nodes
 	const semesterLabels: Node[] = semesters.map((semester, index) => {
 		const year = Math.ceil(semester / 2);
-		const term = semester % 2 === 1 ? "Fall" : "Spring";
-		const label = `Year ${year} - ${term}`;
+		const term = semester % 2 === 1 ? "Ganjil" : "Genap";
+		const label = `Tahun ${year} - ${term}`;
 
 		return {
 			id: `semester-${semester}`,
@@ -156,14 +156,14 @@ export function CurriculumMap({
 								<Stack gap="xs">
 									<div>
 										<Text size="xs" fw={700}>
-											{course.isCompulsory ? "Compulsory" : "Elective"} •{" "}
-											{course.credits} credits
+											{course.isCompulsory ? "Wajib" : "Pilihan"} •{" "}
+											{course.credits} kredit
 										</Text>
 									</div>
 									{hasPrereqs && (
 										<div>
 											<Text size="xs" fw={700} mb={4}>
-												Prerequisites:
+												Prasyarat:
 											</Text>
 											{prereqCourses.map((prereq) => (
 												<Text key={prereq.id} size="xs">
@@ -175,7 +175,7 @@ export function CurriculumMap({
 									{hasDependents && (
 										<div>
 											<Text size="xs" fw={700} mb={4} mt={hasPrereqs ? 8 : 0}>
-												Required for:
+												Diperlukan untuk:
 											</Text>
 											{dependentCoursesForThis.map((dep) => (
 												<Text key={dep.id} size="xs">
@@ -185,7 +185,7 @@ export function CurriculumMap({
 										</div>
 									)}
 									{!hasPrereqs && !hasDependents && (
-										<Text size="xs">No prerequisites or dependent courses</Text>
+										<Text size="xs">Tidak ada prasyarat atau kursus lanjutan</Text>
 									)}
 								</Stack>
 							}
@@ -225,12 +225,12 @@ export function CurriculumMap({
 										</Badge>
 										{!course.isCompulsory && (
 											<Badge size="xs" color="violet" variant="light">
-												Elective
+												Pilihan
 											</Badge>
 										)}
 									</Group>
 									<Text size="xs" c="dimmed">
-										{course.credits} cr
+										{course.credits} kredit
 									</Text>
 								</Stack>
 							</Link>

@@ -34,12 +34,12 @@ export const loader = createRouteLoader()(async ({ context, params }) => {
 	const courseContext = context.get(courseContextKey);
 	const enrolmentContext = context.get(enrolmentContextKey);
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak diizinkan");
 	}
 
 	// Get course view data using the course context
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	const currentUser =
@@ -60,7 +60,7 @@ export const loader = createRouteLoader()(async ({ context, params }) => {
 
 	if (!canSeeBackup) {
 		throw new ForbiddenResponse(
-			"You don't have permission to view course backups",
+			"Anda tidak memiliki izin untuk melihat cadangan kursus",
 		);
 	}
 
@@ -72,28 +72,28 @@ export const loader = createRouteLoader()(async ({ context, params }) => {
 
 export default function CourseBackupPage({ loaderData }: Route.ComponentProps) {
 	const { course } = loaderData;
-	const title = `Course Reuse | ${course.title} | Paideia LMS`;
+	const title = `Penggunaan Ulang Kursus | ${course.title} | GezyKBM`;
 
 	return (
 		<Container size="lg" py="xl">
 			<title>{title}</title>
-			<meta name="description" content="Course reuse and backup management" />
+			<meta name="description" content="Pengelolaan penggunaan ulang dan cadangan kursus" />
 			<meta
 				property="og:title"
-				content={`Course Reuse | ${course.title} | Paideia LMS`}
+				content={`Penggunaan Ulang Kursus | ${course.title} | GezyKBM`}
 			/>
 			<meta
 				property="og:description"
-				content="Course reuse and backup management"
+				content="Pengelolaan penggunaan ulang dan cadangan kursus"
 			/>
 
 			<Stack gap="xl">
 				<div>
 					<Title order={1} mb="xs">
-						Course Reuse
+						Penggunaan Ulang Kursus
 					</Title>
 					<Text c="dimmed">
-						Manage course backups, imports, and reuse functionality for{" "}
+						Kelola cadangan, impor, dan penggunaan ulang kursus untuk{" "}
 						{course.title}
 					</Text>
 				</div>
@@ -103,10 +103,10 @@ export default function CourseBackupPage({ loaderData }: Route.ComponentProps) {
 					<Stack gap="md">
 						<Group gap="sm">
 							<IconUpload size={24} />
-							<Title order={3}>Import</Title>
+							<Title order={3}>Impor</Title>
 						</Group>
 						<Text c="dimmed" size="sm">
-							Import course content from a backup file or another course.
+							Impor isi kursus dari berkas cadangan atau kursus lain.
 						</Text>
 						<Group>
 							<FileButton
@@ -123,12 +123,12 @@ export default function CourseBackupPage({ loaderData }: Route.ComponentProps) {
 										leftSection={<IconUpload size={16} />}
 										variant="light"
 									>
-										Import from File
+										Impor dari Berkas
 									</Button>
 								)}
 							</FileButton>
 							<Button leftSection={<IconCopy size={16} />} variant="light">
-								Import from Course
+								Impor dari Kursus
 							</Button>
 						</Group>
 					</Stack>
@@ -139,23 +139,23 @@ export default function CourseBackupPage({ loaderData }: Route.ComponentProps) {
 					<Stack gap="md">
 						<Group gap="sm">
 							<IconDownload size={24} />
-							<Title order={3}>Backup</Title>
+							<Title order={3}>Cadangan</Title>
 						</Group>
 						<Text c="dimmed" size="sm">
-							Create a backup of the current course content to download or
-							restore later.
+							Buat cadangan isi kursus saat ini untuk diunduh atau
+							dipulihkan nanti.
 						</Text>
 						<div>
 							<Button leftSection={<IconDownload size={16} />} variant="filled">
-								Create Backup
+								Buat Cadangan
 							</Button>
 						</div>
 						<Paper withBorder p="md" bg="gray.0">
 							<Text size="sm" fw={500} mb="xs">
-								Recent Backups
+								Cadangan Terbaru
 							</Text>
 							<Text size="sm" c="dimmed">
-								No backups available yet.
+								Belum ada cadangan yang tersedia.
 							</Text>
 						</Paper>
 					</Stack>
@@ -166,19 +166,19 @@ export default function CourseBackupPage({ loaderData }: Route.ComponentProps) {
 					<Stack gap="md">
 						<Group gap="sm">
 							<IconRefresh size={24} />
-							<Title order={3}>Restore</Title>
+							<Title order={3}>Pulihkan</Title>
 						</Group>
 						<Text c="dimmed" size="sm">
-							Restore course content from a previous backup. This will replace
-							current content.
+							Pulihkan isi kursus dari cadangan sebelumnya. Ini akan mengganti
+							isi saat ini.
 						</Text>
 						<Alert
 							icon={<IconAlertTriangle size={16} />}
-							title="Warning"
+							title="Peringatan"
 							color="yellow"
 						>
-							Restoring from a backup will overwrite current course content.
-							Consider creating a backup before restoring.
+							Memulihkan dari cadangan akan menimpa isi kursus saat ini.
+							Pertimbangkan membuat cadangan sebelum memulihkan.
 						</Alert>
 						<Group>
 							<FileButton
@@ -196,7 +196,7 @@ export default function CourseBackupPage({ loaderData }: Route.ComponentProps) {
 										variant="light"
 										color="yellow"
 									>
-										Restore from File
+										Pulihkan dari Berkas
 									</Button>
 								)}
 							</FileButton>
@@ -209,19 +209,19 @@ export default function CourseBackupPage({ loaderData }: Route.ComponentProps) {
 					<Stack gap="md">
 						<Group gap="sm">
 							<IconCopy size={24} />
-							<Title order={3}>Copy Course</Title>
+							<Title order={3}>Salin Kursus</Title>
 						</Group>
 						<Text c="dimmed" size="sm">
-							Create a duplicate of this course with all content and structure.
+							Buat duplikat kursus ini dengan seluruh isi dan strukturnya.
 						</Text>
 						<Textarea
-							label="New Course Title"
-							placeholder="Enter title for the copied course"
-							description="Leave empty to auto-generate with 'Copy of' prefix"
+							label="Judul Kursus Baru"
+							placeholder="Masukkan judul untuk kursus salinan"
+							description="Kosongkan untuk membuat otomatis dengan awalan 'Salinan dari'"
 						/>
 						<div>
 							<Button leftSection={<IconCopy size={16} />} variant="light">
-								Copy Course
+								Salin Kursus
 							</Button>
 						</div>
 					</Stack>
@@ -232,20 +232,20 @@ export default function CourseBackupPage({ loaderData }: Route.ComponentProps) {
 					<Stack gap="md">
 						<Group gap="sm">
 							<IconTrash size={24} />
-							<Title order={3}>Reset</Title>
+							<Title order={3}>Atur Ulang</Title>
 						</Group>
 						<Text c="dimmed" size="sm">
-							Reset course content and data. This action cannot be undone.
+							Atur ulang isi dan data kursus. Tindakan ini tidak dapat dibatalkan.
 						</Text>
 						<Alert
 							icon={<IconAlertTriangle size={16} />}
-							title="Danger Zone"
+							title="Zona Berbahaya"
 							color="red"
 						>
 							<Stack gap="sm">
 								<Text size="sm">
-									Resetting will permanently delete all course content, student
-									submissions, and grades. This action is irreversible.
+									Mengatur ulang akan menghapus permanen seluruh isi kursus, pengumpulan
+									siswa, dan nilai. Tindakan ini tidak dapat dibatalkan.
 								</Text>
 								<Group>
 									<Button
@@ -253,14 +253,14 @@ export default function CourseBackupPage({ loaderData }: Route.ComponentProps) {
 										variant="light"
 										color="red"
 									>
-										Reset Course Content
+										Atur Ulang Isi Kursus
 									</Button>
 									<Button
 										leftSection={<IconTrash size={16} />}
 										variant="filled"
 										color="red"
 									>
-										Reset Everything
+										Atur Ulang Semuanya
 									</Button>
 								</Group>
 							</Stack>

@@ -169,21 +169,23 @@ export const loader = createLoaderRpc({
 	const enrolmentContext = context.get(enrolmentContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak Diizinkan");
 	}
 
 	const { moduleLinkId } = params;
 
 	// Get course context to ensure user has access to this course
 	if (!courseModuleContext) {
-		throw new ForbiddenResponse("Course or module not found or access denied");
+		throw new ForbiddenResponse(
+			"Kursus atau modul tidak ditemukan atau akses ditolak",
+		);
 	}
 
 	const currentUser =
 		userSession.effectiveUser ?? userSession.authenticatedUser;
 
 	if (!currentUser) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak Diizinkan");
 	}
 
 	// Check if user is a student
@@ -200,18 +202,20 @@ export const loader = createLoaderRpc({
 			(submission) => submission.id === searchParams.viewSubmission,
 		);
 		if (!submission) {
-			throw new ForbiddenResponse("Submission not found");
+			throw new ForbiddenResponse("Pengumpulan tidak ditemukan");
 		}
 
 		// Verify the submission belongs to this module
 		if (submission.courseModuleLink !== courseModuleContext.id) {
-			throw new ForbiddenResponse("Submission does not belong to this module");
+			throw new ForbiddenResponse("Pengumpulan ini bukan milik modul ini");
 		}
 
 		// Verify the submission belongs to the current user
 		const studentId = submission.student.id;
 		if (studentId !== currentUser.id) {
-			throw new ForbiddenResponse("You can only view your own submissions");
+			throw new ForbiddenResponse(
+				"Anda hanya dapat melihat pengumpulan Anda sendiri",
+			);
 		}
 
 		viewedSubmission = submission;
@@ -398,19 +402,19 @@ const createThreadAction = createThreadRpc.createAction(
 
 		// Access checks
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 		if (!enrolmentContext?.enrolment) {
-			return badRequest({ error: "Enrollment not found" });
+			return badRequest({ error: "Pendaftaran tidak ditemukan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const title = formData.title;
@@ -418,10 +422,10 @@ const createThreadAction = createThreadRpc.createAction(
 
 		// Validate inputs
 		if (!title || typeof title !== "string" || title.trim() === "") {
-			return badRequest({ error: "Thread title is required" });
+			return badRequest({ error: "Judul utas wajib diisi" });
 		}
 		if (!content || typeof content !== "string" || content.trim() === "") {
-			return badRequest({ error: "Thread content is required" });
+			return badRequest({ error: "Isi utas wajib diisi" });
 		}
 
 		// Check participation permissions
@@ -467,14 +471,14 @@ const upvoteThreadAction = upvoteThreadRpc.createAction(
 		const userSession = context.get(userContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const upvoteResult = await tryUpvoteDiscussionSubmission({
@@ -488,7 +492,7 @@ const upvoteThreadAction = upvoteThreadRpc.createAction(
 			return badRequest({ error: upvoteResult.error.message });
 		}
 
-		return ok({ success: true, message: "Thread upvote added successfully" });
+		return ok({ success: true, message: "Upvote utas berhasil ditambahkan" });
 	},
 );
 
@@ -500,14 +504,14 @@ const removeUpvoteThreadAction = removeUpvoteThreadRpc.createAction(
 		const userSession = context.get(userContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const removeUpvoteResult = await tryRemoveUpvoteDiscussionSubmission({
@@ -523,7 +527,7 @@ const removeUpvoteThreadAction = removeUpvoteThreadRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Thread upvote removed successfully",
+			message: "Upvote utas berhasil dihapus",
 		});
 	},
 );
@@ -537,14 +541,14 @@ const upvoteReplyAction = upvoteReplyRpc.createAction(
 		const userSession = context.get(userContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const upvoteResult = await tryUpvoteDiscussionSubmission({
@@ -558,7 +562,10 @@ const upvoteReplyAction = upvoteReplyRpc.createAction(
 			return badRequest({ error: upvoteResult.error.message });
 		}
 
-		return ok({ success: true, message: "Reply upvote added successfully" });
+		return ok({
+			success: true,
+			message: "Upvote balasan berhasil ditambahkan",
+		});
 	},
 );
 
@@ -570,14 +577,14 @@ const removeUpvoteReplyAction = removeUpvoteReplyRpc.createAction(
 		const userSession = context.get(userContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const removeUpvoteResult = await tryRemoveUpvoteDiscussionSubmission({
@@ -593,7 +600,7 @@ const removeUpvoteReplyAction = removeUpvoteReplyRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Reply upvote removed successfully",
+			message: "Upvote balasan berhasil dihapus",
 		});
 	},
 );
@@ -610,22 +617,22 @@ const createReplyAction = createReplyRpc.createAction(
 		const { moduleLinkId } = params;
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		if (!enrolmentContext?.enrolment) {
-			return badRequest({ error: "Enrollment not found" });
+			return badRequest({ error: "Pendaftaran tidak ditemukan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		// Check if user can participate in discussions
@@ -664,7 +671,7 @@ const createReplyAction = createReplyRpc.createAction(
 		// Redirect to the thread detail view
 		return ok({
 			success: true,
-			message: "Reply created successfully",
+			message: "Balasan berhasil dibuat",
 			redirectTo: getRouteUrl("/course/module/:moduleLinkId", {
 				params: { moduleLinkId: String(moduleLinkId) },
 				searchParams: {
@@ -690,23 +697,23 @@ const markQuizAttemptAsCompleteAction =
 			const { moduleLinkId } = params;
 
 			if (!userSession?.isAuthenticated) {
-				return unauthorized({ error: "Unauthorized" });
+				return unauthorized({ error: "Tidak Diizinkan" });
 			}
 
 			if (!enrolmentContext?.enrolment) {
-				return badRequest({ error: "Enrollment not found" });
+				return badRequest({ error: "Pendaftaran tidak ditemukan" });
 			}
 
 			const currentUser =
 				userSession.effectiveUser ?? userSession.authenticatedUser;
 
 			if (!currentUser) {
-				return unauthorized({ error: "Unauthorized" });
+				return unauthorized({ error: "Tidak Diizinkan" });
 			}
 
 			const courseModuleContext = context.get(courseModuleContextKey);
 			if (!courseModuleContext) {
-				return badRequest({ error: "Module not found" });
+				return badRequest({ error: "Modul tidak ditemukan" });
 			}
 
 			// Only students can submit assignments or start quizzes
@@ -760,23 +767,23 @@ const startQuizAttemptAction = startQuizAttemptRpc.createAction(
 		const { moduleLinkId } = params;
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!enrolmentContext?.enrolment) {
-			return badRequest({ error: "Enrollment not found" });
+			return badRequest({ error: "Pendaftaran tidak ditemukan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const courseModuleContext = context.get(courseModuleContextKey);
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		// Only students can submit assignments or start quizzes
@@ -871,23 +878,23 @@ const answerQuizQuestionAction = answerQuizQuestionRpc.createAction(
 		const enrolmentContext = context.get(enrolmentContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!enrolmentContext?.enrolment) {
-			return badRequest({ error: "Enrollment not found" });
+			return badRequest({ error: "Pendaftaran tidak ditemukan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const courseModuleContext = context.get(courseModuleContextKey);
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		// Only students can answer quiz questions
@@ -933,7 +940,7 @@ const answerQuizQuestionAction = answerQuizQuestionRpc.createAction(
 			return badRequest({ error: result.error.message });
 		}
 
-		return ok({ success: true, message: "Question answered successfully" });
+		return ok({ success: true, message: "Soal berhasil dijawab" });
 	},
 );
 
@@ -947,23 +954,23 @@ const unanswerQuizQuestionAction = unanswerQuizQuestionRpc.createAction(
 		const enrolmentContext = context.get(enrolmentContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!enrolmentContext?.enrolment) {
-			return badRequest({ error: "Enrollment not found" });
+			return badRequest({ error: "Pendaftaran tidak ditemukan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const courseModuleContext = context.get(courseModuleContextKey);
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		// Only students can unanswer quiz questions
@@ -994,7 +1001,7 @@ const unanswerQuizQuestionAction = unanswerQuizQuestionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Question answer removed successfully",
+			message: "Jawaban soal berhasil dihapus",
 		});
 	},
 );
@@ -1009,23 +1016,23 @@ const flagQuizQuestionAction = flagQuizQuestionRpc.createAction(
 		const enrolmentContext = context.get(enrolmentContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!enrolmentContext?.enrolment) {
-			return badRequest({ error: "Enrollment not found" });
+			return badRequest({ error: "Pendaftaran tidak ditemukan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const courseModuleContext = context.get(courseModuleContextKey);
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		// Only students can flag quiz questions
@@ -1054,7 +1061,7 @@ const flagQuizQuestionAction = flagQuizQuestionRpc.createAction(
 			return badRequest({ error: result.error.message });
 		}
 
-		return ok({ success: true, message: "Question flagged successfully" });
+		return ok({ success: true, message: "Soal berhasil ditandai" });
 	},
 );
 
@@ -1068,23 +1075,23 @@ const unflagQuizQuestionAction = unflagQuizQuestionRpc.createAction(
 		const enrolmentContext = context.get(enrolmentContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!enrolmentContext?.enrolment) {
-			return badRequest({ error: "Enrollment not found" });
+			return badRequest({ error: "Pendaftaran tidak ditemukan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const courseModuleContext = context.get(courseModuleContextKey);
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		// Only students can unflag quiz questions
@@ -1113,7 +1120,7 @@ const unflagQuizQuestionAction = unflagQuizQuestionRpc.createAction(
 			return badRequest({ error: result.error.message });
 		}
 
-		return ok({ success: true, message: "Question unflagged successfully" });
+		return ok({ success: true, message: "Tanda soal berhasil dihapus" });
 	},
 );
 
@@ -1127,23 +1134,23 @@ const startNestedQuizAction = startNestedQuizRpc.createAction(
 		const enrolmentContext = context.get(enrolmentContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!enrolmentContext?.enrolment) {
-			return badRequest({ error: "Enrollment not found" });
+			return badRequest({ error: "Pendaftaran tidak ditemukan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const courseModuleContext = context.get(courseModuleContextKey);
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		// Only students can start nested quizzes
@@ -1193,23 +1200,23 @@ const markNestedQuizAsCompleteAction = markNestedQuizAsCompleteRpc.createAction(
 		const enrolmentContext = context.get(enrolmentContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!enrolmentContext?.enrolment) {
-			return badRequest({ error: "Enrollment not found" });
+			return badRequest({ error: "Pendaftaran tidak ditemukan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const courseModuleContext = context.get(courseModuleContextKey);
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		// Only students can mark nested quizzes as complete
@@ -1264,16 +1271,16 @@ const previewQuizAction = previewQuizRpc.createAction(
 		const { moduleLinkId } = params;
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		// Check if this is a quiz module
 		if (courseModuleContext.type !== "quiz") {
-			return badRequest({ error: "Invalid module type for this action" });
+			return badRequest({ error: "Tipe modul tidak valid untuk tindakan ini" });
 		}
 
 		// Check preview permission
@@ -1284,14 +1291,14 @@ const previewQuizAction = previewQuizRpc.createAction(
 		}
 
 		if (!enrolmentContext?.enrolment) {
-			return badRequest({ error: "Enrollment not found" });
+			return badRequest({ error: "Pendaftaran tidak ditemukan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		// Start preview quiz attempt
@@ -1335,22 +1342,22 @@ const submitAssignmentAction = submitAssignmentRpc.createAction(
 		const { moduleLinkId } = params;
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		if (!enrolmentContext?.enrolment) {
-			return badRequest({ error: "Enrollment not found" });
+			return badRequest({ error: "Pendaftaran tidak ditemukan" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		// Only students can submit assignments or start quizzes
@@ -1366,7 +1373,7 @@ const submitAssignmentAction = submitAssignmentRpc.createAction(
 
 		// Handle assignment submission (existing logic)
 		if (courseModuleContext.type !== "assignment") {
-			return badRequest({ error: "Invalid module type for this action" });
+			return badRequest({ error: "Tipe modul tidak valid untuk tindakan ini" });
 		}
 
 		// Calculate next attempt number
@@ -1463,13 +1470,13 @@ export async function clientAction({
 		actionData?.status === StatusCode.Forbidden
 	) {
 		notifications.show({
-			title: "Error",
+			title: "Kesalahan",
 			message: actionData.error,
 			color: "red",
 		});
 	} else if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
+			title: "Berhasil",
 			message: actionData.message,
 			color: "green",
 		});
@@ -1511,7 +1518,7 @@ function PreviousNextNavigation({
 					leftSection={<IconChevronLeft size={16} />}
 					variant="light"
 				>
-					Previous: {previousModule.title}
+					Sebelumnya: {previousModule.title}
 				</Button>
 			) : (
 				<div />
@@ -1526,7 +1533,7 @@ function PreviousNextNavigation({
 					rightSection={<IconChevronRight size={16} />}
 					variant="light"
 				>
-					Next: {nextModule.title}
+					Berikutnya: {nextModule.title}
 				</Button>
 			) : (
 				<div />
@@ -1601,10 +1608,10 @@ function QuizModuleView({ loaderData }: QuizModuleViewProps) {
 			{loaderData.searchParams.viewSubmission && submissionToUse ? (
 				<>
 					{isPreview && (
-						<Alert color="blue" title="Preview Mode" variant="light" mb="md">
-							You are currently previewing this quiz. This is a test attempt
-							that will not be saved or graded. You can answer questions and
-							explore the quiz, but you cannot submit it.
+						<Alert color="blue" title="Mode Pratinjau" variant="light" mb="md">
+							Anda sedang mempratinjau kuis ini. Ini adalah percobaan uji yang
+							tidak akan disimpan atau dinilai. Anda dapat menjawab soal dan
+							menjelajahi kuis, tetapi Anda tidak dapat mengirimnya.
 						</Alert>
 					)}
 					<QuizAttemptComponent
@@ -1638,19 +1645,19 @@ export default function ModulePage({ loaderData }: Route.ComponentProps) {
 	const { activityModule, settings, course, previousModule, nextModule } =
 		loaderData;
 
-	const title = `${settings?.name ?? activityModule.title} | ${course.title} | Paideia LMS`;
+	const title = `${settings?.name ?? activityModule.title} | ${course.title} | GezyKBM`;
 
 	return (
 		<Container size="xl" py="xl">
 			<title>{title}</title>
 			<meta
 				name="description"
-				content={`View ${activityModule.title} in ${course.title}`}
+				content={`Lihat ${activityModule.title} di ${course.title}`}
 			/>
 			<meta property="og:title" content={title} />
 			<meta
 				property="og:description"
-				content={`View ${activityModule.title} in ${course.title}`}
+				content={`Lihat ${activityModule.title} di ${course.title}`}
 			/>
 
 			<Stack gap="xl">
@@ -1684,7 +1691,7 @@ export default function ModulePage({ loaderData }: Route.ComponentProps) {
 						<PagePreview
 							content={
 								loaderData.activityModule.content ??
-								"<p>No content available</p>"
+								"<p>Tidak ada konten tersedia</p>"
 							}
 						/>
 					</>

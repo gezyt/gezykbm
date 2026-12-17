@@ -33,7 +33,7 @@ export const loader = createRouteLoader(async ({ context, params }) => {
 
 	// Check if user can access this data
 	if (userId !== currentUser.id && currentUser.role !== "admin") {
-		throw new ForbiddenResponse("You can only view your own data");
+		throw new ForbiddenResponse("Anda hanya dapat melihat data Anda sendiri");
 	}
 
 	return {
@@ -49,40 +49,40 @@ export const loader = createRouteLoader(async ({ context, params }) => {
 
 export default function UserGradesPage({ loaderData }: Route.ComponentProps) {
 	const { user, isOwnData } = loaderData;
-	const fullName = `${user.firstName} ${user.lastName}`.trim() || "Anonymous";
+	const fullName = `${user.firstName} ${user.lastName}`.trim() || "Anonim";
 
 	return (
 		<Container size="lg" py="xl">
-			<title>{`${fullName} | Grades | Paideia LMS`}</title>
+			<title>{`${fullName} | Nilai | GezyKBM`}</title>
 			<meta
 				name="description"
-				content={`View ${isOwnData ? "your" : fullName + "'s"} grades`}
+				content={`Lihat nilai ${isOwnData ? "Anda" : fullName}`}
 			/>
 			<meta
 				property="og:title"
-				content={`${fullName} | Grades | Paideia LMS`}
+				content={`${fullName} | Nilai | GezyKBM`}
 			/>
 			<meta
 				property="og:description"
-				content={`View ${isOwnData ? "your" : fullName + "'s"} grades`}
+				content={`Lihat nilai ${isOwnData ? "Anda" : fullName}`}
 			/>
 
 			<Stack gap="xl">
 				<Paper withBorder shadow="md" p="xl" radius="md">
 					<Title order={2} mb="md">
-						{isOwnData ? "Your Grades" : `${fullName}'s Grades`}
+						{isOwnData ? "Nilai Anda" : `Nilai ${fullName}`}
 					</Title>
 
 					<Alert
 						variant="light"
 						color="blue"
-						title="Coming Soon"
+						title="Segera Hadir"
 						icon={<IconInfoCircle />}
 					>
 						<Text size="sm">
-							The grades feature is currently under development. You will be
-							able to view {isOwnData ? "your" : "this user's"} grades across
-							all enrolled courses here.
+							Fitur nilai saat ini sedang dikembangkan. Anda akan dapat
+							melihat nilai {isOwnData ? "Anda" : "pengguna ini"} di semua
+							kursus yang terdaftar di sini.
 						</Text>
 					</Alert>
 				</Paper>

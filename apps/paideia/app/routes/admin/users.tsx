@@ -50,7 +50,7 @@ export const loader = createRouteLoader({
 	}
 
 	if (userSession.authenticatedUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can view users");
+		throw new ForbiddenResponse("Hanya admin yang dapat melihat pengguna");
 	}
 
 	// Get search params from URL
@@ -126,7 +126,7 @@ function UserSearchInput({ query }: UserSearchInputProps) {
 
 	return (
 		<TextInput
-			placeholder="Search by name, email, or use role:admin, role:user..."
+			placeholder="Cari berdasarkan nama, email, atau gunakan role:admin, role:user..."
 			leftSection={<IconSearch size={16} />}
 			value={input}
 			onChange={(e) => {
@@ -153,17 +153,20 @@ export default function UsersPage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Container size="xl" py="xl">
-			<title>Users | Admin | Paideia LMS</title>
-			<meta name="description" content="Manage users in Paideia LMS" />
-			<meta property="og:title" content="Users | Admin | Paideia LMS" />
-			<meta property="og:description" content="Manage users in Paideia LMS" />
+			<title>Pengguna | Admin | GezyKBM</title>
+			<meta name="description" content="Kelola pengguna di GezyKBM" />
+			<meta property="og:title" content="Pengguna | Admin | GezyKBM" />
+			<meta
+				property="og:description"
+				content="Kelola pengguna di GezyKBM"
+			/>
 
 			<Stack gap="lg">
 				<Group justify="space-between">
 					<div>
-						<Title order={1}>Users</Title>
+						<Title order={1}>Pengguna</Title>
 						<Text c="dimmed" size="sm">
-							Manage all users in the system ({totalUsers} total)
+							Kelola semua pengguna di sistem (total {totalUsers})
 						</Text>
 					</div>
 					<Button
@@ -171,7 +174,7 @@ export default function UsersPage({ loaderData }: Route.ComponentProps) {
 						to={getRouteUrl("/admin/user/new", {})}
 						leftSection={<IconPlus size={16} />}
 					>
-						Add User
+						Tambah Pengguna
 					</Button>
 				</Group>
 
@@ -182,11 +185,11 @@ export default function UsersPage({ loaderData }: Route.ComponentProps) {
 						<Table striped highlightOnHover>
 							<Table.Thead>
 								<Table.Tr>
-									<Table.Th>User</Table.Th>
+									<Table.Th>Pengguna</Table.Th>
 									<Table.Th>Email</Table.Th>
-									<Table.Th>Role</Table.Th>
-									<Table.Th>Created</Table.Th>
-									<Table.Th>Actions</Table.Th>
+									<Table.Th>Peran</Table.Th>
+									<Table.Th>Dibuat</Table.Th>
+									<Table.Th>Tindakan</Table.Th>
 								</Table.Tr>
 							</Table.Thead>
 							<Table.Tbody>
@@ -194,7 +197,7 @@ export default function UsersPage({ loaderData }: Route.ComponentProps) {
 									<Table.Tr>
 										<Table.Td colSpan={5}>
 											<Text ta="center" c="dimmed" py="xl">
-												No users found
+												Tidak ada pengguna yang ditemukan
 											</Text>
 										</Table.Td>
 									</Table.Tr>
@@ -240,7 +243,7 @@ export default function UsersPage({ loaderData }: Route.ComponentProps) {
 														size="xs"
 														variant="light"
 													>
-														View
+														Lihat
 													</Button>
 												</Group>
 											</Table.Td>

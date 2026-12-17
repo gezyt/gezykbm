@@ -254,7 +254,7 @@ function GradebookItemRow({
 								onClick={() => {
 									if (
 										confirm(
-											"Are you sure you want to delete this category? The category must be empty (no items or subcategories) to be deleted.",
+											"Apakah Anda yakin ingin menghapus kategori ini? Kategori harus kosong (tidak ada item atau subkategori) agar dapat dihapus.",
 										)
 									) {
 										deleteGradeCategory({
@@ -276,7 +276,7 @@ function GradebookItemRow({
 								onClick={() => {
 									if (
 										confirm(
-											"Are you sure you want to delete this gradebook item?",
+											"Apakah Anda yakin ingin menghapus item buku nilai ini?",
 										)
 									) {
 										deleteGradeItem({
@@ -319,7 +319,7 @@ function YAMLDisplay({ yaml }: { yaml: string | null }) {
 		<Paper withBorder p="md">
 			<Stack gap="md">
 				<Title order={4}>
-					YAML Representation{" "}
+					Representasi YAML{" "}
 					<ActionIcon variant="subtle" onClick={toggle}>
 						{opened ? (
 							<IconChevronUp size={16} />
@@ -331,9 +331,9 @@ function YAMLDisplay({ yaml }: { yaml: string | null }) {
 				<Collapse in={opened} onChange={toggle}>
 					<ScrollArea h={400}>
 						<CodeHighlight
-							code={yaml || "No gradebook YAML available"}
+							code={yaml || "YAML buku nilai tidak tersedia"}
 							language="yaml"
-							copyLabel="Copy YAML"
+							copyLabel="Salin YAML"
 							copiedLabel="Copied!"
 							radius="md"
 						/>
@@ -350,7 +350,7 @@ function MDDisplay({ markdown }: { markdown: string | null }) {
 		<Paper withBorder p="md">
 			<Stack gap="md">
 				<Title order={4}>
-					Markdown Representation{" "}
+					Representasi Markdown{" "}
 					<ActionIcon variant="subtle" onClick={toggle}>
 						{opened ? (
 							<IconChevronUp size={16} />
@@ -362,9 +362,9 @@ function MDDisplay({ markdown }: { markdown: string | null }) {
 				<Collapse in={opened} onChange={toggle}>
 					<ScrollArea h={400}>
 						<CodeHighlight
-							code={markdown || "No gradebook markdown available"}
+							code={markdown || "Markdown buku nilai tidak tersedia"}
 							language="markdown"
-							copyLabel="Copy Markdown"
+							copyLabel="Salin Markdown"
 							copiedLabel="Copied!"
 							radius="md"
 						/>
@@ -408,9 +408,9 @@ export function GradebookSetupView({
 			<Paper withBorder p="xl">
 				<Stack gap="md" align="center">
 					<Text c="dimmed" ta="center">
-						No gradebook has been set up for this course yet.
+						Buku nilai belum disiapkan untuk kursus ini.
 					</Text>
-					<Button disabled>Create Gradebook</Button>
+					<Button disabled>Buat Buku Nilai</Button>
 				</Stack>
 			</Paper>
 		);
@@ -437,11 +437,11 @@ export function GradebookSetupView({
 	return (
 		<Stack gap="md">
 			<Group justify="space-between">
-				<Title order={3}>Gradebook Structure</Title>
+				<Title order={3}>Struktur Buku Nilai</Title>
 				<Group gap="sm">
 					<Menu position="bottom-end" width={200}>
 						<Menu.Target>
-							<Button leftSection={<IconPlus size={16} />}>Add</Button>
+							<Button leftSection={<IconPlus size={16} />}>Tambah</Button>
 						</Menu.Target>
 						<Menu.Dropdown>
 							<Menu.Item
@@ -450,7 +450,7 @@ export function GradebookSetupView({
 									createItemModalRef.current?.open();
 								}}
 							>
-								Add Grade Item
+								Tambah Item Nilai
 							</Menu.Item>
 							<Menu.Item
 								leftSection={<IconFolder size={16} />}
@@ -458,11 +458,11 @@ export function GradebookSetupView({
 									createCategoryModalRef.current?.open();
 								}}
 							>
-								Add Category
+								Tambah Kategori
 							</Menu.Item>
 						</Menu.Dropdown>
 					</Menu>
-					<Button disabled>Edit Setup</Button>
+					<Button disabled>Ubah Penyiapan</Button>
 				</Group>
 			</Group>
 
@@ -482,12 +482,12 @@ export function GradebookSetupView({
 				<Table>
 					<Table.Thead>
 						<Table.Tr>
-							<Table.Th>Name</Table.Th>
-							<Table.Th>Type</Table.Th>
-							<Table.Th>Weight</Table.Th>
-							<Table.Th>Effective Weight</Table.Th>
-							<Table.Th>Max Grade</Table.Th>
-							<Table.Th>Actions</Table.Th>
+							<Table.Th>Nama</Table.Th>
+							<Table.Th>Jenis</Table.Th>
+							<Table.Th>Bobot</Table.Th>
+							<Table.Th>Bobot Efektif</Table.Th>
+							<Table.Th>Nilai Maksimum</Table.Th>
+							<Table.Th>Tindakan</Table.Th>
 						</Table.Tr>
 					</Table.Thead>
 					<Table.Tbody>
@@ -495,7 +495,7 @@ export function GradebookSetupView({
 							<Table.Tr>
 								<Table.Td colSpan={6}>
 									<Text c="dimmed" ta="center" py="xl">
-										No gradebook items configured yet.
+										Belum ada item buku nilai yang dikonfigurasi.
 									</Text>
 								</Table.Td>
 							</Table.Tr>
@@ -530,12 +530,12 @@ export function GradebookSetupView({
 												<Stack gap="xs">
 													<div>
 														<Text size="xs" fw={700}>
-															Total Effective Weight: {displayTotal.toFixed(2)}%
+															Total Bobot Efektif: {displayTotal.toFixed(2)}%
 														</Text>
 													</div>
 													<div>
 														<Text size="xs" fw={700} mb={4}>
-															Extra Credit Contributions:
+															Kontribusi Nilai Tambahan:
 														</Text>
 														{extraCreditCategories.length > 0 ||
 														extraCreditItems.length > 0 ? (
@@ -554,13 +554,13 @@ export function GradebookSetupView({
 																))}
 															</>
 														) : (
-															<Text size="xs">No extra credit items</Text>
+															<Text size="xs">Tidak ada item nilai tambahan</Text>
 														)}
 													</div>
 													<div>
 														<Text size="xs">
-															Extra credit items and categories allow the total
-															to exceed 100%.
+															Item dan kategori nilai tambahan memungkinkan total
+															melebihi 100%.
 														</Text>
 													</div>
 												</Stack>

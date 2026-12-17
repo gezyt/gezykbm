@@ -38,10 +38,10 @@ export function UpdateNestedQuizTimerForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Time Limit</Title>
+				<Title order={5}>Batas Waktu</Title>
 				<NumberInput
 					{...form.getInputProps("seconds")}
-					label="Time Limit (seconds)"
+					label="Batas Waktu (detik)"
 					min={0}
 				/>
 				<Button
@@ -49,7 +49,7 @@ export function UpdateNestedQuizTimerForm({
 					loading={isUpdatingTimer}
 					disabled={!form.isDirty()}
 				>
-					Save Time Limit
+					Simpan Batas Waktu
 				</Button>
 			</Stack>
 		</form>

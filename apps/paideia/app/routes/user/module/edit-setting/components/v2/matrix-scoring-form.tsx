@@ -46,28 +46,28 @@ export function MatrixScoringForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Scoring</Title>
+				<Title order={5}>Penskoran</Title>
 				<Select
 					{...form.getInputProps("mode")}
-					label="Scoring Mode"
+					label="Mode Penskoran"
 					data={[
-						{ value: "all-or-nothing", label: "All or Nothing (per row)" },
-						{ value: "partial", label: "Partial Credit (per row)" },
+						{ value: "all-or-nothing", label: "Semua atau Tidak Sama Sekali (per baris)" },
+						{ value: "partial", label: "Kredit Sebagian (per baris)" },
 					]}
 				/>
 				<NumberInput
 					{...form.getInputProps("maxPoints")}
-					label="Maximum Points"
+					label="Poin Maksimum"
 					min={0}
 				/>
 				<NumberInput
 					{...form.getInputProps("pointsPerRow")}
-					label="Points Per Row"
+					label="Poin per Baris"
 					min={0}
 					step={0.1}
 				/>
 				<Button type="submit" loading={isLoading}>
-					Save Scoring
+					Simpan Penskoran
 				</Button>
 			</Stack>
 		</form>

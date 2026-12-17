@@ -89,31 +89,31 @@ export function WeightedScoringForm({
 				})}
 			>
 				<Stack gap="md">
-					<Title order={5}>Scoring</Title>
+					<Title order={5}>Penskoran</Title>
 					<Select
 						{...form.getInputProps("mode")}
-						label="Scoring Mode"
+						label="Mode Penskoran"
 						data={[
-							{ value: "all-or-nothing", label: "All or Nothing" },
+							{ value: "all-or-nothing", label: "Semua atau Tidak Sama Sekali" },
 							{
 								value: "partial-with-penalty",
-								label: "Partial Credit with Penalty",
+								label: "Kredit Sebagian dengan Penalti",
 							},
 							{
 								value: "partial-no-penalty",
-								label: "Partial Credit without Penalty",
+								label: "Kredit Sebagian tanpa Penalti",
 							},
 						]}
 					/>
 					<NumberInput
 						{...form.getInputProps("maxPoints")}
-						label="Maximum Points"
+						label="Poin Maksimum"
 						min={0}
 					/>
 					{form.values.mode !== "all-or-nothing" && (
 						<NumberInput
 							{...form.getInputProps("pointsPerCorrect")}
-							label="Points Per Correct"
+							label="Poin per Jawaban Benar"
 							min={0}
 							step={0.1}
 						/>
@@ -121,13 +121,13 @@ export function WeightedScoringForm({
 					{form.values.mode === "partial-with-penalty" && (
 						<NumberInput
 							{...form.getInputProps("penaltyPerIncorrect")}
-							label="Penalty Per Incorrect"
+							label="Penalti per Jawaban Salah"
 							min={0}
 							step={0.1}
 						/>
 					)}
 					<Button type="submit" loading={isLoading}>
-						Save Scoring
+						Simpan Penskoran
 					</Button>
 				</Stack>
 			</form>

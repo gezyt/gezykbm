@@ -67,7 +67,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData.error,
 			color: "red",
 		});
@@ -75,8 +75,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
-			message: "Section updated successfully",
+			title: "Berhasil",
+			message: "Bagian berhasil diperbarui",
 			color: "green",
 		});
 	}

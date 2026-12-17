@@ -64,7 +64,7 @@ const reorderCategoriesAction = reorderCategoriesRpc.createAction(
 			return badRequest({ error: result.error.message });
 		}
 
-		return ok({ success: true, message: "Category parent updated" });
+		return ok({ success: true, message: "Induk kategori berhasil diperbarui" });
 	},
 );
 
@@ -81,7 +81,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData.error,
 			color: "red",
 		});
@@ -89,7 +89,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
+			title: "Berhasil",
 			message: actionData.message,
 			color: "green",
 		});

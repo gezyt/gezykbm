@@ -77,11 +77,11 @@ export function MultipleSelectionMatrixOptionsForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Matrix Configuration</Title>
+				<Title order={5}>Konfigurasi Matriks</Title>
 				<Stack gap="xs">
 					<Group justify="space-between">
 						<Text size="sm" fw={500}>
-							Rows
+							Baris
 						</Text>
 						<Button
 							size="compact-sm"
@@ -96,14 +96,14 @@ export function MultipleSelectionMatrixOptionsForm({
 								});
 							}}
 						>
-							Add Row
+							Tambah Baris
 						</Button>
 					</Group>
 					{rowKeys.map((key) => (
 						<Group key={key} gap="xs" wrap="nowrap">
 							<TextInput
 								{...form.getInputProps(`rows.${key}`)}
-								placeholder="Row label"
+								placeholder="Label baris"
 								style={{ flex: 1 }}
 								size="sm"
 							/>
@@ -130,7 +130,7 @@ export function MultipleSelectionMatrixOptionsForm({
 				<Stack gap="xs">
 					<Group justify="space-between">
 						<Text size="sm" fw={500}>
-							Columns
+							Kolom
 						</Text>
 						<Button
 							size="compact-sm"
@@ -145,14 +145,14 @@ export function MultipleSelectionMatrixOptionsForm({
 								});
 							}}
 						>
-							Add Column
+							Tambah Kolom
 						</Button>
 					</Group>
 					{columnKeys.map((key) => (
 						<Group key={key} gap="xs" wrap="nowrap">
 							<TextInput
 								{...form.getInputProps(`columns.${key}`)}
-								placeholder="Column label"
+								placeholder="Label kolom"
 								style={{ flex: 1 }}
 								size="sm"
 							/>
@@ -176,13 +176,13 @@ export function MultipleSelectionMatrixOptionsForm({
 				{rowKeys.length > 0 && columnKeys.length > 0 && (
 					<Stack gap="xs">
 						<Text size="sm" fw={500}>
-							Correct Answers
+							Jawaban Benar
 						</Text>
 						<Table striped highlightOnHover withTableBorder>
 							<Table.Thead>
 								<Table.Tr>
-									<Table.Th>Question</Table.Th>
-									<Table.Th>Answer</Table.Th>
+									<Table.Th>Soal</Table.Th>
+									<Table.Th>Jawaban</Table.Th>
 								</Table.Tr>
 							</Table.Thead>
 							<Table.Tbody>
@@ -204,7 +204,7 @@ export function MultipleSelectionMatrixOptionsForm({
 													form.setFieldValue("correctAnswers", updated);
 												}}
 												data={columnData}
-												placeholder="Select correct answers"
+												placeholder="Pilih jawaban yang benar"
 												clearable
 												size="sm"
 											/>
@@ -217,7 +217,7 @@ export function MultipleSelectionMatrixOptionsForm({
 				)}
 
 				<Button type="submit" loading={isLoading}>
-					Save Matrix
+					Simpan Matriks
 				</Button>
 			</Stack>
 		</form>

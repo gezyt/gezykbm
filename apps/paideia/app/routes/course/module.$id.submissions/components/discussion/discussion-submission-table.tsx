@@ -94,7 +94,7 @@ function DiscussionStudentSubmissionRow({
 					</Badge>
 				) : (
 					<Badge color="gray" variant="light">
-						No posts
+						Tidak ada postingan
 					</Badge>
 				)}
 			</Table.Td>
@@ -102,10 +102,10 @@ function DiscussionStudentSubmissionRow({
 				{hasSubmissions ? (
 					<Stack gap={2}>
 						<Text size="sm">
-							{threadCount} {threadCount === 1 ? "thread" : "threads"}
+							{threadCount} {threadCount === 1 ? "utas" : "utas"}
 						</Text>
 						<Text size="xs" c="dimmed">
-							{replyCount} replies, {commentCount} comments
+							{replyCount} balasan, {commentCount} komentar
 						</Text>
 					</Stack>
 				) : (
@@ -153,7 +153,7 @@ function DiscussionStudentSubmissionRow({
 									)}
 									leftSection={<IconPencil size={14} />}
 								>
-									Grade
+									Beri Nilai
 								</Menu.Item>
 								{(gradingStatus === "graded" ||
 									gradingStatus === "partially-graded") && (
@@ -172,14 +172,14 @@ function DiscussionStudentSubmissionRow({
 										}}
 										disabled={isReleasing}
 									>
-										{isReleasing ? "Releasing..." : "Release Grade"}
+										{isReleasing ? "Merilis..." : "Rilis Nilai"}
 									</Menu.Item>
 								)}
 							</Menu.Dropdown>
 						</Menu>
 					) : (
 						<Button size="xs" variant="light" disabled>
-							Actions
+							Tindakan
 						</Button>
 					)}
 				</Group>
@@ -214,13 +214,13 @@ export function DiscussionSubmissionTable({
 				<Table highlightOnHover style={{ minWidth: 900 }}>
 					<Table.Thead>
 						<Table.Tr>
-							<Table.Th style={{ minWidth: 200 }}>Student Name</Table.Th>
+							<Table.Th style={{ minWidth: 200 }}>Nama Siswa</Table.Th>
 							<Table.Th style={{ minWidth: 200 }}>Email</Table.Th>
 							<Table.Th style={{ minWidth: 100 }}>Status</Table.Th>
-							<Table.Th style={{ minWidth: 150 }}>Posts</Table.Th>
-							<Table.Th style={{ minWidth: 100 }}>Score</Table.Th>
-							<Table.Th style={{ minWidth: 180 }}>Latest Post</Table.Th>
-							<Table.Th style={{ minWidth: 100 }}>Actions</Table.Th>
+							<Table.Th style={{ minWidth: 150 }}>Postingan</Table.Th>
+							<Table.Th style={{ minWidth: 100 }}>Skor</Table.Th>
+							<Table.Th style={{ minWidth: 180 }}>Postingan Terakhir</Table.Th>
+							<Table.Th style={{ minWidth: 100 }}>Tindakan</Table.Th>
 						</Table.Tr>
 					</Table.Thead>
 					<Table.Tbody>

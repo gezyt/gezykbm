@@ -63,7 +63,7 @@ const updateCourseStructureAction = updateCourseStructureRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Course structure updated successfully",
+			message: "Struktur kursus berhasil diperbarui",
 		});
 	},
 );
@@ -80,7 +80,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData.error,
 			color: "red",
 		});
@@ -88,7 +88,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
+			title: "Berhasil",
 			message: actionData.message,
 			color: "green",
 		});

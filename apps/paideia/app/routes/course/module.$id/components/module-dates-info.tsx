@@ -22,7 +22,7 @@ const formatModuleSettingsForDisplay = (
 			name: settings.name,
 			dates: [
 				settings.allowSubmissionsFrom && {
-					label: "Available from",
+					label: "Tersedia mulai",
 					value: formatDateTimeForDisplay(settings.allowSubmissionsFrom, {
 						includeWeekday: true,
 						style: "dayjs",
@@ -30,7 +30,7 @@ const formatModuleSettingsForDisplay = (
 					isOverdue: false,
 				},
 				settings.dueDate && {
-					label: "Due",
+					label: "Tenggat",
 					value: formatDateTimeForDisplay(settings.dueDate, {
 						includeWeekday: true,
 						style: "dayjs",
@@ -38,7 +38,7 @@ const formatModuleSettingsForDisplay = (
 					isOverdue: new Date(settings.dueDate) < now,
 				},
 				settings.cutoffDate && {
-					label: "Final deadline",
+					label: "Tenggat akhir",
 					value: formatDateTimeForDisplay(settings.cutoffDate, {
 						includeWeekday: true,
 						style: "dayjs",
@@ -55,7 +55,7 @@ const formatModuleSettingsForDisplay = (
 			name: settings.name,
 			dates: [
 				settings.openingTime && {
-					label: "Opens",
+					label: "Dibuka",
 					value: formatDateTimeForDisplay(settings.openingTime, {
 						includeWeekday: true,
 						style: "dayjs",
@@ -63,7 +63,7 @@ const formatModuleSettingsForDisplay = (
 					isOverdue: false,
 				},
 				settings.closingTime && {
-					label: "Closes",
+					label: "Ditutup",
 					value: formatDateTimeForDisplay(settings.closingTime, {
 						includeWeekday: true,
 						style: "dayjs",
@@ -80,7 +80,7 @@ const formatModuleSettingsForDisplay = (
 			name: settings.name,
 			dates: [
 				settings.dueDate && {
-					label: "Due",
+					label: "Tenggat",
 					value: formatDateTimeForDisplay(settings.dueDate, {
 						includeWeekday: true,
 						style: "dayjs",
@@ -88,7 +88,7 @@ const formatModuleSettingsForDisplay = (
 					isOverdue: new Date(settings.dueDate) < now,
 				},
 				settings.cutoffDate && {
-					label: "Final deadline",
+					label: "Tenggat akhir",
 					value: formatDateTimeForDisplay(settings.cutoffDate, {
 						includeWeekday: true,
 						style: "dayjs",
@@ -111,14 +111,14 @@ export function ModuleDatesInfo({ settings }: ModuleDatesInfoProps) {
 			<Stack gap="sm">
 				<Group gap="xs">
 					<IconInfoCircle size={20} />
-					<Title order={5}>Important Dates</Title>
+					<Title order={5}>Tanggal Penting</Title>
 				</Group>
 
 				<Stack gap="xs">
 					{moduleSettings.dates.map((dateInfo) => (
 						<Group gap="xs" key={dateInfo.label}>
-							{dateInfo.label.includes("Opens") ||
-							dateInfo.label.includes("Available") ? (
+							{dateInfo.label.includes("Dibuka") ||
+							dateInfo.label.includes("Tersedia") ? (
 								<IconCalendar size={16} />
 							) : (
 								<IconClock size={16} />
@@ -133,10 +133,10 @@ export function ModuleDatesInfo({ settings }: ModuleDatesInfoProps) {
 							<Text size="sm" c={dateInfo.isOverdue ? "red" : undefined}>
 								{dateInfo.value}
 								{dateInfo.isOverdue &&
-									(dateInfo.label.includes("Closes") ||
-									dateInfo.label.includes("deadline")
-										? " (Closed)"
-										: " (Overdue)")}
+									(dateInfo.label.includes("Ditutup") ||
+									dateInfo.label.includes("akhir")
+										? " (Ditutup)"
+										: " (Terlambat)")}
 							</Text>
 						</Group>
 					))}

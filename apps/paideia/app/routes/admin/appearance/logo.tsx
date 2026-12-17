@@ -74,7 +74,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		userSession.effectiveUser ?? userSession.authenticatedUser;
 
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can access this area");
+		throw new ForbiddenResponse("Hanya admin yang dapat mengakses area ini");
 	}
 
 	// Get logo data directly from system globals
@@ -96,7 +96,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 const urlSchema = z
 	.url()
 	.refine((url) => url.startsWith("http") || url.startsWith("https"), {
-		message: "URL must start with http or https",
+		message: "URL harus diawali http atau https",
 	})
 	.array();
 
@@ -148,7 +148,7 @@ const uploadRpc = createActionRpc({
 const clearAction = clearRpc.createAction(async ({ context, searchParams }) => {
 	const { field } = searchParams;
 	if (!field) {
-		return badRequest({ error: "Field is required" });
+		return badRequest({ error: "Bidang ini wajib diisi" });
 	}
 
 	const { payload, payloadRequest } = context.get(globalContextKey);
@@ -162,7 +162,7 @@ const clearAction = clearRpc.createAction(async ({ context, searchParams }) => {
 		userSession.effectiveUser ?? userSession.authenticatedUser;
 
 	if (currentUser.role !== "admin") {
-		return forbidden({ error: "Only admins can access this area" });
+		return forbidden({ error: "Hanya admin yang dapat mengakses area ini" });
 	}
 
 	const clearResult = await tryClearLogo({
@@ -176,7 +176,7 @@ const clearAction = clearRpc.createAction(async ({ context, searchParams }) => {
 	}
 
 	return ok({
-		message: "Logo cleared successfully",
+		message: "Logo berhasil dihapus",
 		logoField: field,
 	});
 });
@@ -196,7 +196,7 @@ const uploadAction = uploadRpc.createAction(
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (currentUser.role !== "admin") {
-			return forbidden({ error: "Only admins can access this area" });
+			return forbidden({ error: "Hanya admin yang dapat mengakses area ini" });
 		}
 
 		const updateResult = await tryUpdateAppearanceSettings({
@@ -211,7 +211,7 @@ const uploadAction = uploadRpc.createAction(
 		}
 
 		return ok({
-			message: "Logo uploaded successfully",
+			message: "Logo berhasil diunggah",
 		});
 	},
 );
@@ -230,7 +230,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
+			title: "Berhasil",
 			message: actionData.message,
 			color: "green",
 		});
@@ -240,7 +240,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData?.status === StatusCode.Forbidden
 	) {
 		notifications.show({
-			title: "Error",
+			title: "Kesalahan",
 			message: actionData.error,
 			color: "red",
 		});
@@ -324,7 +324,7 @@ function LogoDropzoneBase({
 							loading={isClearing}
 							disabled={isLoading || isClearing}
 						>
-							Clear
+							Bersihkan
 						</Button>
 					)}
 				</Group>
@@ -332,8 +332,8 @@ function LogoDropzoneBase({
 					onDrop={onDrop}
 					onReject={() => {
 						notifications.show({
-							title: "Upload failed",
-							message: `File must be an image${uploadLimit ? ` under ${prettyBytes(uploadLimit)}` : ""}`,
+							title: "Unggahan gagal",
+							message: `Berkas harus berupa gambar${uploadLimit ? ` di bawah ${prettyBytes(uploadLimit)}` : ""}`,
 							color: "red",
 						});
 					}}
@@ -381,12 +381,12 @@ function LogoDropzoneBase({
 
 								<div>
 									<Text size="xl" inline>
-										Drag images here or click to select files
+										Seret gambar ke sini atau klik untuk memilih berkas
 									</Text>
 									<Text size="sm" c="dimmed" inline mt={7}>
 										{uploadLimit
-											? `Attach as many files as you like, each file should not exceed ${prettyBytes(uploadLimit)}`
-											: "Image file"}
+											? `Lampirkan berkas sebanyak yang Anda mau, setiap berkas tidak boleh melebihi ${prettyBytes(uploadLimit)}`
+											: "Berkas gambar"}
 									</Text>
 								</div>
 							</>
@@ -410,7 +410,7 @@ function LogoLightDropzone({
 
 	return (
 		<LogoDropzoneBase
-			label="Logo (Light Mode)"
+			label="Logo (Mode Terang)"
 			logo={logo}
 			onDrop={(files) => {
 				if (files[0]) {
@@ -437,7 +437,7 @@ function LogoDarkDropzone({
 
 	return (
 		<LogoDropzoneBase
-			label="Logo (Dark Mode)"
+			label="Logo (Mode Gelap)"
 			logo={logo}
 			onDrop={(files) => {
 				if (files[0]) {
@@ -466,7 +466,7 @@ function CompactLogoLightDropzone({
 
 	return (
 		<LogoDropzoneBase
-			label="Compact Logo (Light Mode)"
+			label="Logo Ringkas (Mode Terang)"
 			logo={logo}
 			onDrop={(files) => {
 				if (files[0]) {
@@ -495,7 +495,7 @@ function CompactLogoDarkDropzone({
 
 	return (
 		<LogoDropzoneBase
-			label="Compact Logo (Dark Mode)"
+			label="Logo Ringkas (Mode Gelap)"
 			logo={logo}
 			onDrop={(files) => {
 				if (files[0]) {
@@ -522,7 +522,7 @@ function FaviconLightDropzone({
 
 	return (
 		<LogoDropzoneBase
-			label="Favicon (Light Mode)"
+			label="Favicon (Mode Terang)"
 			logo={logo}
 			onDrop={(files) => {
 				if (files[0]) {
@@ -549,7 +549,7 @@ function FaviconDarkDropzone({
 
 	return (
 		<LogoDropzoneBase
-			label="Favicon (Dark Mode)"
+			label="Favicon (Mode Gelap)"
 			logo={logo}
 			onDrop={(files) => {
 				if (files[0]) {
@@ -573,32 +573,35 @@ export default function AdminLogoPage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Stack gap="md" my="lg">
-			<title>Logo Settings | Admin | Paideia LMS</title>
+			<title>Pengaturan Logo | Admin | GezyKBM</title>
 			<meta
 				name="description"
-				content="Configure logo settings including logos and favicons for light and dark modes."
+				content="Atur pengaturan logo termasuk logo dan favicon untuk mode terang dan gelap."
 			/>
-			<meta property="og:title" content="Logo Settings | Admin | Paideia LMS" />
+			<meta
+				property="og:title"
+				content="Pengaturan Logo | Admin | GezyKBM"
+			/>
 			<meta
 				property="og:description"
-				content="Configure logo settings including logos and favicons for light and dark modes."
+				content="Atur pengaturan logo termasuk logo dan favicon untuk mode terang dan gelap."
 			/>
-			<Title order={2}>Logo Settings</Title>
+			<Title order={2}>Pengaturan Logo</Title>
 
 			<Alert
-				title="Logo Usage Information"
+				title="Informasi Penggunaan Logo"
 				color="blue"
 				variant="light"
 				mb="md"
 			>
 				<Text size="sm">
-					<strong>Logo:</strong> The logo is displayed in the header of the
-					application. Different logos can be set for light and dark themes.
+					<strong>Logo:</strong> Logo ditampilkan di tajuk aplikasi. Logo yang
+					berbeda dapat diatur untuk tema terang dan gelap.
 					<br />
-					<strong>Compact Logo:</strong> Not currently used in the application.
+					<strong>Logo Ringkas:</strong> Saat ini tidak digunakan di aplikasi.
 					<br />
-					<strong>Favicon:</strong> The favicon appears in browser tabs and
-					bookmarks. Different favicons can be set for light and dark themes.
+					<strong>Favicon:</strong> Favicon muncul di tab peramban dan markah.
+					Favicon yang berbeda dapat diatur untuk tema terang dan gelap.
 				</Text>
 			</Alert>
 

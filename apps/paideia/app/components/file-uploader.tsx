@@ -264,12 +264,12 @@ export function FileUploader({
 
 					<div>
 						<Text size="xl" inline>
-							Drag files here or click to select files
+							Seret berkas ke sini atau klik untuk memilih berkas
 						</Text>
 						<Text size="sm" c="dimmed" inline mt={7}>
 							{uploadLimit
-								? `Attach as many files as you like, each file should not exceed ${prettyBytes(uploadLimit)}`
-								: "Attach as many files as you like"}
+								? `Lampirkan berkas sebanyak yang Anda mau, setiap berkas tidak boleh melebihi ${prettyBytes(uploadLimit)}`
+								: "Lampirkan berkas sebanyak yang Anda mau"}
 						</Text>
 					</div>
 				</Group>
@@ -287,7 +287,7 @@ export function FileUploader({
 						// Get display info
 						const displayName =
 							item.filename ||
-							(item.mediaId ? `File ${item.mediaId}` : "Unknown");
+							(item.mediaId ? `Berkas ${item.mediaId}` : "Tidak diketahui");
 						const fileType = item.mediaId
 							? getFileType(item.filename, item.mimeType)
 							: getFileType(item.file?.name, undefined);
@@ -359,15 +359,15 @@ export function FileUploader({
 									)}
 									{isMarkedForDeletion ? (
 										<Badge size="sm" variant="light" color="red">
-											Will be deleted
+											Akan dihapus
 										</Badge>
 									) : isUploaded ? (
 										<Badge size="sm" variant="light" color="green">
-											Uploaded
+											Sudah diunggah
 										</Badge>
 									) : (
 										<Badge size="sm" variant="light" color="blue">
-											Will be uploaded
+											Akan diunggah
 										</Badge>
 									)}
 									{item.filesize && (

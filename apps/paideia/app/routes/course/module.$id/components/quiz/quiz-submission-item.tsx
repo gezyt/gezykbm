@@ -40,10 +40,10 @@ const submissionColorMap = {
 } as const;
 
 const submissionStatusMap = {
-	in_progress: "In Progress",
-	completed: "Completed",
-	graded: "Graded",
-	returned: "Returned",
+	in_progress: "Berlangsung",
+	completed: "Selesai",
+	graded: "Dinilai",
+	returned: "Dikembalikan",
 } as const;
 
 // ============================================================================
@@ -81,7 +81,7 @@ export function QuizSubmissionItem({
 				<Group justify="space-between">
 					<Group gap="xs">
 						<Text size="sm" fw={600}>
-							Attempt {attemptNumber}
+							Percobaan {attemptNumber}
 						</Text>
 						<Badge color={submissionColorMap[submission.status]} size="sm">
 							{submissionStatusMap[submission.status]}
@@ -110,19 +110,19 @@ export function QuizSubmissionItem({
 					<Group gap="xs">
 						{submission.startedAt && (
 							<Text size="xs" c="dimmed">
-								Started: {new Date(submission.startedAt).toLocaleString()}
+								Dimulai: {new Date(submission.startedAt).toLocaleString()}
 							</Text>
 						)}
 						{submission.submittedAt && (
 							<Text size="xs" c="dimmed">
 								{submission.startedAt ? "• " : ""}
-								Submitted: {new Date(submission.submittedAt).toLocaleString()}
+								Dikirim: {new Date(submission.submittedAt).toLocaleString()}
 							</Text>
 						)}
 						{submission.timeSpent && (
 							<Text size="xs" c="dimmed">
 								{submission.startedAt || submission.submittedAt ? "• " : ""}
-								Time Spent: {Math.round(submission.timeSpent)} min
+								Durasi: {Math.round(submission.timeSpent)} menit
 							</Text>
 						)}
 						{submission.status === "graded" && submission.grade?.gradedAt && (
@@ -132,11 +132,11 @@ export function QuizSubmissionItem({
 								submission.timeSpent
 									? "• "
 									: ""}
-								Graded: {new Date(submission.grade.gradedAt).toLocaleString()}
+								Dinilai: {new Date(submission.grade.gradedAt).toLocaleString()}
 							</Text>
 						)}
 						{canViewSubmission && viewSubmissionUrl && (
-							<Tooltip label="View submission">
+							<Tooltip label="Lihat pengumpulan">
 								<ActionIcon
 									component={Link}
 									to={viewSubmissionUrl}

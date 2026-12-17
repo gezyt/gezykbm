@@ -24,7 +24,7 @@ export function AddPageButton({ moduleId, nestedQuizId }: AddPageButtonProps) {
 			leftSection={<IconPlus size={16} />}
 			variant="subtle"
 		>
-			Add Page
+			Tambah Halaman
 		</Button>
 	);
 }

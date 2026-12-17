@@ -76,7 +76,7 @@ export function DiscussionThreadListView({
 				<Group justify="space-between" align="flex-start">
 					<div>
 						<Title order={3} mb="xs">
-							Discussion Board
+							Papan Diskusi
 						</Title>
 						{discussion.instructions && (
 							<Typography
@@ -96,14 +96,14 @@ export function DiscussionThreadListView({
 							setQueryParams({ view: DiscussionActions.CREATE_THREAD })
 						}
 					>
-						New Thread
+						Utas Baru
 					</Button>
 				</Group>
 
 				{/* Sorting */}
 				<Group justify="space-between">
 					<Text size="sm" c="dimmed">
-						{threads.length} {threads.length === 1 ? "thread" : "threads"}
+						{threads.length} {threads.length === 1 ? "utas" : "utas"}
 					</Text>
 					<Select
 						size="sm"
@@ -120,9 +120,9 @@ export function DiscussionThreadListView({
 							}
 						}}
 						data={[
-							{ value: "recent", label: "Most Recent" },
-							{ value: "upvoted", label: "Most Upvoted" },
-							{ value: "active", label: "Most Active" },
+							{ value: "recent", label: "Terbaru" },
+							{ value: "upvoted", label: "Upvote Terbanyak" },
+							{ value: "active", label: "Paling Aktif" },
 						]}
 						style={{ width: 180 }}
 					/>
@@ -157,7 +157,7 @@ export function DiscussionThreadListView({
 												color="yellow"
 												leftSection={<IconPin size={12} />}
 											>
-												Pinned
+												Disematkan
 											</Badge>
 										)}
 										<Title order={4}>{thread.title}</Title>
@@ -203,7 +203,7 @@ export function DiscussionThreadListView({
 										</Text>
 										<Group gap="xs">
 											<IconMessage size={16} />
-											<Text size="sm">{thread.replyCount} replies</Text>
+											<Text size="sm">{thread.replyCount} balasan</Text>
 										</Group>
 									</Group>
 								</Stack>

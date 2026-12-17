@@ -70,23 +70,23 @@ function SubmissionAttachments({
 	return (
 		<Stack gap="xs">
 			<Text size="sm" fw={500}>
-				Attachments ({attachments.length}):
+				Lampiran ({attachments.length}):
 			</Text>
 			{/* Debug view */}
 			{enableDebugLogs && (
 				<Paper withBorder p="xs" style={{ backgroundColor: "#f8f9fa" }}>
 					<Text size="xs" c="dimmed" fw={500} mb="xs">
-						Debug Info:
+						Info Debug:
 					</Text>
 					<Text size="xs" c="dimmed" style={{ fontFamily: "monospace" }}>
-						Loader Mode: {loaderData.mode}
+						Mode Loader: {loaderData.mode}
 						<br />
-						Module Type:{" "}
+						Tipe Modul:{" "}
 						{"moduleType" in loaderData ? loaderData.moduleType : "N/A"}
 						<br />
-						Attachments Type: {typeof attachments}
+						Tipe Lampiran: {typeof attachments}
 						<br />
-						Attachments Length: {attachments.length}
+						Jumlah Lampiran: {attachments.length}
 					</Text>
 				</Paper>
 			)}
@@ -95,8 +95,8 @@ function SubmissionAttachments({
 				const fileId = typeof file === "object" ? file.id : file;
 				const filename =
 					typeof file === "object"
-						? (file.filename ?? `File ${fileId}`)
-						: `File ${fileId}`;
+						? (file.filename ?? `Berkas ${fileId}`)
+						: `Berkas ${fileId}`;
 				const mimeType = typeof file === "object" ? file.mimeType : null;
 				const filesize = typeof file === "object" ? file.filesize : null;
 				const fileType = getFileType(filename, mimeType);
@@ -152,7 +152,7 @@ export function SubmissionContentPreview({ content }: { content: string }) {
 	return (
 		<Box>
 			<Text size="sm" fw={500} mb="xs">
-				Submission Content:
+				Isi Pengumpulan:
 			</Text>
 			<Paper withBorder p="md">
 				<ScrollArea.Autosize mah={400}>
@@ -208,7 +208,7 @@ export function AssignmentSubmissionItemInTable({
 				<Group justify="space-between">
 					<Group gap="sm">
 						<Badge size="sm" variant="light">
-							Attempt {attemptNumber}
+							Percobaan {attemptNumber}
 						</Badge>
 						<Badge
 							color={
@@ -241,25 +241,25 @@ export function AssignmentSubmissionItemInTable({
 					<Group gap="sm">
 						{startedAt && (
 							<Text size="sm" c="dimmed">
-								Started: {new Date(startedAt).toLocaleString()}
+								Dimulai: {new Date(startedAt).toLocaleString()}
 							</Text>
 						)}
 						{submission.submittedAt && (
 							<Text size="sm" c="dimmed">
 								{startedAt ? "• " : ""}
-								Submitted: {new Date(submission.submittedAt).toLocaleString()}
+								Dikirim: {new Date(submission.submittedAt).toLocaleString()}
 							</Text>
 						)}
 						{submission.status === "graded" && submission.grade?.gradedAt && (
 							<Text size="sm" c="dimmed">
 								{startedAt || submission.submittedAt ? "• " : ""}
-								Graded: {new Date(submission.grade.gradedAt).toLocaleString()}
+								Dinilai: {new Date(submission.grade.gradedAt).toLocaleString()}
 							</Text>
 						)}
 						{(showDelete || showGrade) && (
 							<Menu position="bottom-end" shadow="md">
 								<Menu.Target>
-									<ActionIcon variant="light" aria-label="Actions">
+									<ActionIcon variant="light" aria-label="Tindakan">
 										<IconDots size={16} />
 									</ActionIcon>
 								</Menu.Target>
@@ -278,7 +278,7 @@ export function AssignmentSubmissionItemInTable({
 											)}
 											leftSection={<IconPencil size={16} />}
 										>
-											Grade
+											Beri Nilai
 										</Menu.Item>
 									)}
 									{showGrade &&
@@ -293,7 +293,7 @@ export function AssignmentSubmissionItemInTable({
 												onClick={async () => {
 													if (
 														!window.confirm(
-															"Are you sure you want to unset the grade? This action cannot be undone.",
+															"Apakah Anda yakin ingin membatalkan nilai ini? Tindakan ini tidak dapat dibatalkan.",
 														)
 													)
 														return;
@@ -307,7 +307,7 @@ export function AssignmentSubmissionItemInTable({
 													});
 												}}
 											>
-												Unset Grade
+												Batalkan Nilai
 											</Menu.Item>
 										)}
 									{showDelete && onDelete && (
@@ -316,7 +316,7 @@ export function AssignmentSubmissionItemInTable({
 											leftSection={<IconTrash size={16} />}
 											onClick={() => onDelete(submission.id)}
 										>
-											Delete
+											Hapus
 										</Menu.Item>
 									)}
 								</Menu.Dropdown>

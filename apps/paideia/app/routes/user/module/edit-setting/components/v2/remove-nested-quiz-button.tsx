@@ -29,7 +29,7 @@ export function RemoveNestedQuizButton({
 			disabled={disabled}
 			loading={isLoading}
 		>
-			Remove
+			Hapus
 		</Button>
 	);
 }

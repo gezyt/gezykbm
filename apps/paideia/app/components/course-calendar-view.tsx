@@ -7,7 +7,7 @@ import dayjs from "dayjs";
 import { useMemo } from "react";
 import { Box } from "@mantine/core";
 
-const DAY_ABBREVS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const DAY_ABBREVS = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
 
 interface CourseCalendarViewProps {
 	recurringSchedules?: Array<{

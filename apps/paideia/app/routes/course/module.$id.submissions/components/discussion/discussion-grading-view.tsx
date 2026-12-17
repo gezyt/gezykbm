@@ -144,9 +144,9 @@ function PostContextCollapse({
 	const commentCount = ancestors.filter((a) => a.postType === "comment").length;
 
 	const contextLabel = [
-		threadCount > 0 && `${threadCount} thread${threadCount > 1 ? "s" : ""}`,
-		replyCount > 0 && `${replyCount} reply${replyCount > 1 ? "replies" : ""}`,
-		commentCount > 0 && `${commentCount} comment${commentCount > 1 ? "s" : ""}`,
+		threadCount > 0 && `${threadCount} utas${threadCount > 1 ? "" : ""}`,
+		replyCount > 0 && `${replyCount} balasan${replyCount > 1 ? "" : ""}`,
+		commentCount > 0 && `${commentCount} komentar${commentCount > 1 ? "" : ""}`,
 	]
 		.filter(Boolean)
 		.join(", ");
@@ -159,7 +159,7 @@ function PostContextCollapse({
 				onClick={toggle}
 				style={{ padding: "4px 8px", height: "auto" }}
 			>
-				{opened ? "Hide" : "Show"} context ({contextLabel})
+				{opened ? "Sembunyikan" : "Tampilkan"} konteks ({contextLabel})
 			</Button>
 			<Collapse in={opened}>
 				<Stack gap="sm" mt="xs">
@@ -167,8 +167,8 @@ function PostContextCollapse({
 						const authorName = ancestor.author
 							? `${ancestor.author.firstName ?? ""} ${ancestor.author.lastName ?? ""}`.trim() ||
 								ancestor.author.email ||
-								"Unknown"
-							: "Unknown";
+								"Tidak Dikenal"
+							: "Tidak Dikenal";
 
 						const getAvatarUrl = (): string | undefined => {
 							if (!ancestor.author?.avatar) return undefined;
@@ -227,13 +227,13 @@ function PostContextCollapse({
 										<Group gap="xs">
 											{ancestor.publishedAt && (
 												<Text size="xs" c="dimmed">
-													Published:{" "}
+													Diterbitkan:{" "}
 													{new Date(ancestor.publishedAt).toLocaleString()}
 												</Text>
 											)}
 											{!ancestor.publishedAt && (
 												<Text size="xs" c="dimmed">
-													Created:{" "}
+													Dibuat:{" "}
 													{new Date(ancestor.createdAt).toLocaleString()}
 												</Text>
 											)}
@@ -285,8 +285,8 @@ function PostGradingForm({
 				: Number.parseFloat(String(values.score));
 		if (Number.isNaN(scoreValue)) {
 			notifications.show({
-				title: "Error",
-				message: "Invalid score value",
+				title: "Kesalahan",
+				message: "Nilai skor tidak valid",
 				color: "red",
 			});
 			return;
@@ -306,8 +306,8 @@ function PostGradingForm({
 		<form onSubmit={form.onSubmit(handleSubmit)}>
 			<Stack gap="sm">
 				<NumberInput
-					label="Score"
-					placeholder="Enter score"
+					label="Skor"
+					placeholder="Masukkan skor"
 					min={0}
 					max={maxGrade ?? 100}
 					key={form.key("score")}
@@ -316,7 +316,7 @@ function PostGradingForm({
 
 				<div>
 					<Text size="sm" fw={500} mb="xs">
-						Feedback
+						Umpan Balik
 					</Text>
 					<textarea
 						style={{
@@ -326,7 +326,7 @@ function PostGradingForm({
 							border: "1px solid #ced4da",
 							borderRadius: "4px",
 						}}
-						placeholder="Provide feedback for this post..."
+						placeholder="Berikan umpan balik untuk postingan ini..."
 						value={form.values.feedback}
 						onChange={(e) => {
 							form.setFieldValue("feedback", e.target.value);
@@ -337,8 +337,8 @@ function PostGradingForm({
 				<Group justify="flex-end">
 					<Button type="submit" variant="filled" size="sm" loading={isGrading}>
 						{post.grade !== null && post.grade !== undefined
-							? "Update Grade"
-							: "Submit Grade"}
+							? "Perbarui Nilai"
+							: "Kirim Nilai"}
 					</Button>
 				</Group>
 			</Stack>
@@ -364,7 +364,7 @@ export function DiscussionGradingView({
 		typeof student === "object"
 			? `${student.firstName ?? ""} ${student.lastName ?? ""}`.trim() ||
 				student.email
-			: "Unknown Student";
+			: "Siswa Tidak Dikenal";
 	const studentEmail = typeof student === "object" ? student.email : "";
 
 	// Get avatar URL
@@ -377,15 +377,12 @@ export function DiscussionGradingView({
 
 	const avatarUrl = getAvatarUrl();
 
-	const title = `Grade Discussion - ${moduleSettings?.settings.name ?? module.title} | ${course.title} | Paideia LMS`;
+	const title = `Beri Nilai Diskusi - ${moduleSettings?.settings.name ?? module.title} | ${course.title} | GezyKBM`;
 
 	return (
 		<Box>
 			<title>{title}</title>
-			<meta
-				name="description"
-				content="Grade student discussion participation"
-			/>
+			<meta name="description" content="Beri nilai partisipasi diskusi siswa" />
 			<meta property="og:title" content={title} />
 
 			{/* Back Button */}
@@ -397,7 +394,7 @@ export function DiscussionGradingView({
 					})}
 					variant="subtle"
 				>
-					← Back to Submissions
+					← Kembali ke Pengumpulan
 				</Button>
 			</Container>
 
@@ -407,7 +404,7 @@ export function DiscussionGradingView({
 					{/* Header Section */}
 					<Paper withBorder shadow="sm" p="md" radius="md">
 						<Stack gap="xs">
-							<Title order={3}>Student Discussion Participation</Title>
+							<Title order={3}>Partisipasi Diskusi Siswa</Title>
 							<Box
 								component={Link}
 								to={
@@ -435,10 +432,10 @@ export function DiscussionGradingView({
 					<Paper withBorder shadow="sm" p="md" radius="md">
 						<Stack gap="md">
 							<Text size="sm" fw={600}>
-								Post History ({submission.studentSubmissions?.length ?? 0}{" "}
+								Riwayat Postingan ({submission.studentSubmissions?.length ?? 0}{" "}
 								{(submission.studentSubmissions?.length ?? 0) === 1
-									? "post"
-									: "posts"}
+									? "postingan"
+									: "postingan"}
 								)
 							</Text>
 							{submission.studentSubmissions &&
@@ -457,10 +454,10 @@ export function DiscussionGradingView({
 										.map((post) => {
 											const postTypeLabel =
 												post.postType === "thread"
-													? "THREAD"
+													? "UTAS"
 													: post.postType === "reply"
-														? "REPLY"
-														: "COMMENT";
+														? "BALASAN"
+														: "KOMENTAR";
 
 											return (
 												<Paper key={post.id} withBorder p="md" radius="sm">
@@ -520,19 +517,19 @@ export function DiscussionGradingView({
 														<Group gap="sm">
 															{post.publishedAt && (
 																<Text size="sm" c="dimmed">
-																	Published:{" "}
+																	Diterbitkan:{" "}
 																	{new Date(post.publishedAt).toLocaleString()}
 																</Text>
 															)}
 															{!post.publishedAt && (
 																<Text size="sm" c="dimmed">
-																	Created:{" "}
+																	Dibuat:{" "}
 																	{new Date(post.createdAt).toLocaleString()}
 																</Text>
 															)}
 															{post.gradedAt && (
 																<Text size="sm" c="dimmed">
-																	• Graded:{" "}
+																	• Dinilai:{" "}
 																	{new Date(post.gradedAt).toLocaleString()}
 																</Text>
 															)}
@@ -555,7 +552,9 @@ export function DiscussionGradingView({
 										})}
 								</Stack>
 							) : (
-								<Text c="dimmed">No posts found for this student.</Text>
+								<Text c="dimmed">
+									Tidak ada postingan ditemukan untuk siswa ini.
+								</Text>
 							)}
 						</Stack>
 					</Paper>

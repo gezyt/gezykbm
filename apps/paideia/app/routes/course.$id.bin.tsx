@@ -12,18 +12,18 @@ export const loader = createRouteLoader()(async ({ context }) => {
 	const courseContext = context.get(courseContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak diizinkan");
 	}
 
 	// Get course view data using the course context
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	// Check if user can see course bin (permission is already calculated in course context)
 	if (!courseContext.permissions.canSeeBin.allowed) {
 		throw new ForbiddenResponse(
-			"You don't have permission to view course recycle bin",
+			"Anda tidak memiliki izin untuk melihat tempat sampah kursus",
 		);
 	}
 
@@ -36,17 +36,17 @@ export const loader = createRouteLoader()(async ({ context }) => {
 export default function CourseBinPage({ loaderData }: Route.ComponentProps) {
 	return (
 		<Container size="lg" py="xl">
-			<title>Recycle Bin | Course | Paideia LMS</title>
-			<meta name="description" content="Course recycle bin" />
-			<meta property="og:title" content="Recycle Bin | Course | Paideia LMS" />
-			<meta property="og:description" content="Course recycle bin" />
+			<title>Tempat Sampah | Kursus | GezyKBM</title>
+			<meta name="description" content="Tempat sampah kursus" />
+			<meta property="og:title" content="Tempat Sampah | Kursus | GezyKBM" />
+			<meta property="og:description" content="Tempat sampah kursus" />
 
 			<Paper withBorder shadow="md" p="xl" radius="md">
 				<Title order={2} mb="md">
-					Recycle Bin
+					Tempat Sampah
 				</Title>
 				<Text c="dimmed">
-					This page will contain deleted items that can be restored.
+					Halaman ini akan berisi item yang dihapus yang dapat dipulihkan.
 				</Text>
 			</Paper>
 		</Container>

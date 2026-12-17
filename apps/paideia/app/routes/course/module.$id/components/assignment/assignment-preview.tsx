@@ -124,7 +124,7 @@ function FileUploadZone({
 	return (
 		<div>
 			<Text size="sm" fw={500} mb="xs">
-				File Submission
+				Pengumpulan Berkas
 			</Text>
 			<Dropzone
 				onDrop={handleDrop}
@@ -149,14 +149,14 @@ function FileUploadZone({
 
 					<div>
 						<Text size="xl" inline>
-							Drag files here or click to select
+							Seret berkas ke sini atau klik untuk memilih
 						</Text>
 						<Text size="sm" c="dimmed" inline mt={7}>
-							Max {maxFiles} file{maxFiles !== 1 ? "s" : ""}, up to{" "}
-							{assignment.maxFileSize ?? 10}MB each
+							Maks. {maxFiles} berkas{maxFiles !== 1 ? "" : ""}, hingga{" "}
+							{assignment.maxFileSize ?? 10}MB per berkas
 						</Text>
 						<Text size="xs" c="dimmed" mt={4}>
-							Allowed types: {allowedExtensions}
+							Jenis yang diizinkan: {allowedExtensions}
 						</Text>
 					</div>
 				</Group>
@@ -174,7 +174,7 @@ function FileUploadZone({
 									color="red"
 									onClick={() => handleRemoveFile(fileWithId.id)}
 								>
-									Remove
+									Hapus
 								</Button>
 							</Group>
 						</Paper>
@@ -206,16 +206,16 @@ function SubmissionConfirmModal({
 		<Modal
 			opened={opened}
 			onClose={onCancel}
-			title="Confirm Submission"
+			title="Konfirmasi Pengumpulan"
 			size="lg"
 		>
 			<Stack gap="lg">
-				<Text>Please review your submission before confirming:</Text>
+				<Text>Silakan tinjau pengumpulan Anda sebelum mengonfirmasi:</Text>
 
 				{assignment.requireTextSubmission && textContent && (
 					<div>
 						<Text size="sm" fw={500} mb="xs">
-							Text Submission:
+							Pengumpulan Teks:
 						</Text>
 						<Paper withBorder p="md" bg="gray.0">
 							<Typography
@@ -234,7 +234,7 @@ function SubmissionConfirmModal({
 				{assignment.requireFileSubmission && files.length > 0 && (
 					<div>
 						<Text size="sm" fw={500} mb="xs">
-							Files ({files.length}):
+							Berkas ({files.length}):
 						</Text>
 						<Stack gap="xs">
 							{files.map((fileWithId) => (
@@ -251,10 +251,10 @@ function SubmissionConfirmModal({
 
 				<Group justify="flex-end" mt="md">
 					<Button variant="default" onClick={onCancel} disabled={isSubmitting}>
-						Cancel
+						Batal
 					</Button>
 					<Button onClick={onConfirm} loading={isSubmitting}>
-						Confirm & Submit
+						Konfirmasi & Kirim
 					</Button>
 				</Group>
 			</Stack>
@@ -274,13 +274,13 @@ function TextSubmissionField({
 	const textContent = useFormWatchForceUpdate(form, "textContent");
 
 	return (
-		<Input.Wrapper label="Text Submission">
+		<Input.Wrapper label="Pengumpulan Teks">
 			<SimpleRichTextEditor
 				content={textContent || ""}
 				onChange={(html) => {
 					form.setFieldValue("textContent", html);
 				}}
-				placeholder="Enter your submission text..."
+				placeholder="Masukkan teks pengumpulan Anda..."
 				showStatus
 			/>
 		</Input.Wrapper>
@@ -339,20 +339,20 @@ function SubmissionForm({
 			<Paper withBorder p="xl" radius="md">
 				<Stack gap="lg">
 					<Group justify="space-between" align="flex-start">
-						<Title order={3}>Submit Assignment</Title>
+						<Title order={3}>Kirim Tugas</Title>
 						<Button variant="default" onClick={onClose}>
-							Cancel
+							Batal
 						</Button>
 					</Group>
 
 					{!hasSubmissionTypes && (
 						<Alert
 							icon={<IconAlertTriangle size={16} />}
-							title="No Submission Required"
+							title="Tidak Perlu Pengumpulan"
 							color="yellow"
 						>
-							This assignment does not require any submissions. Please check the
-							instructions or contact your instructor.
+							Tugas ini tidak memerlukan pengumpulan apa pun. Silakan periksa
+							petunjuk atau hubungi guru Anda.
 						</Alert>
 					)}
 
@@ -378,7 +378,7 @@ function SubmissionForm({
 									files.length === 0
 								}
 							>
-								Submit
+								Kirim
 							</Button>
 						</Group>
 					)}
@@ -429,17 +429,17 @@ function InstructionsView({
 		<Paper withBorder p="xl" radius="md">
 			<Stack gap="lg">
 				<Group justify="space-between" align="flex-start">
-					<Title order={3}>Assignment Instructions</Title>
+					<Title order={3}>Petunjuk Tugas</Title>
 					{canSubmit && canSubmitMore && (
 						<Button
 							leftSection={<IconPlus size={16} />}
 							onClick={onAddSubmission}
 						>
 							{hasUnsubmittedDraft
-								? "Edit Draft"
+								? "Ubah Draf"
 								: submittedCount > 0
-									? "Add New Submission"
-									: "Add Submission"}
+									? "Tambah Pengumpulan Baru"
+									: "Tambah Pengumpulan"}
 						</Button>
 					)}
 				</Group>
@@ -450,11 +450,11 @@ function InstructionsView({
 						icon={<IconInfoCircle size={16} />}
 					>
 						{isStudent
-							? `${submittedCount} of ${maxAttempts} attempt${
+							? `${submittedCount} dari ${maxAttempts} percobaan${
 									maxAttempts !== 1 ? "s" : ""
-								} used`
-							: `Maximum ${maxAttempts} attempt${maxAttempts !== 1 ? "s" : ""} allowed`}
-						{!canSubmitMore && " - Maximum attempts reached"}
+								} terpakai`
+							: `Maksimum ${maxAttempts} percobaan${maxAttempts !== 1 ? "" : ""} diizinkan`}
+						{!canSubmitMore && " - Percobaan maksimum tercapai"}
 					</Alert>
 				)}
 
@@ -469,7 +469,7 @@ function InstructionsView({
 						}}
 					/>
 				) : (
-					<Text c="dimmed">No instructions provided.</Text>
+					<Text c="dimmed">Tidak ada petunjuk.</Text>
 				)}
 			</Stack>
 		</Paper>
@@ -490,9 +490,9 @@ function AssignmentDebugInfo() {
 	return (
 		<Paper withBorder p="md" radius="md" style={{ backgroundColor: "#fff3cd" }}>
 			<Stack gap="sm">
-				<Title order={4}>Debug: Assignment Data</Title>
+				<Title order={4}>Debug: Data Tugas</Title>
 				<Text size="sm" fw={500}>
-					Assignment Object:
+					Objek Tugas:
 				</Text>
 				<Code
 					block
@@ -501,7 +501,7 @@ function AssignmentDebugInfo() {
 					{JSON.stringify(loaderData.assignment, null, 2)}
 				</Code>
 				<Text size="sm" fw={500}>
-					Activity Module:
+					Modul Aktivitas:
 				</Text>
 				<Code
 					block
@@ -519,7 +519,7 @@ function AssignmentDebugInfo() {
 					)}
 				</Code>
 				<Text size="sm" fw={500}>
-					Full Loader Data (assignment type only):
+					Data Loader Lengkap (khusus tipe tugas):
 				</Text>
 				<Code
 					block
@@ -560,8 +560,8 @@ export function AssignmentPreview({
 				<AssignmentDebugInfo />
 				<Paper withBorder p="xl" radius="md">
 					<Stack gap="md">
-						<Title order={3}>Assignment Preview</Title>
-						<Text c="dimmed">No assignment data available.</Text>
+						<Title order={3}>Pratinjau Tugas</Title>
+						<Text c="dimmed">Tidak ada data tugas tersedia.</Text>
 					</Stack>
 				</Paper>
 			</>

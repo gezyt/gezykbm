@@ -20,7 +20,7 @@ export function AddNestedQuizButton({ moduleId }: AddNestedQuizButtonProps) {
 			leftSection={<IconPlus size={16} />}
 			variant="subtle"
 		>
-			Add Quiz
+			Tambah Kuis
 		</Button>
 	);
 }

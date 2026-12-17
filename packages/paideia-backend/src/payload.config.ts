@@ -203,7 +203,7 @@ const sanitizedConfig = buildConfig({
 		const defaultFromName =
 			envVars.EMAIL_FROM_NAME.value ??
 			envVars.EMAIL_FROM_NAME.default ??
-			"Paideia LMS";
+			"GezyKBM";
 
 		if (envVars.RESEND_API_KEY.value) {
 			return resendAdapter({

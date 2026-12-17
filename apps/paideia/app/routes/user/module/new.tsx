@@ -67,7 +67,7 @@ export const loader = createRouteLoader(async ({ context, searchParams }) => {
 	const userSession = context.get(userContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new UnauthorizedResponse("You must be logged in to create modules");
+		throw new UnauthorizedResponse("Anda harus masuk untuk membuat modul");
 	}
 
 	const currentUser =
@@ -187,7 +187,7 @@ const createPageAction = createCreatePageActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Module created successfully",
+			message: "Modul berhasil dibuat",
 		});
 	},
 );
@@ -216,7 +216,7 @@ const createWhiteboardAction = createCreateWhiteboardActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Module created successfully",
+			message: "Modul berhasil dibuat",
 		});
 	},
 );
@@ -245,7 +245,7 @@ const createFileAction = createCreateFileActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Module created successfully",
+			message: "Modul berhasil dibuat",
 		});
 	},
 );
@@ -285,7 +285,7 @@ const createAssignmentAction = createCreateAssignmentActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Module created successfully",
+			message: "Modul berhasil dibuat",
 		});
 	},
 );
@@ -313,7 +313,7 @@ const createQuizAction = createCreateQuizActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Module created successfully",
+			message: "Modul berhasil dibuat",
 		});
 	},
 );
@@ -346,7 +346,7 @@ const createDiscussionAction = createCreateDiscussionActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Module created successfully",
+			message: "Modul berhasil dibuat",
 		});
 	},
 );
@@ -372,7 +372,7 @@ export const clientAction = async ({
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
+			title: "Berhasil",
 			message: actionData.message,
 			color: "green",
 		});
@@ -381,7 +381,7 @@ export const clientAction = async ({
 		return redirect(href("/user/profile/:id?"));
 	} else if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData.error,
 			color: "red",
 		});
@@ -542,7 +542,7 @@ function CreateQuizForm() {
 		initialValues: { title: "", description: "" },
 		validate: {
 			title: (value) =>
-				value.trim().length === 0 ? "Title is required" : null,
+				value.trim().length === 0 ? "Judul wajib diisi" : null,
 		},
 	});
 	return (
@@ -556,8 +556,8 @@ function CreateQuizForm() {
 			<TextInput
 				{...form.getInputProps("title")}
 				key={form.key("title")}
-				label="Title"
-				placeholder="Enter module title"
+				label="Judul"
+				placeholder="Masukkan judul modul"
 				required
 				withAsterisk
 			/>
@@ -565,14 +565,14 @@ function CreateQuizForm() {
 			<Textarea
 				{...form.getInputProps("description")}
 				key={form.key("description")}
-				label="Description"
-				placeholder="Enter module description"
+				label="Deskripsi"
+				placeholder="Masukkan deskripsi modul"
 				minRows={3}
 				autosize
 			/>
 
 			<Button type="submit" size="lg" mt="lg" loading={isLoading}>
-				Save
+				Simpan
 			</Button>
 		</form>
 	);
@@ -627,23 +627,23 @@ export default function NewModulePage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Container size="md" py="xl">
-			<title>Create Activity Module | Paideia LMS</title>
+			<title>Buat Modul Aktivitas | GezyKBM</title>
 			<meta
 				name="description"
-				content="Create a new activity module in Paideia LMS"
+				content="Buat modul aktivitas baru di GezyKBM"
 			/>
 			<meta
 				property="og:title"
-				content="Create Activity Module | Paideia LMS"
+				content="Buat Modul Aktivitas | GezyKBM"
 			/>
 			<meta
 				property="og:description"
-				content="Create a new activity module in Paideia LMS"
+				content="Buat modul aktivitas baru di GezyKBM"
 			/>
 
 			<Paper withBorder shadow="md" p="xl" radius="md">
 				<Title order={2} mb="lg">
-					Create New Activity Module
+					Buat Modul Aktivitas Baru
 				</Title>
 
 				<Stack gap="md">
@@ -654,17 +654,17 @@ export default function NewModulePage({ loaderData }: Route.ComponentProps) {
 								type: (value as ActivityModule["type"]) || null,
 							})
 						}
-						label="Module Type"
-						placeholder="Select module type"
+						label="Jenis Modul"
+						placeholder="Pilih jenis modul"
 						required
 						withAsterisk
 						data={[
-							{ value: "page", label: "Page" },
-							{ value: "whiteboard", label: "Whiteboard" },
-							{ value: "file", label: "File" },
-							{ value: "assignment", label: "Assignment" },
-							{ value: "quiz", label: "Quiz" },
-							{ value: "discussion", label: "Discussion" },
+							{ value: "page", label: "Halaman" },
+							{ value: "whiteboard", label: "Papan Tulis" },
+							{ value: "file", label: "Berkas" },
+							{ value: "assignment", label: "Tugas" },
+							{ value: "quiz", label: "Kuis" },
+							{ value: "discussion", label: "Diskusi" },
 						]}
 					/>
 

@@ -126,25 +126,25 @@ export default function CourseGradesSingleViewPage({
 		label: enrollment.user.firstName + " " + enrollment.user.lastName,
 	}));
 
-	const title = `Single User Grade View | ${course.title} | Paideia LMS`;
+	const title = `Tampilan Nilai Satu Pengguna | ${course.title} | GezyKBM`;
 	return (
 		<Stack gap="lg">
 			<title>{title}</title>
 			<meta
 				name="description"
-				content="View detailed grade breakdown for a single user"
+				content="Lihat rincian nilai untuk satu pengguna"
 			/>
 			<meta property="og:title" content={title} />
 			<meta
 				property="og:description"
-				content="View detailed grade breakdown for a single user"
+				content="Lihat rincian nilai untuk satu pengguna"
 			/>
 			<Paper withBorder shadow="sm" p="lg" radius="md">
 				<Stack gap="md">
-					<Title order={3}>Single User Grade View</Title>
+					<Title order={3}>Tampilan Nilai Satu Pengguna</Title>
 					<Select
-						label="Select User"
-						placeholder="Choose a user to view their grade JSON representation"
+						label="Pilih Pengguna"
+						placeholder="Pilih pengguna untuk melihat representasi JSON nilainya"
 						data={userOptions}
 						value={selectedUserId?.toString() || null}
 						onChange={(value) => {
@@ -159,8 +159,8 @@ export default function CourseGradesSingleViewPage({
 			{!selectedUserId && (
 				<Paper withBorder shadow="sm" p="xl" radius="md">
 					<Text c="dimmed" ta="center">
-						Select a user from the dropdown above to view their grade JSON
-						representation.
+						Pilih pengguna dari dropdown di atas untuk melihat representasi JSON
+						nilainya.
 					</Text>
 				</Paper>
 			)}
@@ -194,11 +194,11 @@ const getStatusBadgeColor = (status: string) => {
 const getStatusLabel = (status: string) => {
 	switch (status) {
 		case "graded":
-			return "Graded";
+			return "Sudah Dinilai";
 		case "submitted":
-			return "Submitted";
+			return "Terkirim";
 		case "draft":
-			return "Draft";
+			return "Draf";
 		default:
 			return status;
 	}
@@ -292,7 +292,7 @@ function GradeItemRow({
 				<Table.Td>
 					{isCategory ? (
 						<Text size="sm" c="dimmed">
-							Category
+							Kategori
 						</Text>
 					) : (
 						<Group gap="xs" wrap="nowrap">
@@ -301,7 +301,7 @@ function GradeItemRow({
 									item.type as "quiz" | "assignment" | "discussion",
 								)}
 							<Text size="sm" tt="capitalize">
-								{item.type === "manual_item" ? "Manual Item" : item.type}
+								{item.type === "manual_item" ? "Item Manual" : item.type}
 							</Text>
 						</Group>
 					)}
@@ -557,11 +557,11 @@ function SingleUserGradeTableView({
 			{/* User Summary Card */}
 			<Paper withBorder shadow="sm" p="lg" radius="md">
 				<Stack gap="md">
-					<Title order={4}>Student Information</Title>
+					<Title order={4}>Informasi Siswa</Title>
 					<Group gap="xl">
 						<div>
 							<Text size="sm" c="dimmed">
-								Name
+								Nama
 							</Text>
 							<Anchor
 								size="md"
@@ -586,7 +586,7 @@ function SingleUserGradeTableView({
 						</div>
 						<div>
 							<Text size="sm" c="dimmed">
-								Final Grade
+								Nilai Akhir
 							</Text>
 							<Text size="lg" fw={700}>
 								{enrollment.final_grade !== null &&
@@ -597,7 +597,7 @@ function SingleUserGradeTableView({
 						</div>
 						<div>
 							<Text size="sm" c="dimmed">
-								Total Weight
+								Total Bobot
 							</Text>
 							<Text size="md" fw={500}>
 								{enrollment.total_weight.toFixed(2)}%
@@ -605,7 +605,7 @@ function SingleUserGradeTableView({
 						</div>
 						<div>
 							<Text size="sm" c="dimmed">
-								Graded Items
+								Item yang Dinilai
 							</Text>
 							<Text size="md" fw={500}>
 								{enrollment.graded_items} / {enrollment.items.length}
@@ -618,10 +618,10 @@ function SingleUserGradeTableView({
 			{/* Grades Table */}
 			<Paper withBorder shadow="sm" p="lg" radius="md">
 				<Stack gap="md">
-					<Title order={4}>Grade Items</Title>
+					<Title order={4}>Item Nilai</Title>
 					<Tabs defaultValue="table">
 						<Tabs.List>
-							<Tabs.Tab value="table">Table</Tabs.Tab>
+							<Tabs.Tab value="table">Tabel</Tabs.Tab>
 							<Tabs.Tab value="yaml">YAML</Tabs.Tab>
 							<Tabs.Tab value="markdown">Markdown</Tabs.Tab>
 						</Tabs.List>
@@ -636,16 +636,16 @@ function SingleUserGradeTableView({
 								>
 									<Table.Thead>
 										<Table.Tr>
-											<Table.Th>Item Name</Table.Th>
-											<Table.Th>Type</Table.Th>
-											<Table.Th>Weight</Table.Th>
-											<Table.Th>Max Grade</Table.Th>
-											<Table.Th>Base Grade</Table.Th>
-											<Table.Th>Override Grade</Table.Th>
+											<Table.Th>Nama Item</Table.Th>
+											<Table.Th>Jenis</Table.Th>
+											<Table.Th>Bobot</Table.Th>
+											<Table.Th>Nilai Maksimum</Table.Th>
+											<Table.Th>Nilai Dasar</Table.Th>
+											<Table.Th>Timpa Nilai</Table.Th>
 											<Table.Th>Status</Table.Th>
-											<Table.Th>Feedback</Table.Th>
-											<Table.Th>Graded At</Table.Th>
-											<Table.Th>Submitted At</Table.Th>
+											<Table.Th>Umpan Balik</Table.Th>
+											<Table.Th>Dinilai Pada</Table.Th>
+											<Table.Th>Dikirim Pada</Table.Th>
 										</Table.Tr>
 									</Table.Thead>
 									<Table.Tbody>
@@ -653,7 +653,7 @@ function SingleUserGradeTableView({
 											<Table.Tr>
 												<Table.Td colSpan={10}>
 													<Text c="dimmed" ta="center" py="xl">
-														No grade items found.
+														Tidak ada item nilai ditemukan.
 													</Text>
 												</Table.Td>
 											</Table.Tr>
@@ -739,9 +739,9 @@ function SingleUserGradeTableView({
 						<Tabs.Panel value="yaml" pt="md">
 							<ScrollArea h={400}>
 								<CodeHighlight
-									code={yaml || "No YAML representation available"}
+									code={yaml || "Representasi YAML tidak tersedia"}
 									language="yaml"
-									copyLabel="Copy YAML"
+									copyLabel="Salin YAML"
 									copiedLabel="Copied!"
 									radius="md"
 								/>
@@ -751,9 +751,9 @@ function SingleUserGradeTableView({
 						<Tabs.Panel value="markdown" pt="md">
 							<ScrollArea h={400}>
 								<CodeHighlight
-									code={markdown || "No Markdown representation available"}
+									code={markdown || "Representasi Markdown tidak tersedia"}
 									language="markdown"
-									copyLabel="Copy Markdown"
+									copyLabel="Salin Markdown"
 									copiedLabel="Copied!"
 									radius="md"
 								/>
@@ -787,7 +787,7 @@ function SingleUserGradeTableView({
 
 						return itemsWithAdjustments.length > 0 ? (
 							<Stack gap="md" mt="md">
-								<Title order={5}>Grade Adjustments</Title>
+								<Title order={5}>Penyesuaian Nilai</Title>
 								{itemsWithAdjustments.map((item) => {
 									if (
 										!item.gradeData?.adjustments ||
@@ -811,7 +811,7 @@ function SingleUserGradeTableView({
 														<div>
 															<Text size="sm">{adjustment.reason}</Text>
 															<Text size="xs" c="dimmed">
-																{adjustment.is_active ? "Active" : "Inactive"}
+																{adjustment.is_active ? "Aktif" : "Tidak Aktif"}
 															</Text>
 														</div>
 														<Badge

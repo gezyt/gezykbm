@@ -53,7 +53,7 @@ export function ContainerQuizAttemptComponent() {
 						<Paper withBorder p="md" radius="sm">
 							<Group justify="space-between">
 								<Text size="sm" fw={500}>
-									Overall Time Limit
+									Batas Waktu Keseluruhan
 								</Text>
 								<TimerDisplay
 									key={`parent-timer-${remainingTime ?? quizConfig.globalTimer}`}
@@ -74,10 +74,10 @@ export function ContainerQuizAttemptComponent() {
 					isParentTimerExpired && (
 						<Alert
 							color="red"
-							title="Time Expired"
+							title="Waktu Habis"
 							icon={<IconClock size={20} />}
 						>
-							The overall time limit has expired. All quizzes are now locked.
+							Batas waktu keseluruhan telah habis. Semua kuis kini terkunci.
 						</Alert>
 					)}
 
@@ -89,7 +89,7 @@ export function ContainerQuizAttemptComponent() {
 						<Paper withBorder p="md" radius="sm" bg="blue.0">
 							<Group justify="space-between">
 								<Text size="sm" fw={500}>
-									Current Quiz Time
+									Waktu Kuis Saat Ini
 								</Text>
 								<TimerDisplay
 									key={`nested-timer-${remainingTime ?? activeNestedQuiz.globalTimer}`}

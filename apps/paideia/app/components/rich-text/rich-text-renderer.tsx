@@ -25,7 +25,7 @@ const lowlight = createLowlight();
 function createErrorHtml(type: string, message: string): string {
 	return `
 		<div style="color: var(--mantine-color-red-6); padding: 1rem; border: 1px solid var(--mantine-color-red-6); border-radius: 4px;">
-			<strong>${type} Rendering Error:</strong><br/>
+			<strong>Kesalahan Perenderan ${type}:</strong><br/>
 			${message}
 		</div>
 	`;
@@ -53,7 +53,7 @@ async function renderMermaidDiagram(
 		console.error(`Failed to render mermaid diagram ${block.id}:`, error);
 		const errorHtml = createErrorHtml(
 			"Mermaid",
-			error instanceof Error ? error.message : "Unknown error",
+			error instanceof Error ? error.message : "Kesalahan tidak diketahui",
 		);
 		return replaceHtmlPlaceholder(
 			html,
@@ -84,12 +84,12 @@ async function renderD2Diagram(
 					: JSON.stringify(data.error),
 			);
 		}
-		throw new Error("No SVG or error returned from D2 renderer");
+		throw new Error("Tidak ada SVG atau kesalahan yang dikembalikan perender D2");
 	} catch (error) {
 		console.error(`Failed to render D2 diagram ${block.id}:`, error);
 		const errorHtml = createErrorHtml(
 			"D2",
-			error instanceof Error ? error.message : "Unknown error",
+			error instanceof Error ? error.message : "Kesalahan tidak diketahui",
 		);
 		return replaceHtmlPlaceholder(
 			html,
@@ -164,7 +164,7 @@ export function RichTextRenderer({
 			mermaidBlocks.push({ id, code: mermaidCode });
 
 			// Create a placeholder div with unique ID
-			const placeholder = `<div class="mermaid-wrapper" data-mermaid-id="${id}"><div class="mermaid-placeholder">Loading diagram...</div></div>`;
+			const placeholder = `<div class="mermaid-wrapper" data-mermaid-id="${id}"><div class="mermaid-placeholder">Memuat diagram...</div></div>`;
 
 			// Replace the pre tag with placeholder
 			$pre.replaceWith(placeholder);
@@ -183,7 +183,7 @@ export function RichTextRenderer({
 			d2Blocks.push({ id, code: d2Code });
 
 			// Create a placeholder div with unique ID
-			const placeholder = `<div class="d2-wrapper" data-d2-id="${id}"><div class="d2-placeholder">Loading diagram...</div></div>`;
+			const placeholder = `<div class="d2-wrapper" data-d2-id="${id}"><div class="d2-placeholder">Memuat diagram...</div></div>`;
 
 			// Replace the pre tag with placeholder
 			$pre.replaceWith(placeholder);

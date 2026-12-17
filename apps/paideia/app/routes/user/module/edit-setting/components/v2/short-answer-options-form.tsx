@@ -39,15 +39,15 @@ export function ShortAnswerOptionsForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Correct Answer</Title>
+				<Title order={5}>Jawaban Benar</Title>
 				<Textarea
 					{...form.getInputProps("correctAnswer")}
-					label="Correct Answer (optional)"
-					description="For automatic grading (exact match)"
+					label="Jawaban Benar (opsional)"
+					description="Untuk penilaian otomatis (pencocokan tepat)"
 					minRows={2}
 				/>
 				<Button type="submit" loading={isLoading}>
-					Save Answer
+					Simpan Jawaban
 				</Button>
 			</Stack>
 		</form>

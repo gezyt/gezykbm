@@ -53,7 +53,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		userSession.effectiveUser || userSession.authenticatedUser;
 
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can view migrations");
+		throw new ForbiddenResponse("Hanya admin yang dapat melihat migrasi");
 	}
 
 	const statuses = await getMigrationStatus({
@@ -79,18 +79,20 @@ const dumpAction = dumpRpc.createAction(async ({ context }) => {
 		userSession.effectiveUser || userSession.authenticatedUser;
 
 	if (currentUser.role !== "admin") {
-		return unauthorized({ error: "Only admins can dump database" });
+		return unauthorized({
+			error: "Hanya admin yang dapat men-dump basis data",
+		});
 	}
 
 	const result = await dumpDatabase({ payload });
 
 	if (!result.success) {
-		return badRequest({ error: result.error || "Failed to dump database" });
+		return badRequest({ error: result.error || "Gagal men-dump basis data" });
 	}
 
 	return ok({
 		success: true,
-		message: `Database dump completed: ${result.outputPath}`,
+		message: `Dump basis data selesai: ${result.outputPath}`,
 		outputPath: result.outputPath,
 	});
 });
@@ -107,7 +109,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
+			title: "Berhasil",
 			message: actionData.message,
 			color: "green",
 		});
@@ -116,7 +118,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData?.status === StatusCode.Unauthorized
 	) {
 		notifications.show({
-			title: "Error",
+			title: "Kesalahan",
 			message: actionData.error,
 			color: "red",
 		});
@@ -132,7 +134,7 @@ function DumpDatabaseButton() {
 			disabled={isLoading}
 			loading={isLoading}
 		>
-			Dump Database
+			Dump Basis Data
 		</Button>
 	);
 }
@@ -156,9 +158,9 @@ export default function MigrationsPage({ loaderData }: Route.ComponentProps) {
 			</Table.Td>
 			<Table.Td>
 				{status.Ran.toLowerCase() === "yes" ? (
-					<Badge color="green">Ran</Badge>
+					<Badge color="green">Sudah Dijalankan</Badge>
 				) : (
-					<Badge color="red">Not Run</Badge>
+					<Badge color="red">Belum Dijalankan</Badge>
 				)}
 			</Table.Td>
 		</Table.Tr>
@@ -166,15 +168,15 @@ export default function MigrationsPage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Box pt="xl">
-			<title>Database Migrations | Paideia LMS</title>
+			<title>Migrasi Basis Data | GezyKBM</title>
 			<meta
 				name="description"
-				content="View database migration status in Paideia LMS"
+				content="Lihat status migrasi basis data di GezyKBM"
 			/>
-			<meta property="og:title" content="Database Migrations | Paideia LMS" />
+			<meta property="og:title" content="Migrasi Basis Data | GezyKBM" />
 			<meta
 				property="og:description"
-				content="View database migration status in Paideia LMS"
+				content="Lihat status migrasi basis data di GezyKBM"
 			/>
 
 			<Stack gap="lg">
@@ -185,31 +187,32 @@ export default function MigrationsPage({ loaderData }: Route.ComponentProps) {
 						alignItems: "center",
 					}}
 				>
-					<Title order={1}>Database Migrations</Title>
+					<Title order={1}>Migrasi Basis Data</Title>
 					<DumpDatabaseButton />
 				</Box>
 
-				<Alert variant="light" color="blue" title="About Migrations">
+				<Alert variant="light" color="blue" title="Tentang Migrasi">
 					<Stack gap="xs">
 						<div>
-							You don't need to worry about migrations. Migrations are
-							automatically applied when the server starts.
+							Anda tidak perlu khawatir tentang migrasi. Migrasi diterapkan
+							secara otomatis ketika server dimulai.
 						</div>
 						<div>
-							<strong>Important:</strong> Migrations cannot be performed through
-							the UI. Only server administrators with server access can perform
-							migrations, and they must be done through the Paideia CLI.
+							<strong>Penting:</strong> Migrasi tidak dapat dilakukan melalui
+							UI. Hanya administrator server dengan akses server yang dapat
+							melakukan migrasi, dan migrasi harus dilakukan melalui CLI
+							Paideia.
 						</div>
 						<div>
-							<strong>CLI Commands:</strong>
+							<strong>Perintah CLI:</strong>
 							<ul style={{ marginTop: "0.5rem", marginBottom: 0 }}>
 								<li>
-									<code>paideia migrate up</code> - Executes all unapplied
-									migrations to update the database schema
+									<code>paideia migrate up</code> - Menjalankan semua migrasi
+									yang belum diterapkan untuk memperbarui skema basis data
 								</li>
 								<li>
-									<code>paideia migrate fresh</code> - Drops all database
-									entities and re-runs all migrations from scratch
+									<code>paideia migrate fresh</code> - Menghapus semua entitas
+									basis data dan menjalankan ulang semua migrasi dari awal
 								</li>
 							</ul>
 						</div>
@@ -220,7 +223,7 @@ export default function MigrationsPage({ loaderData }: Route.ComponentProps) {
 					<Table>
 						<Table.Thead>
 							<Table.Tr>
-								<Table.Th>Migration Name</Table.Th>
+								<Table.Th>Nama Migrasi</Table.Th>
 								<Table.Th>Batch</Table.Th>
 								<Table.Th>Status</Table.Th>
 							</Table.Tr>
@@ -231,7 +234,7 @@ export default function MigrationsPage({ loaderData }: Route.ComponentProps) {
 							) : (
 								<Table.Tr>
 									<Table.Td colSpan={3} style={{ textAlign: "center" }}>
-										No migrations found
+										Tidak ada migrasi yang ditemukan
 									</Table.Td>
 								</Table.Tr>
 							)}

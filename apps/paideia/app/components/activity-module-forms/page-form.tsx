@@ -31,7 +31,7 @@ export function PageForm({
 		},
 		validate: {
 			title: (value: string) =>
-				value.trim().length === 0 ? "Title is required" : null,
+				value.trim().length === 0 ? "Judul wajib diisi" : null,
 		},
 	});
 
@@ -41,8 +41,8 @@ export function PageForm({
 				<TextInput
 					{...form.getInputProps("title")}
 					key={form.key("title")}
-					label="Title"
-					placeholder="Enter module title"
+					label="Judul"
+					placeholder="Masukkan judul modul"
 					required
 					withAsterisk
 				/>
@@ -50,20 +50,20 @@ export function PageForm({
 				<Textarea
 					{...form.getInputProps("description")}
 					key={form.key("description")}
-					label="Description"
-					placeholder="Enter module description"
+					label="Deskripsi"
+					placeholder="Masukkan deskripsi modul"
 					minRows={3}
 				/>
 
 				<div>
 					<Title order={5} mb="xs">
-						Page Content
+						Isi Halaman
 					</Title>
 					<PageContentEditor form={form} />
 				</div>
 
 				<Button type="submit" size="lg" mt="lg" loading={isLoading}>
-					Save
+					Simpan
 				</Button>
 			</Stack>
 		</form>
@@ -80,7 +80,7 @@ function PageContentEditor({
 		<div>
 			<SimpleRichTextEditor
 				content={content || ""}
-				placeholder="Enter page content..."
+				placeholder="Masukkan isi halaman..."
 				onChange={(html) => {
 					form.setFieldValue("content", html);
 				}}

@@ -24,7 +24,7 @@ export function PageForm({
 	return (
 		<Stack gap="md">
 			<Title order={5}>
-				Page {pageIndex + 1}
+				Halaman {pageIndex + 1}
 				<RemovePageButton
 					moduleId={moduleId}
 					pageId={page.id}

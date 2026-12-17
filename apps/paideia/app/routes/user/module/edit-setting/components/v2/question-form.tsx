@@ -35,16 +35,16 @@ interface QuestionFormProps {
 }
 
 const QuestionTypeLabels: Record<Question["type"], string> = {
-	"multiple-choice": "Multiple Choice",
-	"short-answer": "Short Answer",
-	"long-answer": "Long Answer",
-	article: "Article",
-	"fill-in-the-blank": "Fill in the Blank",
-	choice: "Choice (Multiple Selection)",
-	ranking: "Ranking",
-	"single-selection-matrix": "Single Selection Matrix",
-	"multiple-selection-matrix": "Multiple Selection Matrix",
-	whiteboard: "Whiteboard",
+	"multiple-choice": "Pilihan Ganda",
+	"short-answer": "Jawaban Singkat",
+	"long-answer": "Jawaban Panjang",
+	article: "Artikel",
+	"fill-in-the-blank": "Isian",
+	choice: "Pilihan (Pilihan Ganda)",
+	ranking: "Peringkat",
+	"single-selection-matrix": "Matriks Pilihan Tunggal",
+	"multiple-selection-matrix": "Matriks Pilihan Ganda",
+	whiteboard: "Papan Tulis",
 };
 
 export function QuestionForm({
@@ -79,7 +79,7 @@ export function QuestionForm({
 								</ActionIcon>
 							)}
 							<Text fw={500} size="sm">
-								Question {questionIndex + 1}:{" "}
+								Soal {questionIndex + 1}:{" "}
 								{QuestionTypeLabels[question.type]}
 							</Text>
 							{!isExpanded && question.prompt && (
@@ -92,7 +92,7 @@ export function QuestionForm({
 							<ActionIcon
 								variant="subtle"
 								onClick={() => setIsPreviewOpen(true)}
-								title="Preview question"
+								title="Pratinjau soal"
 							>
 								<IconEye size={16} />
 							</ActionIcon>
@@ -145,7 +145,7 @@ export function QuestionForm({
 				onClose={() => {
 					setIsPreviewOpen(false);
 				}}
-				title={`Preivew Question ${questionIndex + 1}: ${QuestionTypeLabels[question.type]}`}
+				title={`Pratinjau Soal ${questionIndex + 1}: ${QuestionTypeLabels[question.type]}`}
 				size="lg"
 			>
 				<Stack gap="md">

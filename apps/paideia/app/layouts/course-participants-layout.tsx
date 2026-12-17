@@ -87,14 +87,14 @@ export default function CourseParticipantsLayout({
 
 	return (
 		<Container size="xl" py="xl">
-			<title>{`${course.title} - Participants | Paideia LMS`}</title>
+			<title>{`${course.title} - Participants | GezyKBM`}</title>
 			<meta
 				name="description"
 				content={`${course.title} participants management`}
 			/>
 			<meta
 				property="og:title"
-				content={`${course.title} - Participants | Paideia LMS`}
+				content={`${course.title} - Participants | GezyKBM`}
 			/>
 			<meta
 				property="og:description"

@@ -56,11 +56,11 @@ export function SingleSelectionMatrixOptionsForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Matrix Configuration</Title>
+				<Title order={5}>Konfigurasi Matriks</Title>
 				<Stack gap="xs">
 					<Group justify="space-between">
 						<Text size="sm" fw={500}>
-							Rows
+							Baris
 						</Text>
 						<Button
 							size="compact-sm"
@@ -75,14 +75,14 @@ export function SingleSelectionMatrixOptionsForm({
 								});
 							}}
 						>
-							Add Row
+							Tambah Baris
 						</Button>
 					</Group>
 					{rowKeys.map((key) => (
 						<Group key={key} gap="xs" wrap="nowrap">
 							<TextInput
 								{...form.getInputProps(`rows.${key}`)}
-								placeholder="Row label"
+								placeholder="Label baris"
 								style={{ flex: 1 }}
 								size="sm"
 							/>
@@ -109,7 +109,7 @@ export function SingleSelectionMatrixOptionsForm({
 				<Stack gap="xs">
 					<Group justify="space-between">
 						<Text size="sm" fw={500}>
-							Columns
+							Kolom
 						</Text>
 						<Button
 							size="compact-sm"
@@ -124,14 +124,14 @@ export function SingleSelectionMatrixOptionsForm({
 								});
 							}}
 						>
-							Add Column
+							Tambah Kolom
 						</Button>
 					</Group>
 					{columnKeys.map((key) => (
 						<Group key={key} gap="xs" wrap="nowrap">
 							<TextInput
 								{...form.getInputProps(`columns.${key}`)}
-								placeholder="Column label"
+								placeholder="Label kolom"
 								style={{ flex: 1 }}
 								size="sm"
 							/>
@@ -162,7 +162,7 @@ export function SingleSelectionMatrixOptionsForm({
 				{rowKeys.length > 0 && columnKeys.length > 0 && (
 					<Stack gap="xs">
 						<Text size="sm" fw={500}>
-							Correct Answers
+							Jawaban Benar
 						</Text>
 						<Table striped highlightOnHover withTableBorder>
 							<Table.Thead>
@@ -206,7 +206,7 @@ export function SingleSelectionMatrixOptionsForm({
 				)}
 
 				<Button type="submit" loading={isLoading}>
-					Save Matrix
+					Simpan Matriks
 				</Button>
 			</Stack>
 		</form>

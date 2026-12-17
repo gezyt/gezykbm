@@ -33,7 +33,7 @@ import { CodeHighlight } from "@mantine/code-highlight";
  * this component allow user to select a nested quiz to start / continue.
  *
  * by default, the server will treat the quiz as complete if all nested quizzes are completed.
- * but user can still manually mark the quiz as complete using the "Mark as Complete" button.
+ * but user can still manually mark the quiz as complete using the "Tandai Selesai" button.
  * it is just that user will be warned if an nested quiz is not completed.
  */
 export function NestedQuizSelector() {
@@ -106,7 +106,7 @@ export function NestedQuizSelector() {
 	if (nestedQuizzes.length === 0) {
 		return (
 			<Card withBorder p="xl" radius="md">
-				<Text c="dimmed">No nested quizzes available.</Text>
+				<Text c="dimmed">Tidak ada kuis bersarang tersedia.</Text>
 			</Card>
 		);
 	}
@@ -127,7 +127,7 @@ export function NestedQuizSelector() {
 			const incompleteQuizTitles = incompleteQuizzes
 				.map((quiz) => `- ${quiz.title}`)
 				.join("\n");
-			const warningMessage = `Warning: The following nested quiz(es) are not completed:\n\n${incompleteQuizTitles}\n\nAre you sure you want to mark this quiz as complete?`;
+			const warningMessage = `Peringatan: Kuis bersarang berikut belum selesai:\n\n${incompleteQuizTitles}\n\nApakah Anda yakin ingin menandai kuis ini sebagai selesai?`;
 
 			const confirmed = window.confirm(warningMessage);
 			if (!confirmed) {
@@ -153,7 +153,7 @@ export function NestedQuizSelector() {
 				<Paper withBorder p="md" radius="sm" bg="yellow.0">
 					<Stack gap="xs">
 						<Text size="sm" fw={600} c="yellow.9">
-							Debug Info
+							Info Debug
 						</Text>
 						<CodeHighlight
 							code={JSON.stringify(
@@ -176,8 +176,9 @@ export function NestedQuizSelector() {
 			)}
 			{/* Header with progress */}
 			{readonly ? (
-				<Alert color="blue" title="Read-only Mode">
-					You are viewing a previously submitted quiz. No changes can be made.
+				<Alert color="blue" title="Mode Hanya Baca">
+					Anda sedang melihat kuis yang telah dikirim sebelumnya. Tidak ada
+					perubahan yang dapat dilakukan.
 				</Alert>
 			) : (
 				<Card withBorder p="lg" radius="md">
@@ -186,7 +187,7 @@ export function NestedQuizSelector() {
 							<div>
 								<Title order={2}>{quizConfig.title}</Title>
 								<Text size="sm" c="dimmed" mt="xs">
-									Complete all quizzes to finish
+									Selesaikan semua kuis untuk mengakhiri
 								</Text>
 							</div>
 							<Badge
@@ -194,13 +195,13 @@ export function NestedQuizSelector() {
 								variant="light"
 								color={allCompleted ? "green" : "blue"}
 							>
-								{completedCount} / {totalCount} Completed
+								{completedCount} / {totalCount} Selesai
 							</Badge>
 						</Group>
 						<Progress value={completionProgress} size="lg" radius="md" />
 						{quizConfig.type === "container" && quizConfig.sequentialOrder && (
 							<Text size="sm" c="dimmed">
-								Note: Quizzes must be completed in order
+								Catatan: Kuis harus diselesaikan secara berurutan
 							</Text>
 						)}
 					</Stack>
@@ -229,29 +230,29 @@ export function NestedQuizSelector() {
 								<div style={{ flex: 1 }}>
 									<Group gap="sm" mb="xs">
 										<Badge variant="outline" size="lg">
-											Quiz {index + 1}
+											Kuis {index + 1}
 										</Badge>
 										{readonly ? (
 											<Badge color="gray" leftSection={<IconLock size={14} />}>
-												Readonly
+												Hanya Baca
 											</Badge>
 										) : isCompleted ? (
 											<Badge
 												color="green"
 												leftSection={<IconCheck size={14} />}
 											>
-												Completed
+												Selesai
 											</Badge>
 										) : isInProgress ? (
 											<Badge color="blue" leftSection={<IconClock size={14} />}>
-												In Progress
+												Berlangsung
 											</Badge>
 										) : isLocked ? (
 											<Badge color="gray" leftSection={<IconLock size={14} />}>
-												Locked
+												Terkunci
 											</Badge>
 										) : (
-											<Badge color="blue">Available</Badge>
+											<Badge color="blue">Tersedia</Badge>
 										)}
 									</Group>
 									<Title order={3}>{quiz.title}</Title>
@@ -271,8 +272,8 @@ export function NestedQuizSelector() {
 												icon={<IconInfoCircle size={16} />}
 												mt="xs"
 											>
-												This nested quiz has no questions. Please add questions
-												before students can take it.
+												Kuis bersarang ini belum memiliki soal. Silakan
+												tambahkan soal sebelum siswa dapat mengerjakannya.
 											</Alert>
 										) : null;
 									})()}
@@ -284,13 +285,13 @@ export function NestedQuizSelector() {
 									<Group gap="xs">
 										<IconClock size={16} />
 										<Text size="sm">
-											{Math.floor(quiz.globalTimer / 60)} minutes
+											{Math.floor(quiz.globalTimer / 60)} menit
 										</Text>
 									</Group>
 								)}
 								<Text size="sm" c="dimmed">
 									{quiz.pages.length}{" "}
-									{quiz.pages.length === 1 ? "page" : "pages"}
+									{quiz.pages.length === 1 ? "halaman" : "halaman"}
 								</Text>
 							</Group>
 
@@ -305,11 +306,11 @@ export function NestedQuizSelector() {
 										});
 									}}
 								>
-									View Submission
+									Lihat Pengumpulan
 								</Button>
 							) : isParentTimerExpired ? (
 								<Button disabled fullWidth variant="light">
-									Time Expired
+									Waktu Habis
 								</Button>
 							) : isCompleted ? (
 								<Button
@@ -322,11 +323,11 @@ export function NestedQuizSelector() {
 										});
 									}}
 								>
-									View Submission
+									Lihat Pengumpulan
 								</Button>
 							) : isLocked ? (
 								<Button disabled fullWidth variant="light">
-									Complete Previous Quizzes
+									Selesaikan Kuis Sebelumnya
 								</Button>
 							) : isInProgress ? (
 								<Button
@@ -339,7 +340,7 @@ export function NestedQuizSelector() {
 										});
 									}}
 								>
-									Continue Quiz
+									Lanjutkan Kuis
 								</Button>
 							) : (
 								<StartNestedQuizButton
@@ -358,11 +359,11 @@ export function NestedQuizSelector() {
 					<Stack gap="md">
 						<Group justify="space-between" align="center">
 							<div>
-								<Title order={4}>Complete Quiz</Title>
+								<Title order={4}>Selesaikan Kuis</Title>
 								<Text size="sm" c="dimmed">
 									{allCompleted
-										? "All nested quizzes are completed. You can mark this quiz as complete."
-										: "You can manually mark this quiz as complete even if not all nested quizzes are finished."}
+										? "Semua kuis bersarang telah selesai. Anda dapat menandai kuis ini sebagai selesai."
+										: "Anda dapat menandai kuis ini sebagai selesai secara manual meskipun belum semua kuis bersarang selesai."}
 								</Text>
 							</div>
 							<Button
@@ -372,7 +373,7 @@ export function NestedQuizSelector() {
 								leftSection={<IconCheck size={16} />}
 								color={allCompleted ? "green" : "orange"}
 							>
-								Mark as Complete
+								Tandai Selesai
 							</Button>
 						</Group>
 					</Stack>

@@ -66,15 +66,15 @@ export const loader = createRouteLoader(async ({ context }) => {
 	const enrolmentContext = context.get(enrolmentContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak Diizinkan");
 	}
 
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	if (!courseModuleContext) {
-		throw new ForbiddenResponse("Module not found or access denied");
+		throw new ForbiddenResponse("Modul tidak ditemukan atau akses ditolak");
 	}
 
 	// Check if user can edit
@@ -192,7 +192,7 @@ const updatePageSettingsAction = updatePageSettingsRpc.createAction(
 		const { moduleLinkId } = params;
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const result = await tryUpdatePageModuleSettings({
@@ -224,7 +224,7 @@ const updateWhiteboardSettingsAction = updateWhiteboardSettingsRpc.createAction(
 		const { moduleLinkId } = params;
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const result = await tryUpdateWhiteboardModuleSettings({
@@ -258,7 +258,7 @@ const updateFileSettingsAction = updateFileSettingsRpc.createAction(
 		const { moduleLinkId } = params;
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const result = await tryUpdateFileModuleSettings({
@@ -290,7 +290,7 @@ const updateAssignmentSettingsAction = updateAssignmentSettingsRpc.createAction(
 		const { moduleLinkId } = params;
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const result = await tryUpdateAssignmentModuleSettings({
@@ -328,7 +328,7 @@ const updateQuizSettingsAction = updateQuizSettingsRpc.createAction(
 		const { moduleLinkId } = params;
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const result = await tryUpdateQuizModuleSettings({
@@ -363,7 +363,7 @@ const updateDiscussionSettingsAction = updateDiscussionSettingsRpc.createAction(
 		const { moduleLinkId } = params;
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		const result = await tryUpdateDiscussionModuleSettings({
@@ -418,11 +418,11 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
+			title: "Kesalahan",
 			message:
 				typeof actionData.error === "string"
 					? actionData.error
-					: "Failed to update module settings",
+					: "Gagal memperbarui pengaturan modul",
 			color: "red",
 		});
 	}
@@ -471,23 +471,23 @@ function PageSettingsFormWrapper({
 		>
 			<Stack gap="md">
 				<TextInput
-					label="Custom Module Name"
-					placeholder="Leave empty to use default module name"
+					label="Nama Modul Kustom"
+					placeholder="Kosongkan untuk menggunakan nama modul bawaan"
 					disabled={isLoading}
-					description="Override the module name for this course"
+					description="Timpa nama modul untuk kursus ini"
 					{...form.getInputProps("name")}
 				/>
 
 				<Text c="dimmed" size="sm">
-					Only custom name can be configured for page modules.
+					Hanya nama kustom yang dapat diatur untuk modul halaman.
 				</Text>
 
 				<Group justify="flex-end" mt="md">
 					<Button variant="subtle" onClick={onCancel} disabled={isLoading}>
-						Cancel
+						Batal
 					</Button>
 					<Button type="submit" loading={isLoading}>
-						Save Settings
+						Simpan Pengaturan
 					</Button>
 				</Group>
 			</Stack>
@@ -526,23 +526,23 @@ function WhiteboardSettingsFormWrapper({
 		>
 			<Stack gap="md">
 				<TextInput
-					label="Custom Module Name"
-					placeholder="Leave empty to use default module name"
+					label="Nama Modul Kustom"
+					placeholder="Kosongkan untuk menggunakan nama modul bawaan"
 					disabled={isLoading}
-					description="Override the module name for this course"
+					description="Timpa nama modul untuk kursus ini"
 					{...form.getInputProps("name")}
 				/>
 
 				<Text c="dimmed" size="sm">
-					Only custom name can be configured for whiteboard modules.
+					Hanya nama kustom yang dapat diatur untuk modul papan tulis.
 				</Text>
 
 				<Group justify="flex-end" mt="md">
 					<Button variant="subtle" onClick={onCancel} disabled={isLoading}>
-						Cancel
+						Batal
 					</Button>
 					<Button type="submit" loading={isLoading}>
-						Save Settings
+						Simpan Pengaturan
 					</Button>
 				</Group>
 			</Stack>
@@ -581,22 +581,22 @@ function FileSettingsFormWrapper({
 			<Stack gap="md">
 				<TextInput
 					{...form.getInputProps("name")}
-					label="Custom Module Name"
-					placeholder="Leave empty to use default module name"
+					label="Nama Modul Kustom"
+					placeholder="Kosongkan untuk menggunakan nama modul bawaan"
 					disabled={isLoading}
-					description="Override the module name for this course"
+					description="Timpa nama modul untuk kursus ini"
 				/>
 
 				<Text c="dimmed" size="sm">
-					Only custom name can be configured for file modules.
+					Hanya nama kustom yang dapat diatur untuk modul berkas.
 				</Text>
 
 				<Group justify="flex-end" mt="md">
 					<Button variant="subtle" onClick={onCancel} disabled={isLoading}>
-						Cancel
+						Batal
 					</Button>
 					<Button type="submit" loading={isLoading}>
-						Save Settings
+						Simpan Pengaturan
 					</Button>
 				</Group>
 			</Stack>
@@ -648,54 +648,54 @@ function AssignmentSettingsFormWrapper({
 			<Stack gap="md">
 				<TextInput
 					{...form.getInputProps("name")}
-					label="Custom Module Name"
-					placeholder="Leave empty to use default module name"
+					label="Nama Modul Kustom"
+					placeholder="Kosongkan untuk menggunakan nama modul bawaan"
 					disabled={isLoading}
-					description="Override the module name for this course"
+					description="Timpa nama modul untuk kursus ini"
 				/>
 
 				<DateTimePicker
 					{...form.getInputProps("allowSubmissionsFrom")}
-					label="Allow Submissions From"
-					placeholder="Select date and time"
+					label="Pengumpulan Dibuka Mulai"
+					placeholder="Pilih tanggal dan waktu"
 					disabled={isLoading}
 					clearable
-					description="When students can start submitting"
+					description="Saat siswa dapat mulai mengumpulkan"
 				/>
 
 				<DateTimePicker
 					{...form.getInputProps("dueDate")}
-					label="Due Date"
-					placeholder="Select date and time"
+					label="Tenggat"
+					placeholder="Pilih tanggal dan waktu"
 					disabled={isLoading}
 					clearable
-					description="Assignment due date"
+					description="Tenggat tugas"
 				/>
 
 				<DateTimePicker
 					{...form.getInputProps("cutoffDate")}
-					label="Cutoff Date"
-					placeholder="Select date and time"
+					label="Tanggal Batas Akhir"
+					placeholder="Pilih tanggal dan waktu"
 					disabled={isLoading}
 					clearable
-					description="Latest possible submission time"
+					description="Waktu pengumpulan paling akhir"
 				/>
 
 				<NumberInput
 					{...form.getInputProps("maxAttempts")}
-					label="Maximum Attempts"
-					placeholder="Leave empty for unlimited"
+					label="Percobaan Maksimum"
+					placeholder="Kosongkan untuk tanpa batas"
 					disabled={isLoading}
 					min={1}
-					description="Maximum number of submission attempts allowed"
+					description="Jumlah maksimum percobaan pengumpulan yang diizinkan"
 				/>
 
 				<Group justify="flex-end" mt="md">
 					<Button variant="subtle" onClick={onCancel} disabled={isLoading}>
-						Cancel
+						Batal
 					</Button>
 					<Button type="submit" loading={isLoading}>
-						Save Settings
+						Simpan Pengaturan
 					</Button>
 				</Group>
 			</Stack>
@@ -743,46 +743,46 @@ function QuizSettingsFormWrapper({
 		>
 			<Stack gap="md">
 				<TextInput
-					label="Custom Module Name"
-					placeholder="Leave empty to use default module name"
+					label="Nama Modul Kustom"
+					placeholder="Kosongkan untuk menggunakan nama modul bawaan"
 					disabled={isLoading}
-					description="Override the module name for this course"
+					description="Timpa nama modul untuk kursus ini"
 					{...form.getInputProps("name")}
 				/>
 
 				<DateTimePicker
-					label="Opening Time"
-					placeholder="Select date and time"
+					label="Waktu Buka"
+					placeholder="Pilih tanggal dan waktu"
 					disabled={isLoading}
 					clearable
-					description="When quiz becomes available"
+					description="Saat kuis mulai tersedia"
 					{...form.getInputProps("openingTime")}
 				/>
 
 				<DateTimePicker
-					label="Closing Time"
-					placeholder="Select date and time"
+					label="Waktu Tutup"
+					placeholder="Pilih tanggal dan waktu"
 					disabled={isLoading}
 					clearable
-					description="When quiz closes"
+					description="Saat kuis ditutup"
 					{...form.getInputProps("closingTime")}
 				/>
 
 				<NumberInput
-					label="Maximum Attempts"
-					placeholder="Leave empty for unlimited"
+					label="Percobaan Maksimum"
+					placeholder="Kosongkan untuk tanpa batas"
 					disabled={isLoading}
 					min={1}
-					description="Maximum number of attempt attempts allowed"
+					description="Jumlah maksimum percobaan yang diizinkan"
 					{...form.getInputProps("maxAttempts")}
 				/>
 
 				<Group justify="flex-end" mt="md">
 					<Button variant="subtle" onClick={onCancel} disabled={isLoading}>
-						Cancel
+						Batal
 					</Button>
 					<Button type="submit" loading={isLoading}>
-						Save Settings
+						Simpan Pengaturan
 					</Button>
 				</Group>
 			</Stack>
@@ -825,37 +825,37 @@ function DiscussionSettingsFormWrapper({
 		>
 			<Stack gap="md">
 				<TextInput
-					label="Custom Module Name"
-					placeholder="Leave empty to use default module name"
+					label="Nama Modul Kustom"
+					placeholder="Kosongkan untuk menggunakan nama modul bawaan"
 					disabled={isLoading}
-					description="Override the module name for this course"
+					description="Timpa nama modul untuk kursus ini"
 					{...form.getInputProps("name")}
 				/>
 
 				<DateTimePicker
-					label="Due Date"
-					placeholder="Select date and time"
+					label="Tenggat"
+					placeholder="Pilih tanggal dan waktu"
 					disabled={isLoading}
 					clearable
-					description="Discussion due date"
+					description="Tenggat diskusi"
 					{...form.getInputProps("dueDate")}
 				/>
 
 				<DateTimePicker
-					label="Cutoff Date"
-					placeholder="Select date and time"
+					label="Tanggal Batas Akhir"
+					placeholder="Pilih tanggal dan waktu"
 					disabled={isLoading}
 					clearable
-					description="Discussion cutoff date"
+					description="Tanggal batas akhir diskusi"
 					{...form.getInputProps("cutoffDate")}
 				/>
 
 				<Group justify="flex-end" mt="md">
 					<Button variant="subtle" onClick={onCancel} disabled={isLoading}>
-						Cancel
+						Batal
 					</Button>
 					<Button type="submit" loading={isLoading}>
-						Save Settings
+						Simpan Pengaturan
 					</Button>
 				</Group>
 			</Stack>
@@ -875,15 +875,15 @@ function DangerZone({
 
 	const handleDelete = () => {
 		modals.openConfirmModal({
-			title: "Remove Module from Course",
+			title: "Lepaskan Modul dari Kursus",
 			children: (
 				<Text size="sm">
-					Are you sure you want to remove this module from the course? This
-					action cannot be undone. This will only remove the link between the
-					module and the course, not delete the module itself.
+					Apakah Anda yakin ingin melepaskan modul ini dari kursus? Tindakan ini
+					tidak dapat dibatalkan. Ini hanya akan menghapus tautan antara modul
+					dan kursus, bukan menghapus modul itu sendiri.
 				</Text>
 			),
-			labels: { confirm: "Remove", cancel: "Cancel" },
+			labels: { confirm: "Lepaskan", cancel: "Batal" },
 			confirmProps: { color: "red" },
 			onConfirm: async () => {
 				await deleteModuleLink({
@@ -909,10 +909,10 @@ function DangerZone({
 			<Stack gap="md">
 				<div>
 					<Title order={3} c="red">
-						Danger Zone
+						Zona Berbahaya
 					</Title>
 					<Text size="sm" c="dimmed" mt="xs">
-						Irreversible and destructive actions
+						Tindakan yang tidak dapat dibatalkan dan merusak
 					</Text>
 				</div>
 
@@ -921,12 +921,12 @@ function DangerZone({
 				<Group justify="space-between" align="flex-start">
 					<div style={{ flex: 1 }}>
 						<Text fw={500} mb="xs">
-							Remove module from course
+							Lepaskan modul dari kursus
 						</Text>
 						<Text size="sm" c="dimmed">
-							Once you remove this module from the course, there is no going
-							back. This will only remove the link between the module and the
-							course, not delete the module itself.
+							Setelah Anda melepaskan modul ini dari kursus, tidak ada jalan
+							kembali. Ini hanya akan menghapus tautan antara modul dan kursus,
+							bukan menghapus modul itu sendiri.
 						</Text>
 					</div>
 					<Button
@@ -937,7 +937,7 @@ function DangerZone({
 						loading={isDeleting}
 						style={{ minWidth: "150px" }}
 					>
-						Remove Module
+						Lepaskan Modul
 					</Button>
 				</Group>
 			</Stack>
@@ -957,26 +957,26 @@ export default function ModuleEditPage({ loaderData }: Route.ComponentProps) {
 		);
 	};
 
-	const title = `Edit Module Settings | ${displayName} | ${course.title} | Paideia LMS`;
+	const title = `Ubah Pengaturan Modul | ${displayName} | ${course.title} | GezyKBM`;
 
 	return (
 		<Container size="md" py="xl">
 			<title>{title}</title>
-			<meta name="description" content="Edit course module settings" />
+			<meta name="description" content="Ubah pengaturan modul kursus" />
 			<meta property="og:title" content={title} />
-			<meta property="og:description" content="Edit course module settings" />
+			<meta property="og:description" content="Ubah pengaturan modul kursus" />
 
 			<Stack gap="xl">
 				<Group justify="space-between" align="center">
 					<Text size="sm" c="dimmed">
-						Editing course-specific settings for this module.
+						Mengubah pengaturan khusus kursus untuk modul ini.
 						<Anchor
 							href={href("/user/module/edit/:moduleId", {
 								moduleId: module.id.toString(),
 							})}
 							ml="xs"
 						>
-							Edit module content →
+							Ubah konten modul →
 						</Anchor>
 					</Text>
 				</Group>

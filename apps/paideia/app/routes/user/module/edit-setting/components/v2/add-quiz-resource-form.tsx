@@ -26,7 +26,7 @@ export function AddQuizResourceButton({
 			leftSection={<IconPlus size={16} />}
 			variant="subtle"
 		>
-			Add Resource
+			Tambah Sumber Daya
 		</Button>
 	);
 }

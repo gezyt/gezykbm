@@ -45,14 +45,14 @@ export function ReplyForm({
 			>
 				<Stack gap="md">
 					<Text size="sm" fw={500}>
-						Write a reply
+						Tulis balasan
 					</Text>
 					<FormableSimpleRichTextEditor
 						form={form}
 						formKey={"content"}
 						key={form.key("content")}
-						label="Reply"
-						placeholder="Write your reply..."
+						label="Balasan"
+						placeholder="Tulis balasan Anda..."
 					/>
 					<Group justify="flex-end">
 						<Button
@@ -60,10 +60,10 @@ export function ReplyForm({
 							onClick={() => setQueryParams({ replyTo: null })}
 							loading={isSubmitting}
 						>
-							Cancel
+							Batal
 						</Button>
 						<Button type="submit" loading={isSubmitting}>
-							Post Reply
+							Kirim Balasan
 						</Button>
 					</Group>
 				</Stack>

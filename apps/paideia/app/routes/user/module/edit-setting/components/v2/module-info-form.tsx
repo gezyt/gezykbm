@@ -40,22 +40,22 @@ export function ModuleInfoForm({ module }: ModuleInfoFormProps) {
 			})}
 		>
 			<Stack gap="md">
-				<Title order={4}>Module Information</Title>
-				<TextInput {...form.getInputProps("title")} label="Title" required />
+				<Title order={4}>Informasi Modul</Title>
+				<TextInput {...form.getInputProps("title")} label="Judul" required />
 				<Textarea
 					{...form.getInputProps("description")}
-					label="Description"
+					label="Deskripsi"
 					minRows={3}
 					autosize
 				/>
 				<Textarea
 					{...form.getInputProps("quizInstructions")}
-					label="Quiz Instructions"
+					label="Petunjuk Kuis"
 					minRows={3}
 					autosize
 				/>
 				<Button type="submit" loading={isLoading} disabled={!form.isDirty()}>
-					Save Module Information
+					Simpan Informasi Modul
 				</Button>
 			</Stack>
 		</form>

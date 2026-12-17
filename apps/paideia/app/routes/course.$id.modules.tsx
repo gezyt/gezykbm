@@ -92,19 +92,19 @@ export const loader = createRouteLoader({
 	const courseContext = context.get(courseContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak diizinkan");
 	}
 
 	// Get course view data using the course context
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	const canEdit = courseContext.permissions.canEdit;
 
 	if (!canEdit) {
 		throw new ForbiddenResponse(
-			"You don't have permission to manage this course",
+			"Anda tidak memiliki izin untuk mengelola kursus ini",
 		);
 	}
 
@@ -135,7 +135,7 @@ const checkAuthorization = async (
 	const userSession = context.get(userContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		return unauthorized({ error: "Unauthorized" });
+		return unauthorized({ error: "Tidak diizinkan" });
 	}
 
 	const currentUser =
@@ -170,7 +170,7 @@ const checkAuthorization = async (
 
 	if (!canManage) {
 		return unauthorized({
-			error: "You don't have permission to manage this course",
+			error: "Anda tidak memiliki izin untuk mengelola kursus ini",
 		});
 	}
 
@@ -205,7 +205,7 @@ const createAction = createModuleLinkRpc.createAction(
 
 			if (!sectionResult.ok) {
 				await rollbackTransactionIfCreated(payload, transactionInfo);
-				return badRequest({ error: "Failed to create section" });
+				return badRequest({ error: "Gagal membuat bagian" });
 			}
 
 			targetSectionId = sectionResult.value.id;
@@ -228,7 +228,7 @@ const createAction = createModuleLinkRpc.createAction(
 		await commitTransactionIfCreated(payload, transactionInfo);
 		return ok({
 			success: true,
-			message: "Activity module linked successfully",
+			message: "Modul aktivitas berhasil ditautkan",
 		});
 	},
 );
@@ -260,7 +260,7 @@ const deleteAction = deleteModuleLinkRpc.createAction(
 			return redirect(formData.redirectTo);
 		}
 
-		return ok({ success: true, message: "Link deleted successfully" });
+		return ok({ success: true, message: "Tautan berhasil dihapus" });
 	},
 );
 
@@ -302,7 +302,7 @@ function AddModuleButton({ availableModules, courseId }: AddModuleButtonProps) {
 	return (
 		<>
 			<Select
-				placeholder="Select activity module"
+				placeholder="Pilih modul aktivitas"
 				data={availableModules.map((module) => ({
 					value: module.id.toString(),
 					label: `${module.title} (${getTypeLabel(module.type)})`,
@@ -317,7 +317,7 @@ function AddModuleButton({ availableModules, courseId }: AddModuleButtonProps) {
 				onClick={handleAddModule}
 				disabled={isCreating || !selectedModuleId}
 			>
-				Add Module
+				Tambah Modul
 			</Button>
 		</>
 	);
@@ -346,7 +346,7 @@ function DeleteModuleButton({ linkId, courseId }: DeleteModuleButtonProps) {
 			variant="light"
 			color="red"
 			size="md"
-			aria-label="Delete link"
+			aria-label="Hapus tautan"
 			onClick={handleDelete}
 			disabled={isDeleting}
 		>
@@ -365,7 +365,7 @@ function ActivityModulesSection({
 		<Paper withBorder shadow="sm" p="xl" radius="md">
 			<Stack gap="lg">
 				<Group justify="space-between">
-					<Title order={2}>Linked Activity Modules</Title>
+					<Title order={2}>Modul Aktivitas Tertaut</Title>
 					{canEdit && (
 						<Group gap="sm">
 							{availableModules.length > 0 ? (
@@ -375,7 +375,7 @@ function ActivityModulesSection({
 								/>
 							) : (
 								<Text size="sm" c="dimmed">
-									No available modules to link
+									Tidak ada modul yang tersedia untuk ditautkan
 								</Text>
 							)}
 						</Group>
@@ -384,17 +384,17 @@ function ActivityModulesSection({
 
 				{existingLinks.length === 0 ? (
 					<Text c="dimmed" ta="center" py="xl">
-						No activity modules linked to this course yet.
+						Belum ada modul aktivitas yang ditautkan ke kursus ini.
 					</Text>
 				) : (
 					<Box style={{ overflowX: "auto" }}>
 						<Table striped highlightOnHover>
 							<Table.Thead>
 								<Table.Tr>
-									<Table.Th>Module Title</Table.Th>
-									<Table.Th>Type</Table.Th>
-									<Table.Th>Created Date</Table.Th>
-									{canEdit && <Table.Th>Actions</Table.Th>}
+									<Table.Th>Judul Modul</Table.Th>
+									<Table.Th>Jenis</Table.Th>
+									<Table.Th>Tanggal Dibuat</Table.Th>
+									{canEdit && <Table.Th>Tindakan</Table.Th>}
 								</Table.Tr>
 							</Table.Thead>
 							<Table.Tbody>
@@ -410,14 +410,14 @@ function ActivityModulesSection({
 											>
 												{typeof link.activityModule === "object"
 													? link.activityModule.title
-													: "Unknown Module"}
+													: "Modul Tidak Diketahui"}
 											</Text>
 										</Table.Td>
 										<Table.Td>
 											<Badge variant="light">
 												{typeof link.activityModule === "object"
 													? getTypeLabel(link.activityModule.type)
-													: "Unknown"}
+													: "Tidak diketahui"}
 											</Badge>
 										</Table.Td>
 										<Table.Td>
@@ -456,7 +456,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
+			title: "Berhasil",
 			message: actionData.message,
 			color: "green",
 		});
@@ -465,7 +465,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData?.status === StatusCode.Unauthorized
 	) {
 		notifications.show({
-			title: "Error",
+			title: "Kesalahan",
 			message: actionData.error,
 			color: "red",
 		});
@@ -478,16 +478,16 @@ export default function CourseModulesPage({
 }: Route.ComponentProps) {
 	const { course, canEdit, availableModules } = loaderData;
 
-	const title = `${course.title} - Modules | Paideia LMS`;
+	const title = `${course.title} - Modul | GezyKBM`;
 
 	return (
 		<Container size="lg" py="xl">
 			<title>{title}</title>
-			<meta name="description" content={`${course.title} modules management`} />
+			<meta name="description" content={`Pengelolaan modul ${course.title}`} />
 			<meta property="og:title" content={title} />
 			<meta
 				property="og:description"
-				content={`${course.title} modules management`}
+				content={`Pengelolaan modul ${course.title}`}
 			/>
 
 			<ActivityModulesSection

@@ -43,15 +43,15 @@ export function UpdateNestedQuizInfoForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Quiz Information</Title>
+				<Title order={5}>Informasi Kuis</Title>
 				<TextInput
 					{...form.getInputProps("title")}
-					label="Quiz Title"
+					label="Judul Kuis"
 					required
 				/>
 				<Textarea
 					{...form.getInputProps("description")}
-					label="Description"
+					label="Deskripsi"
 					minRows={2}
 				/>
 				<Button
@@ -59,7 +59,7 @@ export function UpdateNestedQuizInfoForm({
 					loading={isUpdatingInfo}
 					disabled={!form.isDirty()}
 				>
-					Save Quiz Information
+					Simpan Informasi Kuis
 				</Button>
 			</Stack>
 		</form>

@@ -28,7 +28,7 @@ const stopImpersonationAction = stopImpersonationRpc.createAction(
 		const userSession = context.get(userContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak berwenang" });
 		}
 
 		if (!userSession.isImpersonating) {
@@ -103,7 +103,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData?.status === StatusCode.Unauthorized
 	) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData.error,
 			color: "red",
 		});

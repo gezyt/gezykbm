@@ -92,12 +92,12 @@ const impersonateAction = createImpersonateActionRpc.createAction(
 		if (!params.id) {
 			return badRequest({
 				error:
-					"Target user ID is required because you are impersonating other users",
+					"ID pengguna tujuan diperlukan karena Anda menyamar sebagai pengguna lain",
 			});
 		}
 
 		if (params.id === userProfileContext.currentUser.id) {
-			return badRequest({ error: "You cannot impersonate yourself" });
+			return badRequest({ error: "Anda tidak dapat menyamar sebagai diri sendiri" });
 		}
 
 		// Verify the target user exists and is not an admin
@@ -108,12 +108,12 @@ const impersonateAction = createImpersonateActionRpc.createAction(
 		});
 
 		if (!targetUserResult.ok) {
-			return badRequest({ error: "Target user not found" });
+			return badRequest({ error: "Pengguna tujuan tidak ditemukan" });
 		}
 
 		const targetUser = targetUserResult.value;
 		if (targetUser.role === "admin") {
-			return badRequest({ error: "Cannot impersonate admin users" });
+			return badRequest({ error: "Tidak dapat menyamar sebagai pengguna admin" });
 		}
 
 		// Get redirect URL from data, default to "/"
@@ -147,7 +147,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData?.error,
 			color: "red",
 		});
@@ -160,7 +160,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 export default function ProfilePage({ loaderData }: Route.ComponentProps) {
 	const { user, enrollments, isOwnProfile, canEdit, canImpersonate } =
 		loaderData;
-	const fullName = `${user.firstName} ${user.lastName}`.trim() || "Anonymous";
+	const fullName = `${user.firstName} ${user.lastName}`.trim() || "Anonim";
 	const { submit: impersonate, isLoading } = useImpersonate();
 
 	// Sort enrollments: active first, then by enrolledAt date (newest first)
@@ -176,18 +176,18 @@ export default function ProfilePage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Container size="md" py="xl">
-			<title>{`${fullName} | Profile | Paideia LMS`}</title>
+			<title>{`${fullName} | Profil | GezyKBM`}</title>
 			<meta
 				name="description"
-				content={`View ${isOwnProfile ? "your" : fullName + "'s"} profile information`}
+				content={`Lihat informasi profil ${isOwnProfile ? "Anda" : fullName}`}
 			/>
 			<meta
 				property="og:title"
-				content={`${fullName} | Profile | Paideia LMS`}
+				content={`${fullName} | Profil | GezyKBM`}
 			/>
 			<meta
 				property="og:description"
-				content={`View ${isOwnProfile ? "your" : fullName + "'s"} profile information`}
+				content={`Lihat informasi profil ${isOwnProfile ? "Anda" : fullName}`}
 			/>
 
 			<Stack gap="xl">
@@ -205,7 +205,7 @@ export default function ProfilePage({ loaderData }: Route.ComponentProps) {
 							</Title>
 							{isOwnProfile && (
 								<Text size="sm" c="dimmed" mb="md">
-									Your Profile
+									Profil Anda
 								</Text>
 							)}
 						</div>
@@ -228,7 +228,7 @@ export default function ProfilePage({ loaderData }: Route.ComponentProps) {
 									})}
 									variant="light"
 								>
-									Edit Profile
+									Ubah Profil
 								</Button>
 							)}
 							{canImpersonate && (
@@ -246,7 +246,7 @@ export default function ProfilePage({ loaderData }: Route.ComponentProps) {
 									loading={isLoading}
 									leftSection={<IconUserCheck size={16} />}
 								>
-									Impersonate User
+									Menyamar sebagai Pengguna
 								</Button>
 							)}
 						</Group>
@@ -258,10 +258,10 @@ export default function ProfilePage({ loaderData }: Route.ComponentProps) {
 					<Group justify="space-between" align="center">
 						<div>
 							<Title order={3} mb="xs">
-								Activity Modules
+								Modul Aktivitas
 							</Title>
 							<Text size="sm" c="dimmed">
-								View {isOwnProfile ? "your" : "their"} activity modules
+								Lihat modul aktivitas {isOwnProfile ? "Anda" : "mereka"}
 							</Text>
 						</div>
 						<Button
@@ -269,7 +269,7 @@ export default function ProfilePage({ loaderData }: Route.ComponentProps) {
 							to={isOwnProfile ? "/user/modules" : `/user/modules/${user.id}`}
 							variant="light"
 						>
-							View Modules
+							Lihat Modul
 						</Button>
 					</Group>
 				</Paper>
@@ -279,10 +279,10 @@ export default function ProfilePage({ loaderData }: Route.ComponentProps) {
 					<Stack gap="md">
 						<div>
 							<Title order={3} mb="xs">
-								Courses
+								Kursus
 							</Title>
 							<Text size="sm" c="dimmed">
-								{isOwnProfile ? "Your" : "Their"} course enrollments
+								Pendaftaran kursus {isOwnProfile ? "Anda" : "mereka"}
 							</Text>
 						</div>
 						{sortedEnrollments.length > 0 ? (
@@ -326,20 +326,20 @@ export default function ProfilePage({ loaderData }: Route.ComponentProps) {
 													}
 												>
 													{enrollment.status === "active"
-														? "Active"
+														? "Aktif"
 														: enrollment.status === "completed"
-															? "Completed"
+															? "Selesai"
 															: enrollment.status === "dropped"
-																? "Dropped"
-																: "Inactive"}
+																? "Keluar"
+																: "Tidak Aktif"}
 												</Badge>
 												{enrollment.role !== "student" && (
 													<Badge size="sm" variant="outline" color="grape">
 														{enrollment.role === "teacher"
-															? "Teacher"
+															? "Guru"
 															: enrollment.role === "ta"
-																? "TA"
-																: "Manager"}
+																? "Asisten Guru"
+																: "Pengelola"}
 													</Badge>
 												)}
 											</Group>
@@ -349,7 +349,7 @@ export default function ProfilePage({ loaderData }: Route.ComponentProps) {
 							</Stack>
 						) : (
 							<Text size="sm" c="dimmed">
-								No course enrollments
+								Tidak ada pendaftaran kursus
 							</Text>
 						)}
 					</Stack>
@@ -360,10 +360,10 @@ export default function ProfilePage({ loaderData }: Route.ComponentProps) {
 					<Group justify="space-between" align="center">
 						<div>
 							<Title order={3} mb="xs">
-								Notes
+								Catatan
 							</Title>
 							<Text size="sm" c="dimmed">
-								View {isOwnProfile ? "your" : "their"} notes and activity
+								Lihat catatan dan aktivitas {isOwnProfile ? "Anda" : "mereka"}
 							</Text>
 						</div>
 						<Button
@@ -371,7 +371,7 @@ export default function ProfilePage({ loaderData }: Route.ComponentProps) {
 							to={isOwnProfile ? "/user/notes" : `/user/notes/${user.id}`}
 							variant="light"
 						>
-							View Notes
+							Lihat Catatan
 						</Button>
 					</Group>
 				</Paper>

@@ -28,7 +28,7 @@ export function QuizSubmissionHistory({
 	return (
 		<Stack gap="md">
 			<Text size="lg" fw={600}>
-				Submission History
+				Riwayat Pengumpulan
 			</Text>
 			{/* sort by submittedAt descending */}
 			{sortedSubmissions

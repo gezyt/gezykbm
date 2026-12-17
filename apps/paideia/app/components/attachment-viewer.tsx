@@ -115,7 +115,7 @@ function TextPreview({ fileUrl }: { fileUrl: string; filename: string }) {
 	useEffect(() => {
 		fetch(fileUrl)
 			.then((response) => {
-				if (!response.ok) throw new Error("Failed to fetch file");
+				if (!response.ok) throw new Error("Gagal mengambil berkas");
 				return response.text();
 			})
 			.then((text) => {
@@ -123,7 +123,7 @@ function TextPreview({ fileUrl }: { fileUrl: string; filename: string }) {
 				setLoading(false);
 			})
 			.catch((err: unknown) => {
-				const message = err instanceof Error ? err.message : "Unknown error";
+				const message = err instanceof Error ? err.message : "Kesalahan tidak diketahui";
 				setError(message);
 				setLoading(false);
 			});
@@ -134,7 +134,7 @@ function TextPreview({ fileUrl }: { fileUrl: string; filename: string }) {
 			<Box p="md" style={{ textAlign: "center" }}>
 				<Loader size="sm" />
 				<Text size="sm" c="dimmed" mt="xs">
-					Loading file content...
+					Memuat isi berkas...
 				</Text>
 			</Box>
 		);
@@ -146,7 +146,7 @@ function TextPreview({ fileUrl }: { fileUrl: string; filename: string }) {
 				<Group gap="xs">
 					<IconAlertCircle size={16} color="var(--mantine-color-red-6)" />
 					<Text size="sm" c="red">
-						Failed to load file: {error}
+						Gagal memuat berkas: {error}
 					</Text>
 				</Group>
 			</Box>
@@ -206,7 +206,7 @@ export function AttachmentViewer({
 		params: { mediaId: id.toString() },
 		searchParams: {},
 	});
-	const displayName = filename || `File ${id}`;
+	const displayName = filename || `Berkas ${id}`;
 	const fileType = getFileType(filename, mimeType);
 	const isLargeFile = filesize && filesize > MAX_PREVIEW_SIZE;
 	const isLargeTextFile = filesize && filesize > MAX_TEXT_PREVIEW_SIZE;
@@ -223,7 +223,7 @@ export function AttachmentViewer({
 				/>
 				{isLargeFile && (
 					<Text size="xs" c="orange">
-						File is too large for preview. Click to download.
+						Berkas terlalu besar untuk pratinjau. Klik untuk mengunduh.
 					</Text>
 				)}
 				{description && (

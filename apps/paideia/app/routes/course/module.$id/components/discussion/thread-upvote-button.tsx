@@ -41,7 +41,7 @@ export function ThreadUpvoteDownVoteButton({
 
 	return (
 		<Stack gap="xs" align="center" style={{ minWidth: 50 }}>
-			<Tooltip label={thread.isUpvoted ? "Remove upvote" : "Upvote"}>
+			<Tooltip label={thread.isUpvoted ? "Hapus upvote" : "Beri upvote"}>
 				<ActionIcon
 					variant={thread.isUpvoted ? "filled" : "subtle"}
 					color={thread.isUpvoted ? "blue" : "gray"}

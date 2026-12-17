@@ -83,9 +83,9 @@ function EnrollUserButton({
 		},
 		validate: {
 			selectedUsers: (value) =>
-				value.length === 0 ? "At least one user must be selected" : null,
-			role: (value) => (!value ? "Role is required" : null),
-			status: (value) => (!value ? "Status is required" : null),
+				value.length === 0 ? "Minimal satu pengguna harus dipilih" : null,
+			role: (value) => (!value ? "Peran wajib diisi" : null),
+			status: (value) => (!value ? "Status wajib diisi" : null),
 		},
 	});
 
@@ -113,12 +113,12 @@ function EnrollUserButton({
 				onClick={open}
 				disabled={disabled || isEnrolling}
 			>
-				Enrol User
+				Daftarkan Pengguna
 			</Button>
 			<Modal
 				opened={opened}
 				onClose={close}
-				title="Enrol Users"
+				title="Daftarkan Pengguna"
 				centered
 				size="md"
 			>
@@ -129,18 +129,18 @@ function EnrollUserButton({
 							onChange={(users) => {
 								form.setFieldValue("selectedUsers", users);
 							}}
-							placeholder="Search and select users to enroll..."
+							placeholder="Cari dan pilih pengguna untuk didaftarkan..."
 							excludeUserIds={enrolledUserIds}
 							disabled={isEnrolling}
 						/>
 						<Select
-							label="Role"
-							placeholder="Select role"
+							label="Peran"
+							placeholder="Pilih peran"
 							data={[
-								{ value: "student", label: "Student" },
-								{ value: "teacher", label: "Teacher" },
-								{ value: "ta", label: "Teaching Assistant" },
-								{ value: "manager", label: "Manager" },
+								{ value: "student", label: "Siswa" },
+								{ value: "teacher", label: "Guru" },
+								{ value: "ta", label: "Asisten Guru" },
+								{ value: "manager", label: "Manajer" },
 							]}
 							key={form.key("role")}
 							{...form.getInputProps("role")}
@@ -148,20 +148,20 @@ function EnrollUserButton({
 						/>
 						<Select
 							label="Status"
-							placeholder="Select status"
+							placeholder="Pilih status"
 							data={[
-								{ value: "active", label: "Active" },
-								{ value: "inactive", label: "Inactive" },
-								{ value: "completed", label: "Completed" },
-								{ value: "dropped", label: "Dropped" },
+								{ value: "active", label: "Aktif" },
+								{ value: "inactive", label: "Tidak Aktif" },
+								{ value: "completed", label: "Selesai" },
+								{ value: "dropped", label: "Berhenti" },
 							]}
 							key={form.key("status")}
 							{...form.getInputProps("status")}
 							disabled={isEnrolling}
 						/>
 						<MultiSelect
-							label="Groups"
-							placeholder="Select groups (optional)"
+							label="Kelompok"
+							placeholder="Pilih kelompok (opsional)"
 							data={availableGroups}
 							key={form.key("groups")}
 							{...form.getInputProps("groups")}
@@ -171,11 +171,11 @@ function EnrollUserButton({
 						/>
 						<Group justify="flex-end" gap="sm">
 							<Button variant="default" onClick={close}>
-								Cancel
+								Batal
 							</Button>
 							<Button type="submit" loading={isEnrolling}>
-								Enrol {form.getValues().selectedUsers.length} User
-								{form.getValues().selectedUsers.length !== 1 ? "s" : ""}
+								Daftarkan {form.getValues().selectedUsers.length} Pengguna
+								{""}
 							</Button>
 						</Group>
 					</Stack>
@@ -204,9 +204,9 @@ function BatchEmailButton({
 		},
 		validate: {
 			subject: (value) =>
-				value.trim().length === 0 ? "Subject is required" : null,
+				value.trim().length === 0 ? "Subjek wajib diisi" : null,
 			message: (value) =>
-				value.trim().length === 0 ? "Message is required" : null,
+				value.trim().length === 0 ? "Pesan wajib diisi" : null,
 		},
 	});
 
@@ -225,8 +225,8 @@ function BatchEmailButton({
 		console.log("Message:", values.message);
 
 		notifications.show({
-			title: "NOT IMPLEMENTED",
-			message: `This feature is not implemented yet.`,
+			title: "BELUM DIIMPLEMENTASIKAN",
+			message: `Fitur ini belum diimplementasikan.`,
 			color: "red",
 		});
 
@@ -247,19 +247,19 @@ function BatchEmailButton({
 				onClick={() => setOpened(true)}
 				size="sm"
 			>
-				Email Selected
+				Email yang Dipilih
 			</Button>
 			<Modal
 				opened={opened}
 				onClose={() => setOpened(false)}
-				title="Send Email"
+				title="Kirim Email"
 				size="lg"
 			>
 				<form onSubmit={handleSubmit}>
 					<Stack gap="md">
 						<Box>
 							<Text size="sm" fw={500} mb="xs">
-								Recipients ({recipients.length})
+								Penerima ({recipients.length})
 							</Text>
 							<Paper withBorder p="sm" bg="gray.0">
 								<Group gap="xs">
@@ -272,16 +272,16 @@ function BatchEmailButton({
 							</Paper>
 						</Box>
 
-						<Input.Wrapper label="Subject" required>
+						<Input.Wrapper label="Subjek" required>
 							<Input
-								placeholder="Enter email subject..."
+								placeholder="Masukkan subjek email..."
 								{...form.getInputProps("subject")}
 							/>
 						</Input.Wrapper>
 
 						<Textarea
-							label="Message"
-							placeholder="Enter your message..."
+							label="Pesan"
+							placeholder="Masukkan pesan Anda..."
 							minRows={6}
 							required
 							{...form.getInputProps("message")}
@@ -289,10 +289,10 @@ function BatchEmailButton({
 
 						<Group justify="flex-end" gap="xs">
 							<Button variant="default" onClick={() => setOpened(false)}>
-								Cancel
+								Batal
 							</Button>
 							<Button type="submit" leftSection={<IconSend size={16} />}>
-								Send Email
+								Kirim Email
 							</Button>
 						</Group>
 					</Stack>
@@ -341,13 +341,13 @@ export function EnrollmentsSection({
 	// CSV export functionality
 	const handleBatchExport = () => {
 		const headers = [
-			"Name",
+			"Nama",
 			"Email",
-			"Role",
+			"Peran",
 			"Status",
-			"Groups",
-			"User ID",
-			"Enrollment ID",
+			"Kelompok",
+			"ID Pengguna",
+			"ID Pendaftaran",
 		];
 
 		const rows = selectedEnrollments.map((enrollment) => [
@@ -391,8 +391,8 @@ export function EnrollmentsSection({
 		document.body.removeChild(link);
 
 		notifications.show({
-			title: "Export Successful",
-			message: `Exported ${selectedEnrollments.length} enrollment${selectedEnrollments.length === 1 ? "" : "s"} to CSV`,
+			title: "Ekspor Berhasil",
+			message: `Mengekspor ${selectedEnrollments.length} pendaftaran ke CSV`,
 			color: "green",
 		});
 
@@ -414,8 +414,8 @@ export function EnrollmentsSection({
 		clipboard.copy(emails);
 
 		notifications.show({
-			title: "Copied to Clipboard",
-			message: `Copied ${selectedEnrollments.length} email address${selectedEnrollments.length === 1 ? "" : "es"}`,
+			title: "Disalin ke Papan Klip",
+			message: `Menyalin ${selectedEnrollments.length} alamat email`,
 			color: "green",
 		});
 	};
@@ -425,10 +425,10 @@ export function EnrollmentsSection({
 			<Stack gap="lg">
 				<Group justify="space-between">
 					<Group gap="md">
-						<Title order={2}>Enrollments</Title>
+						<Title order={2}>Pendaftaran</Title>
 						{selectedRows.length > 0 && (
 							<Badge size="lg" variant="filled">
-								{selectedRows.length} selected
+								{selectedRows.length} dipilih
 							</Badge>
 						)}
 					</Group>
@@ -452,7 +452,7 @@ export function EnrollmentsSection({
 									onClick={handleCopyEmails}
 									size="sm"
 								>
-									{clipboard.copied ? "Copied!" : "Copy Emails"}
+									{clipboard.copied ? "Disalin!" : "Salin Email"}
 								</Button>
 								<Button
 									variant="light"
@@ -460,7 +460,7 @@ export function EnrollmentsSection({
 									onClick={handleBatchExport}
 									size="sm"
 								>
-									Export CSV
+									Ekspor CSV
 								</Button>
 								<Menu position="bottom-end">
 									<Menu.Target>
@@ -474,7 +474,7 @@ export function EnrollmentsSection({
 											leftSection={<IconTrash size={16} />}
 											onClick={handleBatchDelete}
 										>
-											Delete Selected
+											Hapus yang Dipilih
 										</Menu.Item>
 									</Menu.Dropdown>
 								</Menu>
@@ -492,7 +492,7 @@ export function EnrollmentsSection({
 
 				{enrollments.length === 0 ? (
 					<Text c="dimmed" ta="center" py="xl">
-						No users enrolled in this course yet.
+						Belum ada pengguna yang terdaftar di kursus ini.
 					</Text>
 				) : (
 					<Box style={{ overflowX: "auto" }}>
@@ -501,24 +501,24 @@ export function EnrollmentsSection({
 								<Table.Tr>
 									<Table.Th style={{ width: 40 }}>
 										<Checkbox
-											aria-label="Select all rows"
+											aria-label="Pilih semua baris"
 											checked={allSelected}
 											indeterminate={someSelected}
 											onChange={handleSelectAll}
 										/>
 									</Table.Th>
-									<Table.Th>Name</Table.Th>
+									<Table.Th>Nama</Table.Th>
 									<Table.Th>Email</Table.Th>
-									<Table.Th>Role</Table.Th>
+									<Table.Th>Peran</Table.Th>
 									<Table.Th>Status</Table.Th>
-									<Table.Th>Groups</Table.Th>
-									<Table.Th>Last Access</Table.Th>
-									{currentUserRole === "admin" && <Table.Th>Actions</Table.Th>}
+									<Table.Th>Kelompok</Table.Th>
+									<Table.Th>Akses Terakhir</Table.Th>
+									{currentUserRole === "admin" && <Table.Th>Tindakan</Table.Th>}
 								</Table.Tr>
 							</Table.Thead>
 							<Table.Tbody>
 								{enrollments.map((enrollment) => {
-									const email = enrollment.user.email || "Unknown";
+									const email = enrollment.user.email || "Tidak diketahui";
 									const fullName =
 										enrollment.user.firstName + " " + enrollment.user.lastName;
 									const isSelected = selectedRows.includes(enrollment.id);
@@ -534,7 +534,7 @@ export function EnrollmentsSection({
 										>
 											<Table.Td>
 												<Checkbox
-													aria-label="Select row"
+													aria-label="Pilih baris"
 													checked={isSelected}
 													onChange={(event) =>
 														handleSelectRow(
@@ -603,13 +603,13 @@ export function EnrollmentsSection({
 													</Group>
 												) : (
 													<Text size="sm" c="dimmed">
-														No groups
+														Tidak ada kelompok
 													</Text>
 												)}
 											</Table.Td>
 											<Table.Td>
 												<Text size="sm" c="dimmed">
-													Never
+													Tidak pernah
 												</Text>
 											</Table.Td>
 											{currentUserRole === "admin" && (

@@ -34,22 +34,22 @@ export const loader = createRouteLoader({})(async ({ context, params }) => {
 	const courseModuleContext = context.get(courseModuleContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak Diizinkan");
 	}
 
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	if (!courseModuleContext) {
-		throw new ForbiddenResponse("Module not found or access denied");
+		throw new ForbiddenResponse("Modul tidak ditemukan atau akses ditolak");
 	}
 
 	// Check if user can see submissions
 	const canSee = courseModuleContext.permissions.canSeeSubmissions.allowed;
 	if (!canSee) {
 		throw new ForbiddenResponse(
-			"You don't have permission to view submissions",
+			"Anda tidak memiliki izin untuk melihat pengumpulan",
 		);
 	}
 	const canDelete = courseModuleContext.permissions.canDelete.allowed;
@@ -120,7 +120,7 @@ export const loader = createRouteLoader({})(async ({ context, params }) => {
 
 		// Verify the submission belongs to this module
 		if (submission.courseModuleLink !== courseModuleContext.id) {
-			throw new ForbiddenResponse("Submission does not belong to this module");
+			throw new ForbiddenResponse("Pengumpulan ini bukan milik modul ini");
 		}
 
 		const gradingGrade = isNotNil(submission.grade)
@@ -159,7 +159,7 @@ export const loader = createRouteLoader({})(async ({ context, params }) => {
 
 		if (!gradingSubmission) {
 			throw badRequest({
-				error: `Discussion submission with id '${submissionId}' not found`,
+				error: `Pengumpulan diskusi dengan id '${submissionId}' tidak ditemukan`,
 			});
 		}
 		const submissionWithGrade =
@@ -180,7 +180,7 @@ export const loader = createRouteLoader({})(async ({ context, params }) => {
 			courseModuleContext.settings &&
 			courseModuleContext.settings.type !== "discussion"
 		)
-			throw new BadRequestResponse("Module is not a discussion");
+			throw new BadRequestResponse("Modul ini bukan diskusi");
 
 		// Wrap settings back to match what grading views expect
 		const moduleSettings = isNotNil(courseModuleContext.settings)
@@ -204,7 +204,7 @@ export const loader = createRouteLoader({})(async ({ context, params }) => {
 		};
 	}
 
-	throw new BadRequestResponse("Unsupported module type");
+	throw new BadRequestResponse("Tipe modul tidak didukung");
 });
 
 export const ErrorBoundary = ({ error }: Route.ErrorBoundaryProps) => {

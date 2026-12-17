@@ -13,7 +13,7 @@ export const loader = createRouteLoader()(async ({ context, request }) => {
 	const requestInfo = context.get(globalContextKey).requestInfo;
 	const userSession = context.get(userContextKey);
 	if (!userSession?.isAuthenticated) {
-		throw new UnauthorizedResponse("Unauthorized");
+		throw new UnauthorizedResponse("Tidak diizinkan");
 	}
 
 	// Remove both the login cookie and impersonation cookie

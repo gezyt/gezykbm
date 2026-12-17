@@ -53,10 +53,10 @@ export function ChoiceOptionsForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Answer Options (Multiple Selection)</Title>
+				<Title order={5}>Pilihan Jawaban (Pilihan Ganda)</Title>
 				<Group justify="space-between">
 					<Text size="sm" fw={500}>
-						Options
+						Pilihan
 					</Text>
 					<Button
 						size="compact-sm"
@@ -71,7 +71,7 @@ export function ChoiceOptionsForm({
 							});
 						}}
 					>
-						Add Option
+						Tambah Pilihan
 					</Button>
 				</Group>
 
@@ -79,12 +79,12 @@ export function ChoiceOptionsForm({
 					<Group key={key} gap="xs" wrap="nowrap">
 						<TextInput
 							{...form.getInputProps(`options.${key}`)}
-							placeholder={`Option ${key.toUpperCase()}`}
+							placeholder={`Pilihan ${key.toUpperCase()}`}
 							style={{ flex: 1 }}
 							size="sm"
 						/>
 						<Checkbox
-							label="Correct"
+							label="Benar"
 							checked={form.values.correctAnswers.includes(key)}
 							onChange={(e) => {
 								const current = form.values.correctAnswers;
@@ -119,7 +119,7 @@ export function ChoiceOptionsForm({
 				))}
 
 				<Button type="submit" loading={isLoading}>
-					Save Options
+					Simpan Pilihan
 				</Button>
 			</Stack>
 		</form>

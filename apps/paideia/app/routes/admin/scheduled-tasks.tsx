@@ -36,14 +36,16 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		userSession.effectiveUser || userSession.authenticatedUser;
 
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can view scheduled tasks");
+		throw new ForbiddenResponse(
+			"Hanya admin yang dapat melihat tugas terjadwal",
+		);
 	}
 
 	const scheduledTasksResult = await tryGetScheduledTasks(payload);
 
 	if (!scheduledTasksResult.ok) {
 		throw new InternalServerErrorResponse(
-			`Failed to get scheduled tasks: ${scheduledTasksResult.error.message}`,
+			`Gagal mengambil tugas terjadwal: ${scheduledTasksResult.error.message}`,
 		);
 	}
 
@@ -58,32 +60,32 @@ function getStatusBadge(status: string) {
 	switch (status) {
 		case "pending":
 			return (
-				<Tooltip label="Task is waiting for its scheduled execution time">
-					<Badge color="blue">Pending</Badge>
+				<Tooltip label="Tugas menunggu waktu eksekusi terjadwalnya">
+					<Badge color="blue">Menunggu</Badge>
 				</Tooltip>
 			);
 		case "processing":
 			return (
-				<Tooltip label="Task is currently being executed">
-					<Badge color="yellow">Processing</Badge>
+				<Tooltip label="Tugas sedang dieksekusi">
+					<Badge color="yellow">Diproses</Badge>
 				</Tooltip>
 			);
 		case "completed":
 			return (
-				<Tooltip label="Task has been successfully completed">
-					<Badge color="green">Completed</Badge>
+				<Tooltip label="Tugas telah berhasil diselesaikan">
+					<Badge color="green">Selesai</Badge>
 				</Tooltip>
 			);
 		case "failed":
 			return (
-				<Tooltip label="Task failed during execution. Check error details for more information">
-					<Badge color="red">Failed</Badge>
+				<Tooltip label="Tugas gagal selama eksekusi. Periksa detail kesalahan untuk informasi lebih lanjut">
+					<Badge color="red">Gagal</Badge>
 				</Tooltip>
 			);
 		case "expired":
 			return (
-				<Tooltip label="Task's scheduled time has passed but it hasn't been executed yet. It may be waiting to be picked up by the job processor">
-					<Badge color="orange">Expired</Badge>
+				<Tooltip label="Waktu terjadwal tugas telah lewat tetapi tugas belum dieksekusi. Tugas mungkin menunggu diambil oleh pemroses pekerjaan">
+					<Badge color="orange">Kedaluwarsa</Badge>
 				</Tooltip>
 			);
 		default:
@@ -94,14 +96,14 @@ function getStatusBadge(status: string) {
 import { formatDateTimeForDisplay } from "app/utils/date-utils";
 
 function getTaskName(taskSlug: string | null): string {
-	if (!taskSlug) return "Unknown";
+	if (!taskSlug) return "Tidak diketahui";
 	if (taskSlug === "autoSubmitQuiz") {
-		return "Auto Submit Quiz";
+		return "Kirim Kuis Otomatis";
 	}
 	if (taskSlug === "sandboxReset") {
-		return "Sandbox Reset";
+		return "Atur Ulang Sandbox";
 	}
-	return `Task: ${taskSlug}`;
+	return `Tugas: ${taskSlug}`;
 }
 
 export default function ScheduledTasksPage({
@@ -159,25 +161,25 @@ export default function ScheduledTasksPage({
 
 	return (
 		<Container size="xl" py="xl">
-			<title>Scheduled Tasks | Site Administration | Paideia LMS</title>
+			<title>Tugas Terjadwal | Administrasi Situs | GezyKBM</title>
 			<meta
 				name="description"
-				content="View and manage scheduled tasks and jobs"
+				content="Lihat dan kelola tugas serta pekerjaan terjadwal"
 			/>
 			<meta
 				property="og:title"
-				content="Scheduled Tasks | Site Administration | Paideia LMS"
+				content="Tugas Terjadwal | Administrasi Situs | GezyKBM"
 			/>
 			<meta
 				property="og:description"
-				content="View and manage scheduled tasks and jobs"
+				content="Lihat dan kelola tugas serta pekerjaan terjadwal"
 			/>
 
 			<Stack gap="lg">
 				<div>
-					<Title order={1}>Scheduled Tasks</Title>
+					<Title order={1}>Tugas Terjadwal</Title>
 					<Text c="dimmed" size="sm" mt="xs">
-						One-time jobs scheduled for specific execution times
+						Pekerjaan satu kali yang dijadwalkan untuk waktu eksekusi tertentu
 					</Text>
 				</div>
 
@@ -185,32 +187,32 @@ export default function ScheduledTasksPage({
 				<Paper p="md" withBorder>
 					<Stack gap="sm">
 						<Title order={3} size="h4">
-							Statistics
+							Statistik
 						</Title>
 						<Box style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-							<Tooltip label="Tasks waiting for their scheduled execution time">
+							<Tooltip label="Tugas yang menunggu waktu eksekusi terjadwalnya">
 								<Badge color="blue" size="lg">
-									Pending: {totalPending}
+									Menunggu: {totalPending}
 								</Badge>
 							</Tooltip>
-							<Tooltip label="Tasks currently being executed">
+							<Tooltip label="Tugas yang sedang dieksekusi">
 								<Badge color="yellow" size="lg">
-									Processing: {totalProcessing}
+									Diproses: {totalProcessing}
 								</Badge>
 							</Tooltip>
-							<Tooltip label="Tasks that have been successfully completed">
+							<Tooltip label="Tugas yang telah berhasil diselesaikan">
 								<Badge color="green" size="lg">
-									Completed: {totalCompleted}
+									Selesai: {totalCompleted}
 								</Badge>
 							</Tooltip>
-							<Tooltip label="Tasks that failed during execution">
+							<Tooltip label="Tugas yang gagal selama eksekusi">
 								<Badge color="red" size="lg">
-									Failed: {totalFailed}
+									Gagal: {totalFailed}
 								</Badge>
 							</Tooltip>
-							<Tooltip label="Tasks whose scheduled time has passed but haven't been executed yet">
+							<Tooltip label="Tugas yang waktu terjadwalnya telah lewat tetapi belum dieksekusi">
 								<Badge color="orange" size="lg">
-									Expired: {totalExpired}
+									Kedaluwarsa: {totalExpired}
 								</Badge>
 							</Tooltip>
 						</Box>
@@ -223,20 +225,20 @@ export default function ScheduledTasksPage({
 						<Table>
 							<Table.Thead>
 								<Table.Tr>
-									<Table.Th>Task Name</Table.Th>
-									<Table.Th>Task Slug</Table.Th>
-									<Table.Th>Queue</Table.Th>
-									<Table.Th>Scheduled For</Table.Th>
+									<Table.Th>Nama Tugas</Table.Th>
+									<Table.Th>Slug Tugas</Table.Th>
+									<Table.Th>Antrean</Table.Th>
+									<Table.Th>Dijadwalkan Untuk</Table.Th>
 									<Table.Th>Status</Table.Th>
-									<Table.Th>Created At</Table.Th>
-									<Table.Th>Completed At</Table.Th>
+									<Table.Th>Dibuat Pada</Table.Th>
+									<Table.Th>Selesai Pada</Table.Th>
 								</Table.Tr>
 							</Table.Thead>
 							<Table.Tbody>{rows}</Table.Tbody>
 						</Table>
 					) : (
 						<Box p="md" style={{ textAlign: "center" }}>
-							<Text c="dimmed">No scheduled tasks found</Text>
+							<Text c="dimmed">Tidak ada tugas terjadwal yang ditemukan</Text>
 						</Box>
 					)}
 				</Paper>

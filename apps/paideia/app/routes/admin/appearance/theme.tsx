@@ -64,7 +64,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 	const currentUser =
 		userSession.effectiveUser ?? userSession.authenticatedUser;
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can access this area");
+		throw new ForbiddenResponse("Hanya admin yang dapat mengakses area ini");
 	}
 
 	const settings = await tryGetAppearanceSettings({
@@ -73,7 +73,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		overrideAccess: true,
 		req: payloadRequest,
 	}).getOrElse(() => {
-		throw new ForbiddenResponse("Failed to get appearance settings");
+		throw new ForbiddenResponse("Gagal mengambil pengaturan tampilan");
 	});
 
 	return { settings };
@@ -117,7 +117,7 @@ const updateThemeAction = updateThemeRpc.createAction(
 		if (currentUser.role !== "admin") {
 			return forbidden({
 				success: false,
-				error: "Only admins can access this area",
+				error: "Hanya admin yang dapat mengakses area ini",
 			});
 		}
 
@@ -163,8 +163,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Theme settings updated",
-			message: "Your changes have been saved.",
+			title: "Pengaturan tema diperbarui",
+			message: "Perubahan Anda telah disimpan.",
 			color: "green",
 		});
 	} else if (
@@ -173,8 +173,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData?.status === StatusCode.Forbidden
 	) {
 		notifications.show({
-			title: "Failed to update",
-			message: actionData?.error || "Failed to update theme settings",
+			title: "Gagal memperbarui",
+			message: actionData?.error || "Gagal memperbarui pengaturan tema",
 			color: "red",
 		});
 	}
@@ -202,20 +202,20 @@ export default function AdminTheme({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Stack gap="md" my="lg">
-			<title>Theme Settings | Admin | Paideia LMS</title>
+			<title>Pengaturan Tema | Admin | GezyKBM</title>
 			<meta
 				name="description"
-				content="Configure theme settings including primary color and border radius."
+				content="Atur pengaturan tema termasuk warna utama dan radius sudut."
 			/>
 			<meta
 				property="og:title"
-				content="Theme Settings | Admin | Paideia LMS"
+				content="Pengaturan Tema | Admin | GezyKBM"
 			/>
 			<meta
 				property="og:description"
-				content="Configure theme settings including primary color and border radius."
+				content="Atur pengaturan tema termasuk warna utama dan radius sudut."
 			/>
-			<Title order={2}>Theme Settings</Title>
+			<Title order={2}>Pengaturan Tema</Title>
 
 			<form
 				onSubmit={form.onSubmit(async (values) => {
@@ -231,11 +231,11 @@ export default function AdminTheme({ loaderData }: Route.ComponentProps) {
 					{/* Theme Color Selection */}
 					<div>
 						<Text size="sm" fw={500} mb="xs">
-							Primary Color
+							Warna Utama
 						</Text>
 						<Text c="dimmed" size="sm" mb="sm">
-							Select the primary color theme for the application. This affects
-							buttons, links, and other interactive elements.
+							Pilih tema warna utama untuk aplikasi. Ini memengaruhi tombol,
+							tautan, dan elemen interaktif lainnya.
 						</Text>
 						<Group gap="xs">
 							{validColors.map((colorValue) => {
@@ -263,21 +263,21 @@ export default function AdminTheme({ loaderData }: Route.ComponentProps) {
 					{/* Border Radius Selection */}
 					<div>
 						<Text size="sm" fw={500} mb="xs">
-							Border Radius
+							Radius Sudut
 						</Text>
 						<Text c="dimmed" size="sm" mb="sm">
-							Select the default border radius for components. This affects
-							buttons, cards, inputs, and other elements.
+							Pilih radius sudut bawaan untuk komponen. Ini memengaruhi tombol,
+							kartu, masukan, dan elemen lainnya.
 						</Text>
 						<Select
 							{...form.getInputProps("radius")}
 							key={form.key("radius")}
 							data={[
-								{ value: "xs", label: "Extra Small" },
-								{ value: "sm", label: "Small" },
-								{ value: "md", label: "Medium" },
-								{ value: "lg", label: "Large" },
-								{ value: "xl", label: "Extra Large" },
+								{ value: "xs", label: "Sangat Kecil" },
+								{ value: "sm", label: "Kecil" },
+								{ value: "md", label: "Sedang" },
+								{ value: "lg", label: "Besar" },
+								{ value: "xl", label: "Sangat Besar" },
 							]}
 							style={{ maxWidth: 300 }}
 						/>
@@ -285,7 +285,7 @@ export default function AdminTheme({ loaderData }: Route.ComponentProps) {
 
 					<Group justify="flex-start" mt="sm">
 						<Button type="submit" loading={isLoading} disabled={isLoading}>
-							Save changes
+							Simpan perubahan
 						</Button>
 					</Group>
 				</Stack>

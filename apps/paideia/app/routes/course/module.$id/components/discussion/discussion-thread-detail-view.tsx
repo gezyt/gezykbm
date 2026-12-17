@@ -68,7 +68,7 @@ export function DiscussionThreadDetailView({
 						<IconArrowBack size={20} />
 					</ActionIcon>
 					<Text size="sm" c="dimmed">
-						Back to threads
+						Kembali ke daftar utas
 					</Text>
 				</Group>
 
@@ -76,7 +76,7 @@ export function DiscussionThreadDetailView({
 				<Stack gap="md">
 					{thread.isPinned && (
 						<Badge size="lg" color="yellow" leftSection={<IconPin size={14} />}>
-							Pinned Thread
+							Utas Disematkan
 						</Badge>
 					)}
 					<Title order={2}>{thread.title}</Title>
@@ -127,7 +127,7 @@ export function DiscussionThreadDetailView({
 							leftSection={<IconMessage size={16} />}
 							onClick={() => setQueryParams({ replyTo: "thread" })}
 						>
-							Reply
+							Balas
 						</Button>
 					</Group>
 				</Stack>
@@ -146,7 +146,8 @@ export function DiscussionThreadDetailView({
 				{/* Replies */}
 				<Stack>
 					<Title order={4}>
-						{thread.replyCount} {thread.replyCount === 1 ? "Reply" : "Replies"}
+						{thread.replyCount}{" "}
+						{thread.replyCount === 1 ? "Balasan" : "Balasan"}
 					</Title>
 					{replies.map((reply) => (
 						<ReplyCardWithUpvote

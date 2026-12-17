@@ -117,7 +117,7 @@ export const loader = createRouteLoader({
 	const currentUser =
 		userSession.effectiveUser || userSession.authenticatedUser;
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can manage categories");
+		throw new ForbiddenResponse("Hanya admin yang dapat mengelola kategori");
 	}
 
 	const treeResult = await tryGetCategoryTree({
@@ -125,7 +125,7 @@ export const loader = createRouteLoader({
 		overrideAccess: true,
 		req: payloadRequest,
 	}).getOrElse(() => {
-		throw new ForbiddenResponse("Failed to get categories");
+		throw new ForbiddenResponse("Gagal mengambil kategori");
 	});
 
 	const flat = flattenCategories(treeResult);
@@ -216,7 +216,7 @@ const checkAuthorization = (context: Route.ActionArgs["context"]) => {
 	const currentUser =
 		userSession.effectiveUser || userSession.authenticatedUser;
 	if (currentUser.role !== "admin") {
-		return badRequest({ error: "Only admins can manage categories" });
+		return badRequest({ error: "Hanya admin yang dapat mengelola kategori" });
 	}
 
 	return null;
@@ -231,7 +231,7 @@ const editCategoryAction = editCategoryRpc.createAction(
 
 		const categoryId = formData.categoryId;
 		if (!Number.isFinite(categoryId)) {
-			return badRequest({ error: "Invalid categoryId" });
+			return badRequest({ error: "ID kategori tidak valid" });
 		}
 
 		const parentValue = formData.parent === null ? undefined : formData.parent;
@@ -263,7 +263,7 @@ const deleteCategoryAction = deleteCategoryRpc.createAction(
 
 		const categoryId = formData.categoryId;
 		if (!Number.isFinite(categoryId)) {
-			return badRequest({ error: "Invalid categoryId" });
+			return badRequest({ error: "ID kategori tidak valid" });
 		}
 
 		// Wrap multi-mutation ops in a transaction
@@ -299,7 +299,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
+			title: "Kesalahan",
 			message: actionData.error,
 			color: "red",
 		});
@@ -307,8 +307,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
-			message: "Category updated",
+			title: "Berhasil",
+			message: "Kategori diperbarui",
 			color: "green",
 		});
 	}
@@ -338,8 +338,8 @@ export default function AdminCategoriesPage({
 		onDrop: async (items, target) => {
 			if (items.length !== 1) {
 				notifications.show({
-					title: "Unsupported",
-					message: "Only single item move is supported",
+					title: "Tidak didukung",
+					message: "Hanya pemindahan satu item yang didukung",
 					color: "red",
 				});
 				return;
@@ -349,8 +349,8 @@ export default function AdminCategoriesPage({
 
 			if (targetId === "root") {
 				notifications.show({
-					title: "Not supported",
-					message: "Moving to root is not supported",
+					title: "Tidak didukung",
+					message: "Memindahkan ke akar tidak didukung",
 					color: "yellow",
 				});
 				return;
@@ -360,8 +360,8 @@ export default function AdminCategoriesPage({
 				targetId === "uncategorized"
 			) {
 				notifications.show({
-					title: "Not supported",
-					message: "Drag courses into categories via course tools",
+					title: "Tidak didukung",
+					message: "Seret kursus ke kategori melalui alat kursus",
 					color: "yellow",
 				});
 				return;
@@ -397,7 +397,7 @@ export default function AdminCategoriesPage({
 				if (id === "root") {
 					return {
 						id: "root",
-						name: "Root",
+						name: "Akar",
 						parentId: null,
 						children: [
 							"uncategorized",
@@ -410,7 +410,7 @@ export default function AdminCategoriesPage({
 				if (id === "uncategorized") {
 					return {
 						id: "uncategorized",
-						name: "Uncategorized",
+						name: "Tanpa Kategori",
 						parentId: "root",
 						children: [],
 						directCoursesCount: uncategorizedCount,
@@ -464,7 +464,7 @@ export default function AdminCategoriesPage({
 						variant="light"
 						size="sm"
 						onClick={() => tree.expandAll()}
-						aria-label="Expand all"
+						aria-label="Bentangkan semua"
 					>
 						<IconLibraryPlus stroke={1.5} />
 					</ActionIcon>
@@ -472,7 +472,7 @@ export default function AdminCategoriesPage({
 						variant="light"
 						size="sm"
 						onClick={() => tree.collapseAll()}
-						aria-label="Collapse all"
+						aria-label="Ciutkan semua"
 					>
 						<IconLibraryMinus stroke={1.5} />
 					</ActionIcon>
@@ -493,12 +493,12 @@ export default function AdminCategoriesPage({
 
 					const badges = (
 						<Group gap={4} wrap="nowrap" align="center">
-							<Tooltip label="Direct courses in this category" withArrow>
+							<Tooltip label="Kursus langsung di kategori ini" withArrow>
 								<Badge size="xs" color="blue" variant="light">
 									{d.directCoursesCount}
 								</Badge>
 							</Tooltip>
-							<Tooltip label="Total courses including subcategories" withArrow>
+							<Tooltip label="Total kursus termasuk subkategori" withArrow>
 								<Badge size="xs" color="grape" variant="light">
 									{d.totalNestedCoursesCount}
 								</Badge>
@@ -511,7 +511,7 @@ export default function AdminCategoriesPage({
 									setCategoryId(Number(d.id.substring(1)));
 								}}
 							>
-								View
+								Lihat
 							</Button>
 							{/* <Button
 								size="compact-xs"
@@ -545,7 +545,7 @@ export default function AdminCategoriesPage({
 										e.stopPropagation();
 										item.isExpanded() ? item.collapse() : item.expand();
 									}}
-									aria-label={item.isExpanded() ? "Collapse" : "Expand"}
+									aria-label={item.isExpanded() ? "Ciutkan" : "Bentangkan"}
 								>
 									{item.isExpanded() ? (
 										<IconChevronDown size={12} />
@@ -581,13 +581,13 @@ export default function AdminCategoriesPage({
 				</Text>
 				<Group gap="md">
 					<Badge variant="light" color="blue">
-						Direct courses: {selectedCategory.directCoursesCount}
+						Kursus langsung: {selectedCategory.directCoursesCount}
 					</Badge>
 					<Badge variant="light" color="grape">
-						Total courses: {selectedCategory.totalNestedCoursesCount}
+						Total kursus: {selectedCategory.totalNestedCoursesCount}
 					</Badge>
 					<Badge variant="light" color="gray">
-						Direct subcategories: {selectedCategory.directSubcategoriesCount}
+						Subkategori langsung: {selectedCategory.directSubcategoriesCount}
 					</Badge>
 				</Group>
 				<EditDeleteControls
@@ -603,18 +603,18 @@ export default function AdminCategoriesPage({
 	const UncategorizedDetailsPanel = isUncategorizedSelected ? (
 		<Paper withBorder shadow="sm" p="md" radius="md">
 			<Stack gap="sm">
-				<Title order={3}>Uncategorized</Title>
+				<Title order={3}>Tanpa Kategori</Title>
 				<Group gap="md">
 					<Badge variant="light" color="blue">
-						Direct courses: {uncategorizedCount}
+						Kursus langsung: {uncategorizedCount}
 					</Badge>
 					<Badge variant="light" color="grape">
-						Total courses: {uncategorizedCount}
+						Total kursus: {uncategorizedCount}
 					</Badge>
 				</Group>
 				<Text size="sm" c="dimmed">
-					This is a virtual category representing courses that do not have a
-					category assigned.
+					Ini adalah kategori virtual yang mewakili kursus yang tidak memiliki
+					kategori yang ditetapkan.
 				</Text>
 				<Group justify="space-between" mt="sm">
 					<Button
@@ -622,7 +622,7 @@ export default function AdminCategoriesPage({
 						variant="default"
 						onClick={() => setCategoryId(null)}
 					>
-						Clear
+						Bersihkan
 					</Button>
 				</Group>
 			</Stack>
@@ -631,16 +631,16 @@ export default function AdminCategoriesPage({
 
 	return (
 		<Container size="xl" py="xl">
-			<title>Categories | Admin | Paideia LMS</title>
-			<meta name="description" content="Manage course categories" />
-			<meta property="og:title" content="Categories | Admin | Paideia LMS" />
-			<meta property="og:description" content="Manage course categories" />
+			<title>Kategori | Admin | GezyKBM</title>
+			<meta name="description" content="Kelola kategori kursus" />
+			<meta property="og:title" content="Kategori | Admin | GezyKBM" />
+			<meta property="og:description" content="Kelola kategori kursus" />
 
 			<Stack gap="lg">
 				<Group justify="space-between">
-					<Title order={1}>Categories</Title>
+					<Title order={1}>Kategori</Title>
 					<Button component={Link} to={href("/admin/category/new")}>
-						Add Category
+						Tambah Kategori
 					</Button>
 				</Group>
 
@@ -679,7 +679,7 @@ function EditDeleteControls({
 	return (
 		<Group justify="space-between" mt="sm">
 			<Button size="xs" variant="default" onClick={onCleared}>
-				Clear
+				Bersihkan
 			</Button>
 			<Group gap="xs">
 				<Button
@@ -688,7 +688,7 @@ function EditDeleteControls({
 					variant="subtle"
 					size="xs"
 				>
-					View courses
+					Lihat kursus
 				</Button>
 				<EditCategoryButton
 					flat={flat}
@@ -769,13 +769,13 @@ function EditCategoryButton({
 	return (
 		<>
 			<Button size="xs" variant="light" onClick={handleOpen}>
-				Edit
+				Ubah
 			</Button>
 
 			<Modal
 				opened={editOpened}
 				onClose={handleClose}
-				title="Edit Category"
+				title="Ubah Kategori"
 				centered
 			>
 				<form onSubmit={form.onSubmit(handleSubmit)}>
@@ -783,23 +783,23 @@ function EditCategoryButton({
 						<TextInput
 							{...form.getInputProps("name")}
 							key={form.key("name")}
-							label="Name"
+							label="Nama"
 							required
 						/>
 						<Select
 							{...form.getInputProps("parent")}
 							key={form.key("parent")}
-							label="Parent"
-							placeholder="Select parent (optional)"
+							label="Induk"
+							placeholder="Pilih induk (opsional)"
 							data={parentOptions}
 							clearable
 						/>
 						<Group justify="flex-end">
 							<Button variant="default" onClick={handleClose} type="button">
-								Cancel
+								Batal
 							</Button>
 							<Button type="submit" loading={isEditing} disabled={isEditing}>
-								Save
+								Simpan
 							</Button>
 						</Group>
 					</Stack>
@@ -814,7 +814,7 @@ function DeleteCategoryButton({ categoryId }: { categoryId: number }) {
 
 	const handleDelete = async () => {
 		const confirmed = window.confirm(
-			"Deleting this category will uncategorize its courses. This action cannot be undone. Are you sure you want to delete this category?",
+			"Menghapus kategori ini akan membuat kursus-kursusnya tanpa kategori. Tindakan ini tidak dapat dibatalkan. Apakah Anda yakin ingin menghapus kategori ini?",
 		);
 
 		if (!confirmed) {
@@ -837,7 +837,7 @@ function DeleteCategoryButton({ categoryId }: { categoryId: number }) {
 			loading={isDeleting}
 			disabled={isDeleting}
 		>
-			Delete
+			Hapus
 		</Button>
 	);
 }

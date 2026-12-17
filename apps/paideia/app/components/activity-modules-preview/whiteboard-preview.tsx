@@ -83,14 +83,14 @@ export function WhiteboardPreview({ content }: WhiteboardPreviewProps) {
 						theme={colorScheme === "dark" ? "dark" : "light"}
 						renderTopRightUI={() => (
 							<Tooltip
-								label={fullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+								label={fullscreen ? "Keluar Layar Penuh" : "Layar Penuh"}
 							>
 								<ActionIcon
 									onClick={toggle}
 									variant="default"
 									size="lg"
 									aria-label={
-										fullscreen ? "Exit fullscreen" : "Enter fullscreen"
+										fullscreen ? "Keluar layar penuh" : "Layar penuh"
 									}
 								>
 									{fullscreen ? (

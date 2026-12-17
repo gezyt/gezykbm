@@ -79,7 +79,7 @@ export const loader = createLoaderRpc({
 	const courseContext = context.get(courseContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak diizinkan");
 	}
 
 	const currentUser =
@@ -87,7 +87,7 @@ export const loader = createLoaderRpc({
 
 	// Get course view data using the course context
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	return {
@@ -108,7 +108,7 @@ const checkAuthorization = async (
 	const userSession = context.get(userContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		return unauthorized({ error: "Unauthorized" });
+		return unauthorized({ error: "Tidak diizinkan" });
 	}
 
 	const currentUser =
@@ -135,7 +135,7 @@ const checkAuthorization = async (
 
 	if (!canManage) {
 		return unauthorized({
-			error: "You don't have permission to manage this course",
+			error: "Anda tidak memiliki izin untuk mengelola kursus ini",
 		});
 	}
 
@@ -164,7 +164,7 @@ const enrollUserAction = enrollRpc.createAction(
 			return badRequest({ error: createResult.error.message });
 		}
 
-		return ok({ success: true, message: "User enrolled successfully" });
+		return ok({ success: true, message: "Pengguna berhasil didaftarkan" });
 	},
 );
 
@@ -191,7 +191,7 @@ const editEnrollmentAction = editEnrollmentRpc.createAction(
 			return badRequest({ error: updateResult.error.message });
 		}
 
-		return ok({ success: true, message: "Enrollment updated successfully" });
+		return ok({ success: true, message: "Pendaftaran berhasil diperbarui" });
 	},
 );
 
@@ -218,7 +218,7 @@ const deleteEnrollmentAction = deleteEnrollmentRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Enrollment deleted successfully",
+			message: "Pendaftaran berhasil dihapus",
 		});
 	},
 );
@@ -242,16 +242,16 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData && "success" in actionData && actionData.success) {
 		notifications.show({
-			title: "Success",
+			title: "Berhasil",
 			message:
 				"message" in actionData
 					? actionData.message
-					: "Operation completed successfully",
+					: "Operasi berhasil diselesaikan",
 			color: "green",
 		});
 	} else if (actionData && "error" in actionData) {
 		notifications.show({
-			title: "Error",
+			title: "Kesalahan",
 			message: actionData.error,
 			color: "red",
 		});

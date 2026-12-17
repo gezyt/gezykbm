@@ -39,14 +39,14 @@ const createActionRpc = typeCreateActionRpc<Route.ActionArgs>({
 
 const predefinedSchema = z.object({
 	messageType: z.literal("predefined"),
-	recipient: z.email("Invalid email address"),
+	recipient: z.email("Alamat email tidak valid"),
 });
 
 const customSchema = z.object({
 	messageType: z.literal("custom"),
-	recipient: z.email("Invalid email address"),
-	subject: z.string().min(1, "Subject is required"),
-	body: z.string().min(1, "Body is required"),
+	recipient: z.email("Alamat email tidak valid"),
+	subject: z.string().min(1, "Subjek wajib diisi"),
+	body: z.string().min(1, "Isi wajib diisi"),
 });
 
 const actionSchema = z.discriminatedUnion("messageType", [
@@ -66,14 +66,14 @@ export const loader = createRouteLoader()(async ({ context }) => {
 	const userSession = context.get(userContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("You must be logged in");
+		throw new ForbiddenResponse("Anda harus masuk terlebih dahulu");
 	}
 
 	const currentUser =
 		userSession.effectiveUser || userSession.authenticatedUser;
 
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can access this page");
+		throw new ForbiddenResponse("Hanya admin yang dapat mengakses halaman ini");
 	}
 
 	// Check if email is configured
@@ -114,7 +114,7 @@ const sendTestEmailAction = sendTestEmailRpc.createAction(
 		if (!userSession?.isAuthenticated) {
 			return badRequest({
 				success: false,
-				error: "You must be logged in",
+				error: "Anda harus masuk terlebih dahulu",
 			});
 		}
 
@@ -124,7 +124,7 @@ const sendTestEmailAction = sendTestEmailRpc.createAction(
 		if (currentUser.role !== "admin") {
 			return badRequest({
 				success: false,
-				error: "Only admins can send test emails",
+				error: "Hanya admin yang dapat mengirim email uji",
 			});
 		}
 
@@ -133,23 +133,23 @@ const sendTestEmailAction = sendTestEmailRpc.createAction(
 
 		if (formData.messageType === "predefined") {
 			const now = new Date().toISOString();
-			subject = "Test email from Paideia LMS";
+			subject = "Email uji dari GezyKBM";
 			body = `
 			<html>
 				<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-					<h2 style="color: #2c5282;">Test Email from Paideia LMS</h2>
-					<p>This is a test email to verify your email configuration.</p>
+					<h2 style="color: #2c5282;">Email Uji dari GezyKBM</h2>
+					<p>Ini adalah email uji untuk memverifikasi konfigurasi email Anda.</p>
 					<hr style="border: 1px solid #e2e8f0; margin: 20px 0;">
-					<h3 style="color: #4a5568;">System Information</h3>
+					<h3 style="color: #4a5568;">Informasi Sistem</h3>
 					<ul style="list-style: none; padding: 0;">
-						<li><strong>Server Time:</strong> ${now}</li>
+						<li><strong>Waktu Server:</strong> ${now}</li>
 						<li><strong>Platform:</strong> ${platformInfo.platform}</li>
-						<li><strong>Environment:</strong> ${process.env.NODE_ENV || "unknown"}</li>
-						<li><strong>Sent By:</strong> ${currentUser.email}</li>
+						<li><strong>Lingkungan:</strong> ${process.env.NODE_ENV || "unknown"}</li>
+						<li><strong>Dikirim Oleh:</strong> ${currentUser.email}</li>
 					</ul>
 					<hr style="border: 1px solid #e2e8f0; margin: 20px 0;">
 					<p style="color: #718096; font-size: 14px;">
-						If you received this email, your SMTP configuration is working correctly.
+						Jika Anda menerima email ini, konfigurasi SMTP Anda berfungsi dengan benar.
 					</p>
 				</body>
 			</html>
@@ -182,7 +182,7 @@ const sendTestEmailAction = sendTestEmailRpc.createAction(
 
 		return ok({
 			success: true,
-			message: `Test email sent successfully to ${formData.recipient}`,
+			message: `Email uji berhasil dikirim ke ${formData.recipient}`,
 		});
 	},
 );
@@ -200,14 +200,14 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
-			message: actionData?.message || "Email sent successfully",
+			title: "Berhasil",
+			message: actionData?.message || "Email berhasil dikirim",
 			color: "green",
 		});
 	} else if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
-			message: actionData?.error || "Failed to send email",
+			title: "Kesalahan",
+			message: actionData?.error || "Gagal mengirim email",
 			color: "red",
 		});
 	}
@@ -235,13 +235,11 @@ export default function TestEmailPage({ loaderData }: Route.ComponentProps) {
 			body: "",
 		},
 		validate: {
-			recipient: isEmail("Invalid email address"),
+			recipient: isEmail("Alamat email tidak valid"),
 			subject: (value, values) =>
-				values.messageType === "custom" && !value
-					? "Subject is required"
-					: null,
+				values.messageType === "custom" && !value ? "Subjek wajib diisi" : null,
 			body: (value, values) =>
-				values.messageType === "custom" && !value ? "Body is required" : null,
+				values.messageType === "custom" && !value ? "Isi wajib diisi" : null,
 		},
 	});
 
@@ -265,26 +263,27 @@ export default function TestEmailPage({ loaderData }: Route.ComponentProps) {
 		// If email is not configured, show confirmation modal
 		if (!emailConfigured) {
 			modals.openConfirmModal({
-				title: "Email Not Configured",
+				title: "Email Belum Dikonfigurasi",
 				children: (
 					<Stack gap="sm">
 						<Text size="sm">
-							Email is not currently configured on this system. The test email
-							will fail to send.
+							Email saat ini belum dikonfigurasi di sistem ini. Email uji akan
+							gagal dikirim.
 						</Text>
 						<Text size="sm" fw={500}>
-							Do you want to proceed anyway?
+							Apakah Anda tetap ingin melanjutkan?
 						</Text>
 						<Alert color="orange" icon={<IconAlertTriangle size={16} />}>
 							<Text size="xs">
-								To configure email, either set RESEND_API_KEY (for Resend) or
-								SMTP_HOST, SMTP_USER, and SMTP_PASS (for SMTP). Optionally set
-								EMAIL_FROM_ADDRESS and EMAIL_FROM_NAME for both providers.
+								Untuk mengonfigurasi email, atur RESEND_API_KEY (untuk Resend)
+								atau SMTP_HOST, SMTP_USER, dan SMTP_PASS (untuk SMTP). Secara
+								opsional atur EMAIL_FROM_ADDRESS dan EMAIL_FROM_NAME untuk kedua
+								penyedia.
 							</Text>
 						</Alert>
 					</Stack>
 				),
-				labels: { confirm: "Proceed Anyway", cancel: "Cancel" },
+				labels: { confirm: "Lanjutkan Saja", cancel: "Batal" },
 				confirmProps: { color: "orange" },
 				onConfirm: sendMail,
 			});
@@ -297,27 +296,24 @@ export default function TestEmailPage({ loaderData }: Route.ComponentProps) {
 
 	const messageType = form.getValues().messageType;
 
-	const title = "Email Configuration Test | Admin | Paideia LMS";
+	const title = "Uji Konfigurasi Email | Admin | GezyKBM";
 
 	return (
 		<Container size="md" py="xl">
 			<title>{title}</title>
-			<meta
-				name="description"
-				content="Test email configuration in Paideia LMS"
-			/>
+			<meta name="description" content="Uji konfigurasi email di GezyKBM" />
 			<meta property="og:title" content={title} />
 			<meta
 				property="og:description"
-				content="Test email configuration in Paideia LMS"
+				content="Uji konfigurasi email di GezyKBM"
 			/>
 
 			<Stack gap="xl">
 				<div>
-					<Title order={2}>Email Configuration Test</Title>
+					<Title order={2}>Uji Konfigurasi Email</Title>
 					<Text c="dimmed" mt="xs">
-						Verify the email settings for this Paideia LMS site by sending a
-						test email message to the address you specify.
+						Verifikasi pengaturan email untuk situs GezyKBM ini dengan
+						mengirim pesan email uji ke alamat yang Anda tentukan.
 					</Text>
 				</div>
 
@@ -325,24 +321,25 @@ export default function TestEmailPage({ loaderData }: Route.ComponentProps) {
 				{!emailConfigured && (
 					<Alert
 						icon={<IconAlertTriangle size={20} />}
-						title="Email Not Configured"
+						title="Email Belum Dikonfigurasi"
 						color="orange"
 					>
 						<Text size="sm">
-							Email is not currently configured on this system. Any test emails
-							will fail to send. To configure email, either:
+							Email saat ini belum dikonfigurasi di sistem ini. Email uji apa
+							pun akan gagal dikirim. Untuk mengonfigurasi email, lakukan salah
+							satu:
 						</Text>
 						<Stack gap="xs" mt="xs">
 							<Text size="sm">
-								<strong>Option 1 (Resend):</strong> Set{" "}
-								<strong>RESEND_API_KEY</strong> environment variable (optionally{" "}
-								<strong>EMAIL_FROM_ADDRESS</strong> and{" "}
+								<strong>Opsi 1 (Resend):</strong> Atur{" "}
+								<strong>RESEND_API_KEY</strong> variabel lingkungan (secara
+								opsional <strong>EMAIL_FROM_ADDRESS</strong> and{" "}
 								<strong>EMAIL_FROM_NAME</strong>).
 							</Text>
 							<Text size="sm">
-								<strong>Option 2 (SMTP):</strong> Set <strong>SMTP_HOST</strong>
-								, <strong>SMTP_USER</strong>, and <strong>SMTP_PASS</strong>{" "}
-								environment variables (optionally{" "}
+								<strong>Opsi 2 (SMTP):</strong> Atur <strong>SMTP_HOST</strong>,{" "}
+								<strong>SMTP_USER</strong>, dan <strong>SMTP_PASS</strong>{" "}
+								variabel lingkungan (secara opsional{" "}
 								<strong>EMAIL_FROM_ADDRESS</strong> and{" "}
 								<strong>EMAIL_FROM_NAME</strong>).
 							</Text>
@@ -353,57 +350,59 @@ export default function TestEmailPage({ loaderData }: Route.ComponentProps) {
 				{/* Email Configuration Info */}
 				<Alert
 					icon={<IconInfoCircle size={20} />}
-					title="Current Email Configuration"
+					title="Konfigurasi Email Saat Ini"
 					color={emailConfigured ? "blue" : "gray"}
 				>
 					<Stack gap="xs">
 						<Text size="sm">
-							<strong>Provider:</strong>{" "}
+							<strong>Penyedia:</strong>{" "}
 							{emailProvider === "resend"
 								? "Resend"
 								: emailProvider === "smtp"
 									? "SMTP (Nodemailer)"
-									: "Not configured"}
+									: "Belum dikonfigurasi"}
 						</Text>
 						{emailProvider === "resend" && (
 							<>
 								<Text size="sm">
-									<strong>Resend API Key:</strong>{" "}
-									{resendApiKeySet ? "✓ Set (hidden)" : "(not set)"}
+									<strong>Kunci API Resend:</strong>{" "}
+									{resendApiKeySet
+										? "✓ Diatur (tersembunyi)"
+										: "(belum diatur)"}
 								</Text>
 								<Text size="sm">
-									<strong>From Address:</strong> {fromAddress || "(default)"}
+									<strong>Alamat Pengirim:</strong> {fromAddress || "(bawaan)"}
 								</Text>
 								<Text size="sm">
-									<strong>From Name:</strong> {fromName || "(default)"}
+									<strong>Nama Pengirim:</strong> {fromName || "(bawaan)"}
 								</Text>
 							</>
 						)}
 						{emailProvider === "smtp" && (
 							<>
 								<Text size="sm">
-									<strong>SMTP Host:</strong> {smtpHost || "(not set)"}
+									<strong>Host SMTP:</strong> {smtpHost || "(belum diatur)"}
 								</Text>
 								<Text size="sm">
-									<strong>SMTP User:</strong> {smtpUser || "(not set)"}
+									<strong>Pengguna SMTP:</strong> {smtpUser || "(belum diatur)"}
 								</Text>
 								<Text size="sm">
-									<strong>From Address:</strong> {fromAddress || "(default)"}
+									<strong>Alamat Pengirim:</strong> {fromAddress || "(bawaan)"}
 								</Text>
 								<Text size="sm">
-									<strong>From Name:</strong> {fromName || "(default)"}
+									<strong>Nama Pengirim:</strong> {fromName || "(bawaan)"}
 								</Text>
 							</>
 						)}
 						{!emailProvider && (
 							<>
 								<Text size="sm">
-									<strong>From Address:</strong>{" "}
-									{fromAddress || "(default, not configured)"}
+									<strong>Alamat Pengirim:</strong>{" "}
+									{fromAddress || "(bawaan, belum dikonfigurasi)"}
 								</Text>
 								<Text size="sm">
-									<strong>From Name:</strong>{" "}
-									{fromName || "(default, not configured)"}
+									<strong>Nama Pengirim:</strong>{" "}
+									{fromName || "(bawaan, belum dikonfigurasi)"}
 								</Text>
 							</>
 						)}
@@ -415,24 +414,24 @@ export default function TestEmailPage({ loaderData }: Route.ComponentProps) {
 					<form onSubmit={form.onSubmit(handleSubmit)}>
 						<Stack gap="md">
 							<Radio.Group
-								label="Message Type"
-								description="Choose between a predefined test message or a custom message"
+								label="Jenis Pesan"
+								description="Pilih antara pesan uji yang telah ditentukan atau pesan kustom"
 								key={form.key("messageType")}
 								{...form.getInputProps("messageType")}
 							>
 								<Stack mt="xs" gap="xs">
 									<Radio
 										value="predefined"
-										label="Predefined test message with system information"
+										label="Pesan uji yang telah ditentukan dengan informasi sistem"
 									/>
-									<Radio value="custom" label="Custom message" />
+									<Radio value="custom" label="Pesan kustom" />
 								</Stack>
 							</Radio.Group>
 
 							<TextInput
-								label="Recipient Email Address"
+								label="Alamat Email Penerima"
 								placeholder="user@example.com"
-								description="Enter the email address where you want to send the test email"
+								description="Masukkan alamat email tujuan pengiriman email uji"
 								required
 								leftSection={<IconMail size={16} />}
 								key={form.key("recipient")}
@@ -442,18 +441,18 @@ export default function TestEmailPage({ loaderData }: Route.ComponentProps) {
 							{messageType === "custom" && (
 								<>
 									<TextInput
-										label="Subject"
-										placeholder="Test Email Subject"
-										description="Enter the subject for your test email"
+										label="Subjek"
+										placeholder="Subjek Email Uji"
+										description="Masukkan subjek untuk email uji Anda"
 										required
 										key={form.key("subject")}
 										{...form.getInputProps("subject")}
 									/>
 
 									<Textarea
-										label="Message Body"
-										placeholder="Enter your custom message here..."
-										description="Enter the body content for your test email"
+										label="Isi Pesan"
+										placeholder="Masukkan pesan kustom Anda di sini..."
+										description="Masukkan isi konten untuk email uji Anda"
 										required
 										minRows={6}
 										key={form.key("body")}
@@ -469,7 +468,7 @@ export default function TestEmailPage({ loaderData }: Route.ComponentProps) {
 								fullWidth
 								mt="md"
 							>
-								Send Test Email
+								Kirim Email Uji
 							</Button>
 						</Stack>
 					</form>
@@ -477,10 +476,10 @@ export default function TestEmailPage({ loaderData }: Route.ComponentProps) {
 
 				<Alert color="gray" icon={<IconInfoCircle size={20} />}>
 					<Text size="sm">
-						<strong>Note:</strong> If you receive the test email, your email
-						configuration is working correctly. If not, please check your
-						environment variables and email provider settings (Resend API key or
-						SMTP credentials).
+						<strong>Catatan:</strong> Jika Anda menerima email uji, konfigurasi
+						email Anda berfungsi dengan benar. Jika tidak, silakan periksa
+						variabel lingkungan dan pengaturan penyedia email Anda (kunci API
+						Resend atau kredensial SMTP).
 					</Text>
 				</Alert>
 			</Stack>

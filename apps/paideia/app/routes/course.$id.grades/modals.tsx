@@ -53,7 +53,7 @@ export const CreateGradeItemModal = forwardRef<
 		},
 		validate: {
 			name: (value) =>
-				!value || value.trim().length === 0 ? "Name is required" : null,
+				!value || value.trim().length === 0 ? "Nama wajib diisi" : null,
 		},
 	});
 
@@ -94,7 +94,7 @@ export const CreateGradeItemModal = forwardRef<
 		<Modal
 			opened={opened}
 			onClose={() => setOpened(false)}
-			title="Create Grade Item"
+			title="Buat Item Nilai"
 			centered
 		>
 			<form onSubmit={handleSubmit}>
@@ -102,24 +102,24 @@ export const CreateGradeItemModal = forwardRef<
 					<TextInput
 						{...form.getInputProps("name")}
 						key={form.key("name")}
-						label="Name"
+						label="Nama"
 						required
-						placeholder="Enter item name"
+						placeholder="Masukkan nama item"
 					/>
 
 					<Textarea
 						{...form.getInputProps("description")}
 						key={form.key("description")}
-						label="Description"
-						placeholder="Enter description (optional)"
+						label="Deskripsi"
+						placeholder="Masukkan deskripsi (opsional)"
 						minRows={3}
 					/>
 
 					<Select
 						{...form.getInputProps("category")}
 						key={form.key("category")}
-						label="Category"
-						placeholder="Select category (optional)"
+						label="Kategori"
+						placeholder="Pilih kategori (opsional)"
 						data={categoryOptions}
 						clearable
 					/>
@@ -127,23 +127,23 @@ export const CreateGradeItemModal = forwardRef<
 					<NumberInput
 						{...form.getInputProps("maxGrade")}
 						key={form.key("maxGrade")}
-						label="Max Grade"
-						placeholder="Enter max grade (optional)"
+						label="Nilai Maksimum"
+						placeholder="Masukkan nilai maksimum (opsional)"
 						min={0}
 					/>
 
 					<NumberInput
 						{...form.getInputProps("minGrade")}
 						key={form.key("minGrade")}
-						label="Min Grade"
-						placeholder="Enter min grade (optional)"
+						label="Nilai Minimum"
+						placeholder="Masukkan nilai minimum (opsional)"
 						min={0}
 					/>
 
 					<Checkbox
 						{...form.getInputProps("overrideWeight", { type: "checkbox" })}
 						key={form.key("overrideWeight")}
-						label="Override Weight"
+						label="Timpa Bobot"
 					/>
 
 					{overrideWeight && (
@@ -151,15 +151,15 @@ export const CreateGradeItemModal = forwardRef<
 							<NumberInput
 								{...form.getInputProps("weight")}
 								key={form.key("weight")}
-								label="Weight (%)"
-								placeholder="Enter weight (optional)"
+								label="Bobot (%)"
+								placeholder="Masukkan bobot (opsional)"
 								min={0}
 								max={100}
 							/>
 							<Checkbox
 								{...form.getInputProps("extraCredit", { type: "checkbox" })}
 								key={form.key("extraCredit")}
-								label="Extra Credit"
+								label="Nilai Tambahan"
 							/>
 						</>
 					)}
@@ -170,10 +170,10 @@ export const CreateGradeItemModal = forwardRef<
 							onClick={() => setOpened(false)}
 							type="button"
 						>
-							Cancel
+							Batal
 						</Button>
 						<Button type="submit" loading={isLoading}>
-							Create
+							Buat
 						</Button>
 					</Group>
 				</Stack>
@@ -268,7 +268,7 @@ export const UpdateGradeItemModal = forwardRef<
 		},
 		validate: {
 			name: (value) =>
-				!value || value.trim().length === 0 ? "Name is required" : null,
+				!value || value.trim().length === 0 ? "Nama wajib diisi" : null,
 		},
 	});
 
@@ -321,7 +321,7 @@ export const UpdateGradeItemModal = forwardRef<
 			opened={opened}
 			onClose={() => setOpened(false)}
 			onExitTransitionEnd={() => form.reset()}
-			title="Edit Grade Item"
+			title="Ubah Item Nilai"
 			centered
 		>
 			<form onSubmit={handleSubmit}>
@@ -329,24 +329,24 @@ export const UpdateGradeItemModal = forwardRef<
 					<TextInput
 						{...form.getInputProps("name")}
 						key={form.key("name")}
-						label="Name"
+						label="Nama"
 						required
-						placeholder="Enter item name"
+						placeholder="Masukkan nama item"
 					/>
 
 					<Textarea
 						{...form.getInputProps("description")}
 						key={form.key("description")}
-						label="Description"
-						placeholder="Enter description (optional)"
+						label="Deskripsi"
+						placeholder="Masukkan deskripsi (opsional)"
 						minRows={3}
 					/>
 
 					<Select
 						{...form.getInputProps("category")}
 						key={form.key("category")}
-						label="Category"
-						placeholder="Select category (optional)"
+						label="Kategori"
+						placeholder="Pilih kategori (opsional)"
 						data={categoryOptions}
 						clearable
 					/>
@@ -354,23 +354,23 @@ export const UpdateGradeItemModal = forwardRef<
 					<NumberInput
 						{...form.getInputProps("maxGrade")}
 						key={form.key("maxGrade")}
-						label="Max Grade"
-						placeholder="Enter max grade (optional)"
+						label="Nilai Maksimum"
+						placeholder="Masukkan nilai maksimum (opsional)"
 						min={0}
 					/>
 
 					<NumberInput
 						{...form.getInputProps("minGrade")}
 						key={form.key("minGrade")}
-						label="Min Grade"
-						placeholder="Enter min grade (optional)"
+						label="Nilai Minimum"
+						placeholder="Masukkan nilai minimum (opsional)"
 						min={0}
 					/>
 
 					<Checkbox
 						{...form.getInputProps("overrideWeight", { type: "checkbox" })}
 						key={form.key("overrideWeight")}
-						label="Override Weight"
+						label="Timpa Bobot"
 					/>
 
 					{overrideWeight && (
@@ -378,15 +378,15 @@ export const UpdateGradeItemModal = forwardRef<
 							<NumberInput
 								{...form.getInputProps("weight")}
 								key={form.key("weight")}
-								label="Weight (%)"
-								placeholder="Enter weight (optional)"
+								label="Bobot (%)"
+								placeholder="Masukkan bobot (opsional)"
 								min={0}
 								max={100}
 							/>
 							<Checkbox
 								{...form.getInputProps("extraCredit", { type: "checkbox" })}
 								key={form.key("extraCredit")}
-								label="Extra Credit"
+								label="Nilai Tambahan"
 							/>
 						</>
 					)}
@@ -397,10 +397,10 @@ export const UpdateGradeItemModal = forwardRef<
 							onClick={() => setOpened(false)}
 							type="button"
 						>
-							Cancel
+							Batal
 						</Button>
 						<Button type="submit" loading={isLoading}>
-							Update
+							Perbarui
 						</Button>
 					</Group>
 				</Stack>
@@ -436,7 +436,7 @@ export const CreateCategoryModal = forwardRef<
 		},
 		validate: {
 			name: (value) =>
-				!value || value.trim().length === 0 ? "Name is required" : null,
+				!value || value.trim().length === 0 ? "Nama wajib diisi" : null,
 		},
 	});
 
@@ -466,7 +466,7 @@ export const CreateCategoryModal = forwardRef<
 		<Modal
 			opened={opened}
 			onClose={() => setOpened(false)}
-			title="Create Category"
+			title="Buat Kategori"
 			centered
 		>
 			<form onSubmit={handleSubmit}>
@@ -474,24 +474,24 @@ export const CreateCategoryModal = forwardRef<
 					<TextInput
 						{...form.getInputProps("name")}
 						key={form.key("name")}
-						label="Name"
+						label="Nama"
 						required
-						placeholder="Enter category name"
+						placeholder="Masukkan nama kategori"
 					/>
 
 					<Textarea
 						{...form.getInputProps("description")}
 						key={form.key("description")}
-						label="Description"
-						placeholder="Enter description (optional)"
+						label="Deskripsi"
+						placeholder="Masukkan deskripsi (opsional)"
 						minRows={3}
 					/>
 
 					<Select
 						{...form.getInputProps("parent")}
 						key={form.key("parent")}
-						label="Parent Category"
-						placeholder="Select parent category (optional)"
+						label="Kategori Induk"
+						placeholder="Pilih kategori induk (opsional)"
 						data={parentOptions}
 						clearable
 					/>
@@ -502,10 +502,10 @@ export const CreateCategoryModal = forwardRef<
 							onClick={() => setOpened(false)}
 							type="button"
 						>
-							Cancel
+							Batal
 						</Button>
 						<Button type="submit" loading={isLoading}>
-							Create
+							Buat
 						</Button>
 					</Group>
 				</Stack>
@@ -583,7 +583,7 @@ export const UpdateGradeCategoryModal = forwardRef<
 		},
 		validate: {
 			name: (value) =>
-				!value || value.trim().length === 0 ? "Name is required" : null,
+				!value || value.trim().length === 0 ? "Nama wajib diisi" : null,
 		},
 	});
 
@@ -623,7 +623,7 @@ export const UpdateGradeCategoryModal = forwardRef<
 			opened={opened}
 			onClose={() => setOpened(false)}
 			onExitTransitionEnd={() => form.reset()}
-			title="Edit Category"
+			title="Ubah Kategori"
 			centered
 		>
 			<form onSubmit={handleSubmit}>
@@ -631,16 +631,16 @@ export const UpdateGradeCategoryModal = forwardRef<
 					<TextInput
 						{...form.getInputProps("name")}
 						key={form.key("name")}
-						label="Name"
+						label="Nama"
 						required
-						placeholder="Enter category name"
+						placeholder="Masukkan nama kategori"
 					/>
 
 					<Textarea
 						{...form.getInputProps("description")}
 						key={form.key("description")}
-						label="Description"
-						placeholder="Enter description (optional)"
+						label="Deskripsi"
+						placeholder="Masukkan deskripsi (opsional)"
 						minRows={3}
 					/>
 
@@ -649,7 +649,7 @@ export const UpdateGradeCategoryModal = forwardRef<
 							<Checkbox
 								{...form.getInputProps("overrideWeight", { type: "checkbox" })}
 								key={form.key("overrideWeight")}
-								label="Override Weight"
+								label="Timpa Bobot"
 							/>
 
 							{overrideWeight && (
@@ -657,22 +657,22 @@ export const UpdateGradeCategoryModal = forwardRef<
 									<NumberInput
 										{...form.getInputProps("weight")}
 										key={form.key("weight")}
-										label="Weight (%)"
-										placeholder="Enter weight (optional)"
+										label="Bobot (%)"
+										placeholder="Masukkan bobot (opsional)"
 										min={0}
 										max={100}
 									/>
 									<Checkbox
 										{...form.getInputProps("extraCredit", { type: "checkbox" })}
 										key={form.key("extraCredit")}
-										label="Extra Credit"
+										label="Nilai Tambahan"
 									/>
 								</>
 							)}
 						</>
 					) : (
-						<Alert color="blue" title="Weight Information">
-							Weight can only be changed when category has items.
+						<Alert color="blue" title="Informasi Bobot">
+							Bobot hanya dapat diubah ketika kategori memiliki item.
 						</Alert>
 					)}
 
@@ -682,10 +682,10 @@ export const UpdateGradeCategoryModal = forwardRef<
 							onClick={() => setOpened(false)}
 							type="button"
 						>
-							Cancel
+							Batal
 						</Button>
 						<Button type="submit" loading={isLoading}>
-							Update
+							Perbarui
 						</Button>
 					</Group>
 				</Stack>

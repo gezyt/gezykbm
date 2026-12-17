@@ -24,7 +24,7 @@ export function FilePreview({ files }: FilePreviewProps) {
 		return (
 			<Paper withBorder p="md" radius="md">
 				<Text c="dimmed" size="sm">
-					No files available.
+					Tidak ada berkas yang tersedia.
 				</Text>
 			</Paper>
 		);
@@ -40,8 +40,8 @@ export function FilePreview({ files }: FilePreviewProps) {
 					const fileId = typeof file === "object" ? file.id : file;
 					const filename =
 						typeof file === "object"
-							? file.filename || `File ${fileId}`
-							: `File ${fileId}`;
+							? file.filename || `Berkas ${fileId}`
+							: `Berkas ${fileId}`;
 					const mimeType = typeof file === "object" ? file.mimeType : null;
 					const filesize = typeof file === "object" ? file.filesize : null;
 					const fileType = getFileType(filename, mimeType);

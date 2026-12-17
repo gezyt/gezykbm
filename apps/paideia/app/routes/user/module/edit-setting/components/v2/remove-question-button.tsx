@@ -31,7 +31,7 @@ export function RemoveQuestionButton({
 			}}
 			loading={isLoading}
 		>
-			Remove
+			Hapus
 		</Button>
 	);
 }

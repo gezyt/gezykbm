@@ -63,7 +63,7 @@ export const loader = createRouteLoader(async ({ context, params }) => {
 	// Check if user can edit this module
 	if (userModuleContext.accessType === "readonly") {
 		throw new ForbiddenResponse(
-			"You only have read-only access to this module",
+			"Anda hanya memiliki akses baca-saja ke modul ini",
 		);
 	}
 
@@ -106,7 +106,7 @@ const grantAccessAction = grantAccessRpc.createAction(
 		if (!userSession?.isAuthenticated) {
 			return badRequest({
 				success: false,
-				error: "You must be logged in to manage access",
+				error: "Anda harus masuk untuk mengelola akses",
 			});
 		}
 
@@ -128,7 +128,7 @@ const grantAccessAction = grantAccessRpc.createAction(
 			});
 		}
 
-		return ok({ success: true, message: "Access granted successfully" });
+		return ok({ success: true, message: "Akses berhasil diberikan" });
 	},
 );
 
@@ -152,7 +152,7 @@ const revokeAccessAction = revokeAccessRpc.createAction(
 			});
 		}
 
-		return ok({ success: true, message: "Access revoked successfully" });
+		return ok({ success: true, message: "Akses berhasil dicabut" });
 	},
 );
 
@@ -170,13 +170,13 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
+			title: "Berhasil",
 			message: actionData.message,
 			color: "green",
 		});
 	} else if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData.error,
 			color: "red",
 		});
@@ -221,20 +221,20 @@ function LinkedCoursesSection({
 	return (
 		<Paper withBorder shadow="md" p="xl" radius="md">
 			<Title order={3} mb="lg">
-				Linked Courses
+				Kursus Terkait
 			</Title>
 			{links.length === 0 ? (
 				<Text c="dimmed" ta="center" py="xl">
-					This module is not linked to any courses yet.
+					Modul ini belum terhubung ke kursus mana pun.
 				</Text>
 			) : (
 				<Table.ScrollContainer minWidth={600}>
 					<Table striped highlightOnHover>
 						<Table.Thead>
 							<Table.Tr>
-								<Table.Th>Course Name</Table.Th>
-								<Table.Th>Course Slug</Table.Th>
-								<Table.Th>Usage</Table.Th>
+								<Table.Th>Nama Kursus</Table.Th>
+								<Table.Th>Slug Kursus</Table.Th>
+								<Table.Th>Penggunaan</Table.Th>
 							</Table.Tr>
 						</Table.Thead>
 						<Table.Tbody>
@@ -298,18 +298,18 @@ export default function UserModuleEditAccess() {
 	const ownerId = module.owner.id;
 	const excludeUserIds = [ownerId, ...grantedUserIds, ...instructorIds];
 
-	const title = `Access Control | ${module.title} | Paideia LMS`;
+	const title = `Kontrol Akses | ${module.title} | GezyKBM`;
 	return (
 		<Container size="md" py="xl">
 			<title>{title}</title>
 			<meta
 				name="description"
-				content="Manage access control for activity module in Paideia LMS"
+				content="Kelola kontrol akses modul aktivitas di GezyKBM"
 			/>
 			<meta property="og:title" content={title} />
 			<meta
 				property="og:description"
-				content="Manage access control for activity module in Paideia LMS"
+				content="Kelola kontrol akses modul aktivitas di GezyKBM"
 			/>
 
 			<Stack gap="xl">
@@ -389,20 +389,20 @@ export function GrantAccessSection({
 	return (
 		<Paper withBorder shadow="md" p="xl" radius="md">
 			<Title order={3} mb="lg">
-				User Access
+				Akses Pengguna
 			</Title>
 
 			<Stack gap="md" mb="xl">
 				<SearchUserCombobox
 					value={selectedUsers}
 					onChange={setSelectedUsers}
-					placeholder="Search users to grant access..."
+					placeholder="Cari pengguna untuk diberi akses..."
 					excludeUserIds={excludeUserIds}
 					disabled={fetcherState === "submitting"}
 				/>
 
 				<Checkbox
-					label="Notify people"
+					label="Beri tahu orang"
 					checked={notifyPeople}
 					onChange={(event) => setNotifyPeople(event.currentTarget.checked)}
 					disabled={fetcherState === "submitting"}
@@ -413,27 +413,27 @@ export function GrantAccessSection({
 					disabled={selectedUsers.length === 0 || fetcherState === "submitting"}
 					loading={fetcherState === "submitting"}
 				>
-					Grant Access
+					Berikan Akses
 				</Button>
 			</Stack>
 
 			<Title order={4} mb="md">
-				Users with Access
+				Pengguna dengan Akses
 			</Title>
 
 			{grants.length === 0 && instructors.length === 0 ? (
 				<Text c="dimmed" ta="center" py="xl">
-					No users have access yet.
+					Belum ada pengguna yang memiliki akses.
 				</Text>
 			) : (
 				<Table.ScrollContainer minWidth={600}>
 					<Table striped highlightOnHover>
 						<Table.Thead>
 							<Table.Tr>
-								<Table.Th>Name</Table.Th>
-								<Table.Th>Access Type</Table.Th>
-								<Table.Th>Grant Date / Source</Table.Th>
-								<Table.Th>Action</Table.Th>
+								<Table.Th>Nama</Table.Th>
+								<Table.Th>Jenis Akses</Table.Th>
+								<Table.Th>Tanggal Pemberian / Sumber</Table.Th>
+								<Table.Th>Tindakan</Table.Th>
 							</Table.Tr>
 						</Table.Thead>
 						<Table.Tbody>
@@ -455,7 +455,7 @@ export function GrantAccessSection({
 										</Text>
 									</Table.Td>
 									<Table.Td>
-										<Badge color="blue">Edit Access</Badge>
+										<Badge color="blue">Ubah Akses</Badge>
 									</Table.Td>
 									<Table.Td>
 										<Text size="sm">
@@ -478,7 +478,7 @@ export function GrantAccessSection({
 											}
 											loading={fetcherState === "submitting"}
 										>
-											Remove
+											Hapus
 										</Button>
 									</Table.Td>
 								</Table.Tr>
@@ -502,18 +502,16 @@ export function GrantAccessSection({
 										</Text>
 									</Table.Td>
 									<Table.Td>
-										<Badge color="gray">Read Only</Badge>
+										<Badge color="gray">Baca Saja</Badge>
 									</Table.Td>
 									<Table.Td>
 										<Text size="sm" c="dimmed">
-											Instructor in {instructor.enrollments.length} linked
-											course
-											{instructor.enrollments.length !== 1 ? "s" : ""}
+											Guru di {instructor.enrollments.length} kursus terkait
 										</Text>
 									</Table.Td>
 									<Table.Td>
 										<Text size="sm" c="dimmed">
-											Auto-granted
+											Diberikan otomatis
 										</Text>
 									</Table.Td>
 								</Table.Tr>

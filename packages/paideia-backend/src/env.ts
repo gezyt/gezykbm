@@ -85,7 +85,7 @@ export const envVars = {
 		required: false,
 		sensitive: false,
 		value: process.env.EMAIL_FROM_NAME,
-		default: "Paideia LMS",
+		default: "GezyKBM",
 	},
 	SANDBOX_MODE: {
 		required: false,

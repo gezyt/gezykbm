@@ -77,14 +77,14 @@ export const QuizSubmissionModal = forwardRef<
 		<Modal
 			opened={opened}
 			onClose={() => setOpened(false)}
-			title="Review Your Answers"
+			title="Tinjau Jawaban Anda"
 			size="lg"
 		>
 			<Stack gap="md">
-				<Text>Please review your answers before submitting the quiz.</Text>
+				<Text>Silakan tinjau jawaban Anda sebelum mengirim kuis.</Text>
 
 				<Text size="sm" fw={500}>
-					Your Answers ({Object.keys(readableAnswers).length}):
+					Jawaban Anda ({Object.keys(readableAnswers).length}):
 				</Text>
 
 				<ScrollArea h={400}>
@@ -97,10 +97,10 @@ export const QuizSubmissionModal = forwardRef<
 
 				<Group justify="flex-end" gap="sm">
 					<Button variant="default" onClick={() => setOpened(false)}>
-						Cancel
+						Batal
 					</Button>
 					<Tooltip
-						label="Preview attempts cannot be submitted"
+						label="Percobaan pratinjau tidak dapat dikirim"
 						disabled={!isPreview}
 					>
 						<Button
@@ -135,7 +135,7 @@ export const QuizSubmissionModal = forwardRef<
 									: isMarkingQuizAttemptAsComplete
 							}
 						>
-							{isInNestedQuiz ? "Mark as Complete" : "Confirm Submission"}
+							{isInNestedQuiz ? "Tandai Selesai" : "Konfirmasi Pengumpulan"}
 						</Button>
 					</Tooltip>
 				</Group>

@@ -71,17 +71,17 @@ const createActionRpc = typeCreateActionRpc<Route.ActionArgs>({
 
 const updateCourseRpc = createActionRpc({
 	formDataSchema: z.object({
-		title: z.string().min(1, "Title is required").optional(),
+		title: z.string().min(1, "Judul wajib diisi").optional(),
 		slug: z
 			.string()
-			.min(1, "Slug is required")
+			.min(1, "Slug wajib diisi")
 			.regex(
 				/^[a-z0-9-]+$/,
-				"Slug must contain only lowercase letters, numbers, and hyphens",
+				"Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung",
 			)
 			.optional(),
 		thumbnail: z.file().nullish(),
-		description: z.string().min(1, "Description is required").optional(),
+		description: z.string().min(1, "Deskripsi wajib diisi").optional(),
 		status: z.enum(["draft", "published", "archived"]).optional(),
 		category: z.coerce.number().nullish(),
 		redirectTo: z
@@ -101,7 +101,7 @@ const updateCourseRpc = createActionRpc({
 				},
 				{
 					message:
-						"Redirect path must be a relative path starting with '/' and cannot be an absolute URL",
+						"Jalur pengalihan harus berupa jalur relatif yang diawali '/' dan tidak boleh berupa URL absolut",
 				},
 			),
 	}),
@@ -117,13 +117,13 @@ const updateCourseAction = updateCourseRpc.createAction(
 		if (!userSession?.isAuthenticated) {
 			return unauthorized({
 				success: false,
-				error: "Unauthorized",
+				error: "Tidak diizinkan",
 			});
 		}
 		if (!courseContext) {
 			return badRequest({
 				success: false,
-				error: "Invalid course ID",
+				error: "ID kursus tidak valid",
 			});
 		}
 
@@ -132,7 +132,7 @@ const updateCourseAction = updateCourseRpc.createAction(
 		if (!courseContext.permissions.canEdit.allowed) {
 			return unauthorized({
 				success: false,
-				error: "You don't have permission to edit this course",
+				error: "Anda tidak memiliki izin untuk mengubah kursus ini",
 			});
 		}
 
@@ -156,7 +156,7 @@ const updateCourseAction = updateCourseRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Course updated successfully",
+			message: "Kursus berhasil diperbarui",
 			id: courseId,
 		});
 	},
@@ -179,13 +179,13 @@ const addRecurringScheduleAction = addRecurringScheduleRpc.createAction(
 		if (!userSession?.isAuthenticated) {
 			return unauthorized({
 				success: false,
-				error: "Unauthorized",
+				error: "Tidak diizinkan",
 			});
 		}
 		if (!courseContext) {
 			return badRequest({
 				success: false,
-				error: "Invalid course ID",
+				error: "ID kursus tidak valid",
 			});
 		}
 
@@ -194,7 +194,7 @@ const addRecurringScheduleAction = addRecurringScheduleRpc.createAction(
 		if (!courseContext.permissions.canEdit.allowed) {
 			return unauthorized({
 				success: false,
-				error: "You don't have permission to edit this course",
+				error: "Anda tidak memiliki izin untuk mengubah kursus ini",
 			});
 		}
 
@@ -215,7 +215,7 @@ const addRecurringScheduleAction = addRecurringScheduleRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Recurring schedule added successfully",
+			message: "Jadwal berulang berhasil ditambahkan",
 		});
 	},
 );
@@ -237,13 +237,13 @@ const addSpecificDateAction = addSpecificDateRpc.createAction(
 		if (!userSession?.isAuthenticated) {
 			return unauthorized({
 				success: false,
-				error: "Unauthorized",
+				error: "Tidak diizinkan",
 			});
 		}
 		if (!courseContext) {
 			return badRequest({
 				success: false,
-				error: "Invalid course ID",
+				error: "ID kursus tidak valid",
 			});
 		}
 
@@ -252,7 +252,7 @@ const addSpecificDateAction = addSpecificDateRpc.createAction(
 		if (!courseContext.permissions.canEdit.allowed) {
 			return unauthorized({
 				success: false,
-				error: "You don't have permission to edit this course",
+				error: "Anda tidak memiliki izin untuk mengubah kursus ini",
 			});
 		}
 
@@ -273,7 +273,7 @@ const addSpecificDateAction = addSpecificDateRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Specific date added successfully",
+			message: "Tanggal tertentu berhasil ditambahkan",
 		});
 	},
 );
@@ -295,13 +295,13 @@ const removeRecurringScheduleAction = removeRecurringScheduleRpc.createAction(
 		if (!userSession?.isAuthenticated) {
 			return unauthorized({
 				success: false,
-				error: "Unauthorized",
+				error: "Tidak diizinkan",
 			});
 		}
 		if (!courseContext) {
 			return badRequest({
 				success: false,
-				error: "Invalid course ID",
+				error: "ID kursus tidak valid",
 			});
 		}
 
@@ -310,7 +310,7 @@ const removeRecurringScheduleAction = removeRecurringScheduleRpc.createAction(
 		if (!courseContext.permissions.canEdit.allowed) {
 			return unauthorized({
 				success: false,
-				error: "You don't have permission to edit this course",
+				error: "Anda tidak memiliki izin untuk mengubah kursus ini",
 			});
 		}
 
@@ -331,7 +331,7 @@ const removeRecurringScheduleAction = removeRecurringScheduleRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Recurring schedule removed successfully",
+			message: "Jadwal berulang berhasil dihapus",
 		});
 	},
 );
@@ -353,13 +353,13 @@ const removeSpecificDateAction = removeSpecificDateRpc.createAction(
 		if (!userSession?.isAuthenticated) {
 			return unauthorized({
 				success: false,
-				error: "Unauthorized",
+				error: "Tidak diizinkan",
 			});
 		}
 		if (!courseContext) {
 			return badRequest({
 				success: false,
-				error: "Invalid course ID",
+				error: "ID kursus tidak valid",
 			});
 		}
 
@@ -368,7 +368,7 @@ const removeSpecificDateAction = removeSpecificDateRpc.createAction(
 		if (!courseContext.permissions.canEdit.allowed) {
 			return unauthorized({
 				success: false,
-				error: "You don't have permission to edit this course",
+				error: "Anda tidak memiliki izin untuk mengubah kursus ini",
 			});
 		}
 
@@ -389,7 +389,7 @@ const removeSpecificDateAction = removeSpecificDateRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Specific date removed successfully",
+			message: "Tanggal tertentu berhasil dihapus",
 		});
 	},
 );
@@ -421,19 +421,19 @@ export const loader = createRouteLoader()(async ({ context }) => {
 	const courseContext = context.get(courseContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak diizinkan");
 	}
 
 	// Get course view data using the course context
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	const { course } = courseContext;
 
 	if (!courseContext.permissions.canEdit.allowed) {
 		throw new ForbiddenResponse(
-			"You don't have permission to edit this course",
+			"Anda tidak memiliki izin untuk mengubah kursus ini",
 		);
 	}
 
@@ -444,7 +444,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		req: payloadRequest,
 	});
 	if (!categoriesResult.ok) {
-		throw new ForbiddenResponse("Failed to get categories");
+		throw new ForbiddenResponse("Gagal mengambil kategori");
 	}
 	const categories = categoriesResult.value;
 	const flatCategories: { value: string; label: string }[] = [];
@@ -486,7 +486,7 @@ export async function clientAction({
 	if (actionData?.status === StatusCode.Ok) {
 		if (actionParam === Action.UpdateCourse) {
 			notifications.show({
-				title: "Course updated",
+				title: "Kursus diperbarui",
 				message: actionData.message,
 				color: "green",
 			});
@@ -503,7 +503,7 @@ export async function clientAction({
 			actionParam === Action.RemoveSpecificDate
 		) {
 			notifications.show({
-				title: "Success",
+				title: "Berhasil",
 				message: actionData.message,
 				color: "green",
 			});
@@ -513,7 +513,7 @@ export async function clientAction({
 		actionData?.status === StatusCode.Unauthorized
 	) {
 		notifications.show({
-			title: "Operation failed",
+			title: "Operasi gagal",
 			message: actionData.error,
 			color: "red",
 		});
@@ -553,7 +553,7 @@ export function ThumbnailDropzone({
 	return (
 		<div>
 			<Text size="sm" fw={500} mb="xs">
-				Thumbnail
+				Gambar Sampul
 			</Text>
 			<Stack align="center" gap="md">
 				{thumbnailPreview && (
@@ -572,7 +572,7 @@ export function ThumbnailDropzone({
 					>
 						<img
 							src={thumbnailPreview}
-							alt="Course thumbnail"
+							alt="Gambar sampul kursus"
 							style={{
 								width: "100%",
 								height: "100%",
@@ -585,8 +585,8 @@ export function ThumbnailDropzone({
 					onDrop={handleThumbnailDrop}
 					onReject={() => {
 						notifications.show({
-							title: "Upload failed",
-							message: "File must be an image under 5MB",
+							title: "Unggahan gagal",
+							message: "Berkas harus berupa gambar di bawah 5MB",
 							color: "red",
 						});
 					}}
@@ -625,10 +625,10 @@ export function ThumbnailDropzone({
 
 						<div>
 							<Text size="sm" inline>
-								Drag image here or click to select
+								Seret gambar ke sini atau klik untuk memilih
 							</Text>
 							<Text size="xs" c="dimmed" inline mt={7}>
-								Image should not exceed 5MB
+								Gambar tidak boleh melebihi 5MB
 							</Text>
 						</div>
 					</Group>
@@ -654,16 +654,16 @@ const useEditCourseForm = (
 			thumbnail: null as File | null,
 		},
 		validate: {
-			title: (value) => (!value ? "Title is required" : null),
+			title: (value) => (!value ? "Judul wajib diisi" : null),
 			slug: (value) => {
-				if (!value) return "Slug is required";
+				if (!value) return "Slug wajib diisi";
 				if (!/^[a-z0-9-]+$/.test(value)) {
-					return "Slug must contain only lowercase letters, numbers, and hyphens";
+					return "Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung";
 				}
 				return null;
 			},
-			status: (value) => (!value ? "Status is required" : null),
-			description: (value) => (!value ? "Description is required" : null),
+			status: (value) => (!value ? "Status wajib diisi" : null),
+			description: (value) => (!value ? "Deskripsi wajib diisi" : null),
 		},
 	});
 
@@ -683,8 +683,8 @@ export default function EditCoursePage({ loaderData }: Route.ComponentProps) {
 	const handleSubmit = async (values: typeof form.values) => {
 		if (!form.isDirty()) {
 			notifications.show({
-				title: "No changes to update",
-				message: "Please make changes to the course before updating",
+				title: "Tidak ada perubahan untuk diperbarui",
+				message: "Silakan ubah kursus terlebih dahulu sebelum memperbarui",
 				color: "yellow",
 			});
 			return;
@@ -704,14 +704,14 @@ export default function EditCoursePage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Container size="xl" py="xl">
-			<title>Edit Course | Paideia LMS</title>
-			<meta name="description" content="Edit course in Paideia LMS" />
-			<meta property="og:title" content="Edit Course | Paideia LMS" />
-			<meta property="og:description" content="Edit course in Paideia LMS" />
+			<title>Ubah Kursus | GezyKBM</title>
+			<meta name="description" content="Ubah kursus di GezyKBM" />
+			<meta property="og:title" content="Ubah Kursus | GezyKBM" />
+			<meta property="og:description" content="Ubah kursus di GezyKBM" />
 
 			<Paper withBorder shadow="md" p="xl" radius="md">
 				<Title order={2} mb="xl">
-					Edit Course
+					Ubah Kursus
 				</Title>
 
 				<form onSubmit={form.onSubmit(handleSubmit)}>
@@ -719,8 +719,8 @@ export default function EditCoursePage({ loaderData }: Route.ComponentProps) {
 						<TextInput
 							{...form.getInputProps("title")}
 							key={form.key("title")}
-							label="Title"
-							placeholder="Introduction to Computer Science"
+							label="Judul"
+							placeholder="Pengantar Ilmu Komputer"
 							required
 						/>
 
@@ -730,7 +730,7 @@ export default function EditCoursePage({ loaderData }: Route.ComponentProps) {
 							label="Slug"
 							placeholder="cs-101-spring-2025"
 							required
-							description="Only lowercase letters, numbers, and hyphens"
+							description="Hanya huruf kecil, angka, dan tanda hubung"
 							disabled
 						/>
 
@@ -746,20 +746,20 @@ export default function EditCoursePage({ loaderData }: Route.ComponentProps) {
 							}
 						/>
 
-						<Input.Wrapper label="Description" required>
+						<Input.Wrapper label="Deskripsi" required>
 							<div id={descriptionId}>
 								<RichTextEditor
 									ref={richTextEditorRef}
 									content={form.getValues().description}
 									onChange={(v) => form.setFieldValue("description", v)}
-									placeholder="Enter course description"
+									placeholder="Masukkan deskripsi kursus"
 								/>
 							</div>
 							{!form.getValues().description && (
 								<div
 									style={{ color: "red", fontSize: "14px", marginTop: "4px" }}
 								>
-									Description is required
+									Deskripsi wajib diisi
 								</div>
 							)}
 						</Input.Wrapper>
@@ -768,27 +768,27 @@ export default function EditCoursePage({ loaderData }: Route.ComponentProps) {
 							{...form.getInputProps("status")}
 							key={form.key("status")}
 							label="Status"
-							placeholder="Select status"
+							placeholder="Pilih status"
 							required
 							data={[
-								{ value: "draft", label: "Draft" },
-								{ value: "published", label: "Published" },
-								{ value: "archived", label: "Archived" },
+								{ value: "draft", label: "Draf" },
+								{ value: "published", label: "Terbit" },
+								{ value: "archived", label: "Diarsipkan" },
 							]}
 						/>
 
 						<Select
 							{...form.getInputProps("category")}
 							key={form.key("category")}
-							label="Category"
-							placeholder="Select category (optional)"
+							label="Kategori"
+							placeholder="Pilih kategori (opsional)"
 							data={categories}
 							clearable
 						/>
 
 						<Group justify="flex-end" mt="md">
 							<Button type="submit" loading={isLoading} disabled={isLoading}>
-								Update Course
+								Perbarui Kursus
 							</Button>
 						</Group>
 					</Stack>

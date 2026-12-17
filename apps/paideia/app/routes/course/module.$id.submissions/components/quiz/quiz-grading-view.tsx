@@ -133,8 +133,8 @@ export function QuizGradingView({
 				: Number.parseFloat(String(values.score));
 		if (Number.isNaN(scoreValue)) {
 			notifications.show({
-				title: "Error",
-				message: "Invalid score value",
+				title: "Kesalahan",
+				message: "Nilai skor tidak valid",
 				color: "red",
 			});
 			return;
@@ -156,15 +156,15 @@ export function QuizGradingView({
 		typeof student === "object"
 			? `${student.firstName ?? ""} ${student.lastName ?? ""}`.trim() ||
 				student.email
-			: "Unknown Student";
+			: "Siswa Tidak Dikenal";
 	const studentEmail = typeof student === "object" ? student.email : "";
 
-	const title = `Grade Quiz Submission - ${moduleSettings?.settings.name ?? module.title} | ${course.title} | Paideia LMS`;
+	const title = `Beri Nilai Pengumpulan Kuis - ${moduleSettings?.settings.name ?? module.title} | ${course.title} | GezyKBM`;
 
 	return (
 		<Box>
 			<title>{title}</title>
-			<meta name="description" content="Grade student quiz submission" />
+			<meta name="description" content="Beri nilai pengumpulan kuis siswa" />
 			<meta property="og:title" content={title} />
 
 			{/* Back Button */}
@@ -176,7 +176,7 @@ export function QuizGradingView({
 					})}
 					variant="subtle"
 				>
-					← Back to Submissions
+					← Kembali ke Pengumpulan
 				</Button>
 			</Container>
 
@@ -189,14 +189,14 @@ export function QuizGradingView({
 							<Stack gap="xs">
 								<Group justify="space-between">
 									<div>
-										<Title order={3}>Student Quiz Submission</Title>
+										<Title order={3}>Pengumpulan Kuis Siswa</Title>
 										<Text size="sm" c="dimmed">
 											{studentName} {studentEmail && `(${studentEmail})`}
 										</Text>
 									</div>
 									<Group gap="xs">
 										<Badge color="blue" variant="light">
-											Attempt {submission.attemptNumber}
+											Percobaan {submission.attemptNumber}
 										</Badge>
 										<Badge
 											color={
@@ -213,14 +213,14 @@ export function QuizGradingView({
 									</Group>
 								</Group>
 								<Text size="sm" c="dimmed">
-									Submitted:{" "}
+									Dikirim:{" "}
 									{submission.submittedAt
 										? new Date(submission.submittedAt).toLocaleString()
 										: "N/A"}
 								</Text>
 								{submission.timeSpent && (
 									<Text size="sm" c="dimmed">
-										Time Spent: {Math.round(submission.timeSpent)} minutes
+										Durasi: {Math.round(submission.timeSpent)} menit
 									</Text>
 								)}
 								{submission.totalScore !== null &&
@@ -228,7 +228,7 @@ export function QuizGradingView({
 									submission.maxScore !== null &&
 									submission.maxScore !== undefined && (
 										<Text size="sm" c="dimmed">
-											Auto Score: {submission.totalScore} /{" "}
+											Skor Otomatis: {submission.totalScore} /{" "}
 											{submission.maxScore}
 											{submission.percentage !== null &&
 												submission.percentage !== undefined &&
@@ -241,7 +241,7 @@ export function QuizGradingView({
 						{/* Quiz Content Section */}
 						<Paper withBorder shadow="sm" p="md" radius="md">
 							<Stack gap="md">
-								<Title order={4}>Quiz Answers</Title>
+								<Title order={4}>Jawaban Kuis</Title>
 
 								<Code block style={{ whiteSpace: "pre-wrap" }}>
 									{JSON.stringify(submission.answers, null, 2)}
@@ -256,11 +256,11 @@ export function QuizGradingView({
 					<Paper withBorder shadow="sm" p="md" radius="md">
 						<form onSubmit={form.onSubmit(handleSubmit)}>
 							<Stack gap="md">
-								<Title order={4}>Grade Submission</Title>
+								<Title order={4}>Beri Nilai Pengumpulan</Title>
 
 								<NumberInput
-									label="Score"
-									placeholder="Enter score"
+									label="Skor"
+									placeholder="Masukkan skor"
 									min={0}
 									max={grade?.maxGrade ?? submission.maxScore ?? 100}
 									key={form.key("score")}
@@ -269,7 +269,7 @@ export function QuizGradingView({
 
 								<div>
 									<Text size="sm" fw={500} mb="xs">
-										Feedback
+										Umpan Balik
 									</Text>
 									<textarea
 										style={{
@@ -279,7 +279,7 @@ export function QuizGradingView({
 											border: "1px solid #ced4da",
 											borderRadius: "4px",
 										}}
-										placeholder="Provide feedback for the student..."
+										placeholder="Berikan umpan balik untuk siswa..."
 										value={form.values.feedback}
 										onChange={(e) => {
 											form.setFieldValue("feedback", e.target.value);
@@ -289,7 +289,7 @@ export function QuizGradingView({
 
 								<Group justify="flex-end">
 									<Button type="submit" variant="filled" loading={isGrading}>
-										Submit Grade
+										Kirim Nilai
 									</Button>
 									{grade?.baseGrade !== null &&
 										grade?.baseGrade !== undefined &&
@@ -319,7 +319,7 @@ export function QuizGradingView({
 													});
 												}}
 											>
-												Release Grade
+												Rilis Nilai
 											</Button>
 										)}
 								</Group>

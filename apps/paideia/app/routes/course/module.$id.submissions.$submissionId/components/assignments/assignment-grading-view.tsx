@@ -68,15 +68,15 @@ export function AssignmentGradingView({
 		typeof student === "object"
 			? `${student.firstName ?? ""} ${student.lastName ?? ""}`.trim() ||
 				student.email
-			: "Unknown Student";
+			: "Siswa Tidak Dikenal";
 	const studentEmail = typeof student === "object" ? student.email : "";
 
-	const title = `Grade Submission - ${moduleSettings?.settings.name ?? module.title} | ${course.title} | Paideia LMS`;
+	const title = `Beri Nilai Pengumpulan - ${moduleSettings?.settings.name ?? module.title} | ${course.title} | GezyKBM`;
 
 	return (
 		<Box>
 			<title>{title}</title>
-			<meta name="description" content="Grade student submission" />
+			<meta name="description" content="Beri nilai pengumpulan siswa" />
 			<meta property="og:title" content={title} />
 
 			{/* Back Button */}
@@ -89,7 +89,7 @@ export function AssignmentGradingView({
 					})}
 					variant="subtle"
 				>
-					← Back to Submissions
+					← Kembali ke Pengumpulan
 				</Button>
 			</Container>
 
@@ -102,14 +102,14 @@ export function AssignmentGradingView({
 							<Stack gap="xs">
 								<Group justify="space-between">
 									<div>
-										<Title order={3}>Student Submission</Title>
+										<Title order={3}>Pengumpulan Siswa</Title>
 										<Text size="sm" c="dimmed">
 											{studentName} {studentEmail && `(${studentEmail})`}
 										</Text>
 									</div>
 									<Group gap="xs">
 										<Badge color="blue" variant="light">
-											Attempt {submission.attemptNumber}
+											Percobaan {submission.attemptNumber}
 										</Badge>
 										<Badge
 											color={
@@ -126,7 +126,7 @@ export function AssignmentGradingView({
 									</Group>
 								</Group>
 								<Text size="sm" c="dimmed">
-									Submitted:{" "}
+									Dikirim:{" "}
 									{submission.submittedAt
 										? new Date(submission.submittedAt).toLocaleString()
 										: "N/A"}
@@ -137,11 +137,11 @@ export function AssignmentGradingView({
 						{/* Submission Content Section */}
 						<Paper withBorder shadow="sm" p="md" radius="md">
 							<Stack gap="md">
-								<Title order={4}>Submission Content</Title>
+								<Title order={4}>Isi Pengumpulan</Title>
 								{submission.content ? (
 									<RichTextRenderer content={submission.content} />
 								) : (
-									<Text c="dimmed">No text content submitted</Text>
+									<Text c="dimmed">Tidak ada konten teks yang dikirim</Text>
 								)}
 
 								{/* Attachments */}
@@ -150,7 +150,7 @@ export function AssignmentGradingView({
 										<div>
 											<Group justify="space-between" mb="xs">
 												<Text size="sm" fw={600}>
-													Attachments ({submission.attachments.length}):
+													Lampiran ({submission.attachments.length}):
 												</Text>
 											</Group>
 											<Stack gap="md">
@@ -167,7 +167,7 @@ export function AssignmentGradingView({
 																	url: null,
 																};
 													const filename =
-														fileData.filename || `File ${fileData.id}`;
+														fileData.filename || `Berkas ${fileData.id}`;
 													const isExpanded =
 														expandedAttachments[index.toString()] ?? true;
 
@@ -192,8 +192,8 @@ export function AssignmentGradingView({
 																		onClick={() => toggleAttachment(index)}
 																		aria-label={
 																			isExpanded
-																				? "Collapse attachment"
-																				: "Expand attachment"
+																				? "Ciutkan lampiran"
+																				: "Perluas lampiran"
 																		}
 																	>
 																		{isExpanded ? (

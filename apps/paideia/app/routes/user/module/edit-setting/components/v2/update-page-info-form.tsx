@@ -43,11 +43,11 @@ export function UpdatePageInfoForm({
 			<Stack gap="md">
 				<TextInput
 					{...form.getInputProps("title")}
-					label="Page Title"
+					label="Judul Halaman"
 					required
 				/>
 				<Button type="submit" loading={isLoading} disabled={!form.isDirty()}>
-					Save Page Title
+					Simpan Judul Halaman
 				</Button>
 			</Stack>
 		</form>

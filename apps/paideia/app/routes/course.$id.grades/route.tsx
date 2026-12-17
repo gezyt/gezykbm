@@ -53,7 +53,7 @@ const createActionRpc = typeCreateActionRpc<Route.ActionArgs>({
 
 const createItemRpc = createActionRpc({
 	formDataSchema: z.object({
-		name: z.string().min(1, "Name is required"),
+		name: z.string().min(1, "Nama wajib diisi"),
 		description: z.string().optional(),
 		categoryId: z.coerce.number().optional().nullable(),
 		maxGrade: z.coerce.number().optional(),
@@ -67,7 +67,7 @@ const createItemRpc = createActionRpc({
 
 const createCategoryRpc = createActionRpc({
 	formDataSchema: z.object({
-		name: z.string().min(1, "Name is required"),
+		name: z.string().min(1, "Nama wajib diisi"),
 		description: z.string().optional(),
 		parentId: z.coerce.number().optional().nullable(),
 		extraCredit: z.boolean().optional(),
@@ -79,7 +79,7 @@ const createCategoryRpc = createActionRpc({
 const updateItemRpc = createActionRpc({
 	formDataSchema: z.object({
 		itemId: z.coerce.number(),
-		name: z.string().min(1, "Name is required").optional(),
+		name: z.string().min(1, "Nama wajib diisi").optional(),
 		description: z.string().optional(),
 		categoryId: z.coerce.number().optional().nullable(),
 		maxGrade: z.coerce.number().optional(),
@@ -94,7 +94,7 @@ const updateItemRpc = createActionRpc({
 const updateCategoryRpc = createActionRpc({
 	formDataSchema: z.object({
 		categoryId: z.coerce.number(),
-		name: z.string().min(1, "Name is required").optional(),
+		name: z.string().min(1, "Nama wajib diisi").optional(),
 		description: z.string().optional(),
 		weight: z.coerce.number().nullable(),
 		extraCredit: z.boolean().optional(),
@@ -202,7 +202,7 @@ const createItemAction = createItemRpc.createAction(
 			req: payloadRequest,
 		});
 		if (!gradebookResult.ok)
-			return badRequest({ error: "Gradebook not found for this course" });
+			return badRequest({ error: "Buku nilai tidak ditemukan untuk kursus ini" });
 		const gradebook = gradebookResult.value;
 
 		// Get next sort order
@@ -214,7 +214,7 @@ const createItemAction = createItemRpc.createAction(
 		});
 
 		if (!sortOrderResult.ok) {
-			return badRequest({ error: "Failed to get sort order" });
+			return badRequest({ error: "Gagal mendapatkan urutan pengurutan" });
 		}
 
 		const createResult = await tryCreateGradebookItem({
@@ -237,7 +237,7 @@ const createItemAction = createItemRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Gradebook item created successfully",
+			message: "Item buku nilai berhasil dibuat",
 		});
 	})!,
 );
@@ -258,7 +258,7 @@ const createCategoryAction = createCategoryRpc.createAction(
 			req: payloadRequest,
 		});
 		if (!gradebookResult.ok)
-			return badRequest({ error: "Gradebook not found for this course" });
+			return badRequest({ error: "Buku nilai tidak ditemukan untuk kursus ini" });
 		const gradebook = gradebookResult.value;
 
 		// Get next sort order
@@ -270,7 +270,7 @@ const createCategoryAction = createCategoryRpc.createAction(
 		});
 
 		if (!sortOrderResult.ok) {
-			return badRequest({ error: "Failed to get sort order" });
+			return badRequest({ error: "Gagal mendapatkan urutan pengurutan" });
 		}
 
 		const createResult = await tryCreateGradebookCategory({
@@ -288,7 +288,7 @@ const createCategoryAction = createCategoryRpc.createAction(
 		}
 		return ok({
 			success: true,
-			message: "Gradebook category created successfully",
+			message: "Kategori buku nilai berhasil dibuat",
 		});
 	})!,
 );
@@ -319,7 +319,7 @@ const updateItemAction = updateItemRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Gradebook item updated successfully",
+			message: "Item buku nilai berhasil diperbarui",
 		});
 	})!,
 );
@@ -346,7 +346,7 @@ const updateCategoryAction = updateCategoryRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Gradebook category updated successfully",
+			message: "Kategori buku nilai berhasil diperbarui",
 		});
 	})!,
 );
@@ -442,7 +442,7 @@ const deleteItemAction = deleteItemRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Gradebook item deleted successfully",
+			message: "Item buku nilai berhasil dihapus",
 		});
 	})!,
 );
@@ -465,7 +465,7 @@ const deleteCategoryAction = deleteCategoryRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Gradebook category deleted successfully",
+			message: "Kategori buku nilai berhasil dihapus",
 		});
 	})!,
 );
@@ -507,14 +507,14 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 	if (actionData && "success" in actionData && actionData.success) {
 		if ("message" in actionData) {
 			notifications.show({
-				title: "Success",
+				title: "Berhasil",
 				message: actionData.message,
 				color: "green",
 			});
 		}
 	} else if (actionData && "error" in actionData) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData.error,
 			color: "red",
 		});

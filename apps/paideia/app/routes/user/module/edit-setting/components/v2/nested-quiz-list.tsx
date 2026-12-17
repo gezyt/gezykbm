@@ -53,7 +53,7 @@ function ContainerSettingsForm({
 			<Stack gap="md">
 				<Checkbox
 					{...form.getInputProps("sequentialOrder", { type: "checkbox" })}
-					label="Sequential Order (Quizzes must be completed in order)"
+					label="Urutan Berurutan (Kuis harus diselesaikan secara berurutan)"
 				/>
 
 				<Button
@@ -61,7 +61,7 @@ function ContainerSettingsForm({
 					loading={isUpdatingSettings}
 					disabled={!form.isDirty()}
 				>
-					Save Container Settings
+					Simpan Pengaturan Wadah
 				</Button>
 			</Stack>
 		</form>
@@ -87,21 +87,21 @@ export function NestedQuizList({ moduleId, quizConfig }: NestedQuizListProps) {
 	return (
 		<Stack gap="md">
 			<Title order={4}>
-				Nested Quizzes <AddNestedQuizButton moduleId={moduleId} />
+				Kuis Bersarang <AddNestedQuizButton moduleId={moduleId} />
 			</Title>
 			{/* Container Settings */}
 			<ContainerSettingsForm moduleId={moduleId} quizConfig={quizConfig} />
 
 			{nestedQuizzes.length === 0 ? (
 				<Paper withBorder p="xl" radius="md">
-					<p>No quizzes yet. Add a quiz above.</p>
+					<p>Belum ada kuis. Tambahkan kuis di atas.</p>
 				</Paper>
 			) : (
 				<Tabs value={activeTab} onChange={setActiveTab}>
 					<Tabs.List>
 						{nestedQuizzes.map((quiz) => (
 							<Tabs.Tab key={quiz.id} value={quiz.id}>
-								{quiz.title || `Quiz ${nestedQuizzes.indexOf(quiz) + 1}`}
+								{quiz.title || `Kuis ${nestedQuizzes.indexOf(quiz) + 1}`}
 							</Tabs.Tab>
 						))}
 					</Tabs.List>
@@ -111,7 +111,7 @@ export function NestedQuizList({ moduleId, quizConfig }: NestedQuizListProps) {
 							<Stack gap="md">
 								<Group justify="space-between">
 									<Title order={5}>
-										{quiz.title || `Quiz ${nestedQuizzes.indexOf(quiz) + 1}`}
+										{quiz.title || `Kuis ${nestedQuizzes.indexOf(quiz) + 1}`}
 									</Title>
 									<RemoveNestedQuizButton
 										moduleId={moduleId}

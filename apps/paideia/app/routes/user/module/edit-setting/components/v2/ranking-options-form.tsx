@@ -54,10 +54,10 @@ export function RankingOptionsForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Ranking Items</Title>
+				<Title order={5}>Item Peringkat</Title>
 				<Group justify="space-between">
 					<Text size="sm" fw={500}>
-						Items (Drag to reorder in correct order)
+						Item (Seret untuk mengurutkan dengan benar)
 					</Text>
 					<Button
 						size="compact-sm"
@@ -73,7 +73,7 @@ export function RankingOptionsForm({
 							form.setFieldValue("correctOrder", [...orderedKeys, nextKey]);
 						}}
 					>
-						Add Item
+						Tambah Item
 					</Button>
 				</Group>
 
@@ -109,7 +109,7 @@ export function RankingOptionsForm({
 				))}
 
 				<Button type="submit" loading={isLoading}>
-					Save Ranking
+					Simpan Peringkat
 				</Button>
 			</Stack>
 		</form>

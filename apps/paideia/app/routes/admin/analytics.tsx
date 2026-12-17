@@ -59,7 +59,7 @@ export async function loader({ context }: Route.LoaderArgs) {
 	const currentUser =
 		userSession.effectiveUser ?? userSession.authenticatedUser;
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can access this area");
+		throw new ForbiddenResponse("Hanya admin yang dapat mengakses area ini");
 	}
 
 	const settings = await tryGetAnalyticsSettings({
@@ -70,7 +70,7 @@ export async function loader({ context }: Route.LoaderArgs) {
 	});
 
 	if (!settings.ok) {
-		throw new ForbiddenResponse("Failed to get analytics settings");
+		throw new ForbiddenResponse("Gagal mengambil pengaturan analitik");
 	}
 
 	const scripts =
@@ -96,7 +96,7 @@ const updateAnalyticsSettingsRpc = createActionRpc({
 		additionalJsScripts: z
 			.array(
 				z.object({
-					src: z.string().url("Must be a valid URL"),
+					src: z.string().url("Harus berupa URL yang valid"),
 					defer: z.boolean().optional(),
 					async: z.boolean().optional(),
 					dataWebsiteId: z.string().optional(),
@@ -121,7 +121,7 @@ const updateAnalyticsSettingsAction = updateAnalyticsSettingsRpc.createAction(
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 		if (currentUser.role !== "admin") {
-			return forbidden({ error: "Only admins can access this area" });
+			return forbidden({ error: "Hanya admin yang dapat mengakses area ini" });
 		}
 
 		const updateResult = await tryUpdateAnalyticsSettings({
@@ -156,8 +156,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Analytics settings updated",
-			message: "Your changes have been saved.",
+			title: "Pengaturan analitik diperbarui",
+			message: "Perubahan Anda telah disimpan.",
 			color: "green",
 		});
 	} else if (
@@ -166,7 +166,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData?.status === StatusCode.Forbidden
 	) {
 		notifications.show({
-			title: "Failed to update",
+			title: "Gagal memperbarui",
 			message: actionData.error,
 			color: "red",
 		});
@@ -217,13 +217,13 @@ function AnalyticsScriptCard({
 			}}
 		>
 			<Group justify="space-between" align="flex-start">
-				<Text fw={500}>Script {index + 1}</Text>
+				<Text fw={500}>Skrip {index + 1}</Text>
 				<Group gap="xs" wrap="nowrap">
 					<ActionIcon
 						variant="subtle"
 						onClick={onMoveUp}
 						disabled={index === 0}
-						aria-label="Move up"
+						aria-label="Pindah ke atas"
 					>
 						<IconArrowUp size={16} />
 					</ActionIcon>
@@ -231,7 +231,7 @@ function AnalyticsScriptCard({
 						variant="subtle"
 						onClick={onMoveDown}
 						disabled={index === totalScripts - 1}
-						aria-label="Move down"
+						aria-label="Pindah ke bawah"
 					>
 						<IconArrowDown size={16} />
 					</ActionIcon>
@@ -239,7 +239,7 @@ function AnalyticsScriptCard({
 						variant="subtle"
 						color="red"
 						onClick={onRemove}
-						aria-label="Remove"
+						aria-label="Hapus"
 					>
 						<IconTrash size={16} />
 					</ActionIcon>
@@ -248,13 +248,13 @@ function AnalyticsScriptCard({
 			<TextInput
 				{...form.getInputProps(`scripts.${index}.src`)}
 				key={form.key(`scripts.${index}.src`)}
-				label="Script URL"
+				label="URL Skrip"
 				placeholder="https://cloud.umami.is/script.js"
 				required
 				error={
 					form.getValues().scripts[index]?.src &&
 					!form.getValues().scripts[index]?.src.match(/^https?:\/\/.+/)
-						? "Must be a valid HTTP or HTTPS URL"
+						? "Harus berupa URL HTTP atau HTTPS yang valid"
 						: undefined
 				}
 			/>
@@ -264,38 +264,38 @@ function AnalyticsScriptCard({
 						type: "checkbox",
 					})}
 					key={form.key(`scripts.${index}.defer`)}
-					label="Defer"
+					label="Tunda (defer)"
 				/>
 				<Checkbox
 					{...form.getInputProps(`scripts.${index}.async`, {
 						type: "checkbox",
 					})}
 					key={form.key(`scripts.${index}.async`)}
-					label="Async"
+					label="Asinkron (async)"
 				/>
 			</Group>
 			<TextInput
 				{...form.getInputProps(`scripts.${index}.dataWebsiteId`)}
 				key={form.key(`scripts.${index}.dataWebsiteId`)}
-				label="Data Website ID (for Umami)"
+				label="ID Situs Web Data (untuk Umami)"
 				placeholder="63b7582a-1ce5-46fd-8635-612cbba6cd1c"
 			/>
 			<TextInput
 				{...form.getInputProps(`scripts.${index}.dataDomain`)}
 				key={form.key(`scripts.${index}.dataDomain`)}
-				label="Data Domain (for Plausible)"
+				label="Domain Data (untuk Plausible)"
 				placeholder="example.com"
 			/>
 			<TextInput
 				{...form.getInputProps(`scripts.${index}.dataSite`)}
 				key={form.key(`scripts.${index}.dataSite`)}
-				label="Data Site (for Fathom)"
+				label="Situs Data (untuk Fathom)"
 				placeholder="ABCDEFGH"
 			/>
 			<TextInput
 				{...form.getInputProps(`scripts.${index}.dataMeasurementId`)}
 				key={form.key(`scripts.${index}.dataMeasurementId`)}
-				label="Data Measurement ID (for Google Analytics)"
+				label="ID Pengukuran Data (untuk Google Analytics)"
 				placeholder="G-XXXXXXXXXX"
 			/>
 		</Stack>
@@ -398,25 +398,26 @@ export default function AdminAnalytics({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Stack gap="md" my="lg">
-			<title>Analytics Scripts | Admin | Paideia LMS</title>
+			<title>Skrip Analitik | Admin | GezyKBM</title>
 			<meta
 				name="description"
-				content="Add external JavaScript script tags that will be loaded on all pages. Scripts are loaded in the order listed. Only external scripts with src attribute are allowed for security. Common analytics providers include Plausible, Umami, Google Analytics, and Fathom."
+				content="Tambahkan tag skrip JavaScript eksternal yang akan dimuat di semua halaman. Skrip dimuat sesuai urutan yang tercantum. Hanya skrip eksternal dengan atribut src yang diizinkan demi keamanan. Penyedia analitik yang umum meliputi Plausible, Umami, Google Analytics, dan Fathom."
 			/>
 			<meta
 				property="og:title"
-				content="Analytics Scripts | Admin | Paideia LMS"
+				content="Skrip Analitik | Admin | GezyKBM"
 			/>
 			<meta
 				property="og:description"
-				content="Add external JavaScript script tags that will be loaded on all pages. Scripts are loaded in the order listed. Only external scripts with src attribute are allowed for security. Common analytics providers include Plausible, Umami, Google Analytics, and Fathom."
+				content="Tambahkan tag skrip JavaScript eksternal yang akan dimuat di semua halaman. Skrip dimuat sesuai urutan yang tercantum. Hanya skrip eksternal dengan atribut src yang diizinkan demi keamanan. Penyedia analitik yang umum meliputi Plausible, Umami, Google Analytics, dan Fathom."
 			/>
-			<Title order={2}>Analytics Scripts</Title>
+			<Title order={2}>Skrip Analitik</Title>
 			<Text c="dimmed" size="sm">
-				Add external JavaScript script tags that will be loaded on all pages.
-				Scripts are loaded in the order listed. Only external scripts with src
-				attribute are allowed for security. Common analytics providers include
-				Plausible, Umami, Google Analytics, and Fathom.
+				Tambahkan tag skrip JavaScript eksternal yang akan dimuat di semua
+				halaman. Skrip dimuat sesuai urutan yang tercantum. Hanya skrip
+				eksternal dengan atribut src yang diizinkan demi keamanan. Penyedia
+				analitik yang umum meliputi Plausible, Umami, Google Analytics, dan
+				Fathom.
 			</Text>
 			<form
 				method="post"
@@ -491,16 +492,17 @@ export default function AdminAnalytics({ loaderData }: Route.ComponentProps) {
 						onClick={addScript}
 						type="button"
 					>
-						Add Script
+						Tambah Skrip
 					</Button>
 					{scripts.length === 0 && (
 						<Text c="dimmed" size="sm" ta="center" py="md">
-							No scripts configured. Click "Add Script" to add one.
+							Belum ada skrip yang dikonfigurasi. Klik "Tambah Skrip" untuk
+							menambahkannya.
 						</Text>
 					)}
 					<Group justify="flex-start" mt="sm">
 						<Button type="submit" loading={isLoading}>
-							Save changes
+							Simpan perubahan
 						</Button>
 					</Group>
 				</Stack>

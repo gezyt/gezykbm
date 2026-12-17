@@ -28,14 +28,16 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		userSession.effectiveUser || userSession.authenticatedUser;
 
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can view cron jobs");
+		throw new ForbiddenResponse(
+			"Hanya admin yang dapat melihat pekerjaan cron",
+		);
 	}
 
 	const cronJobsResult = await tryGetCronJobs({ payload, req: payloadRequest });
 
 	if (!cronJobsResult.ok) {
 		throw new InternalServerErrorResponse(
-			`Failed to get cron jobs: ${cronJobsResult.error.message}`,
+			`Gagal mengambil pekerjaan cron: ${cronJobsResult.error.message}`,
 		);
 	}
 
@@ -48,22 +50,22 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
 function getStatusBadge(isActive: boolean) {
 	if (isActive) {
-		return <Badge color="green">Active</Badge>;
+		return <Badge color="green">Aktif</Badge>;
 	}
-	return <Badge color="gray">Inactive</Badge>;
+	return <Badge color="gray">Tidak Aktif</Badge>;
 }
 
 function getJobName(taskSlug: string | null, queue: string | null): string {
 	if (taskSlug) {
 		if (taskSlug === "sandboxReset") {
-			return "Task: sandboxReset";
+			return "Tugas: sandboxReset";
 		}
-		return `Task: ${taskSlug}`;
+		return `Tugas: ${taskSlug}`;
 	}
 	if (queue) {
-		return `Queue: ${queue}`;
+		return `Antrean: ${queue}`;
 	}
-	return "Unknown";
+	return "Tidak diketahui";
 }
 
 export default function CronJobsPage({ loaderData }: Route.ComponentProps) {
@@ -97,7 +99,7 @@ export default function CronJobsPage({ loaderData }: Route.ComponentProps) {
 			</Table.Td>
 			<Table.Td>
 				<Badge variant="light" color={job.type === "task" ? "blue" : "gray"}>
-					{job.type === "task" ? "Task" : "Queue"}
+					{job.type === "task" ? "Tugas" : "Antrean"}
 				</Badge>
 			</Table.Td>
 			<Table.Td>
@@ -119,24 +121,27 @@ export default function CronJobsPage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Box pt="xl">
-			<title>Cron Jobs | Admin | Paideia LMS</title>
+			<title>Pekerjaan Cron | Admin | GezyKBM</title>
 			<meta
 				name="description"
-				content="View and monitor cron jobs in Paideia LMS"
+				content="Lihat dan pantau pekerjaan cron di GezyKBM"
 			/>
-			<meta property="og:title" content="Cron Jobs | Admin | Paideia LMS" />
+			<meta
+				property="og:title"
+				content="Pekerjaan Cron | Admin | GezyKBM"
+			/>
 			<meta
 				property="og:description"
-				content="View and monitor cron jobs in Paideia LMS"
+				content="Lihat dan pantau pekerjaan cron di GezyKBM"
 			/>
 
 			<Stack gap="lg">
 				<div>
-					<Title order={1}>Cron Jobs</Title>
+					<Title order={1}>Pekerjaan Cron</Title>
 					{!cronEnabled && (
 						<Text c="orange" size="sm" mt="xs">
-							Note: Cron jobs are currently disabled (cron: false). Jobs are
-							configured but not running.
+							Catatan: Pekerjaan cron saat ini dinonaktifkan (cron: false).
+							Pekerjaan sudah dikonfigurasi tetapi tidak berjalan.
 						</Text>
 					)}
 				</div>
@@ -146,20 +151,22 @@ export default function CronJobsPage({ loaderData }: Route.ComponentProps) {
 						<Table>
 							<Table.Thead>
 								<Table.Tr>
-									<Table.Th>Name</Table.Th>
-									<Table.Th>Pattern</Table.Th>
-									<Table.Th>Type</Table.Th>
-									<Table.Th>Queue</Table.Th>
+									<Table.Th>Nama</Table.Th>
+									<Table.Th>Pola</Table.Th>
+									<Table.Th>Jenis</Table.Th>
+									<Table.Th>Antrean</Table.Th>
 									<Table.Th>Status</Table.Th>
-									<Table.Th>Next Run</Table.Th>
-									<Table.Th>Previous Run</Table.Th>
+									<Table.Th>Jalankan Berikutnya</Table.Th>
+									<Table.Th>Jalankan Sebelumnya</Table.Th>
 								</Table.Tr>
 							</Table.Thead>
 							<Table.Tbody>{rows}</Table.Tbody>
 						</Table>
 					) : (
 						<Box p="md" style={{ textAlign: "center" }}>
-							<Text c="dimmed">No cron jobs configured</Text>
+							<Text c="dimmed">
+								Tidak ada pekerjaan cron yang dikonfigurasi
+							</Text>
 						</Box>
 					)}
 				</Paper>
@@ -168,10 +175,10 @@ export default function CronJobsPage({ loaderData }: Route.ComponentProps) {
 					<Stack gap="md">
 						<div>
 							<Title order={2} size="h3">
-								Job History
+								Riwayat Pekerjaan
 							</Title>
 							<Text c="dimmed" size="sm" mt="xs">
-								Recent execution history of cron jobs
+								Riwayat eksekusi pekerjaan cron terbaru
 							</Text>
 						</div>
 
@@ -179,13 +186,13 @@ export default function CronJobsPage({ loaderData }: Route.ComponentProps) {
 							<Table>
 								<Table.Thead>
 									<Table.Tr>
-										<Table.Th>Job</Table.Th>
-										<Table.Th>Task Slug</Table.Th>
-										<Table.Th>Queue</Table.Th>
-										<Table.Th>Executed At</Table.Th>
-										<Table.Th>Completed At</Table.Th>
-										<Table.Th>State</Table.Th>
-										<Table.Th>Error</Table.Th>
+										<Table.Th>Pekerjaan</Table.Th>
+										<Table.Th>Slug Tugas</Table.Th>
+										<Table.Th>Antrean</Table.Th>
+										<Table.Th>Dijalankan Pada</Table.Th>
+										<Table.Th>Selesai Pada</Table.Th>
+										<Table.Th>Keadaan</Table.Th>
+										<Table.Th>Kesalahan</Table.Th>
 									</Table.Tr>
 								</Table.Thead>
 								<Table.Tbody>
@@ -220,7 +227,7 @@ export default function CronJobsPage({ loaderData }: Route.ComponentProps) {
 												<Badge
 													color={entry.state === "succeeded" ? "green" : "red"}
 												>
-													{entry.state === "succeeded" ? "Succeeded" : "Failed"}
+													{entry.state === "succeeded" ? "Berhasil" : "Gagal"}
 												</Badge>
 											</Table.Td>
 											<Table.Td>
@@ -237,8 +244,8 @@ export default function CronJobsPage({ loaderData }: Route.ComponentProps) {
 																	? "text"
 																	: "json"
 															}
-															copyLabel="Copy error"
-															copiedLabel="Copied!"
+															copyLabel="Salin kesalahan"
+															copiedLabel="Tersalin!"
 															radius="md"
 														/>
 													</Box>
@@ -254,7 +261,9 @@ export default function CronJobsPage({ loaderData }: Route.ComponentProps) {
 							</Table>
 						) : (
 							<Box p="md" style={{ textAlign: "center" }}>
-								<Text c="dimmed">No job history available</Text>
+								<Text c="dimmed">
+									Tidak ada riwayat pekerjaan yang tersedia
+								</Text>
 							</Box>
 						)}
 					</Stack>

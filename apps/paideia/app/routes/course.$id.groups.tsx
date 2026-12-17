@@ -58,7 +58,7 @@ const createActionRpc = typeCreateActionRpc<Route.ActionArgs>({
 
 const createGroupRpc = createActionRpc({
 	formDataSchema: z.object({
-		name: z.string().min(1, "Group name is required"),
+		name: z.string().min(1, "Nama kelompok wajib diisi"),
 		description: z.string().optional(),
 		parent: z.string().optional(),
 		color: z.string().optional(),
@@ -80,7 +80,7 @@ function GroupMemberList({ members }: { members: Enrollment[] }) {
 	if (members.length === 0) {
 		return (
 			<Text size="sm" c="dimmed">
-				No members
+				Tidak ada anggota
 			</Text>
 		);
 	}
@@ -115,7 +115,7 @@ function GroupMemberList({ members }: { members: Enrollment[] }) {
 			</Avatar.Group>
 			{remainingCount > 0 && (
 				<Text size="xs" c="dimmed">
-					+{remainingCount} more
+					+{remainingCount} lainnya
 				</Text>
 			)}
 		</Group>
@@ -130,12 +130,12 @@ export const loader = createRouteLoader()(async ({ context }) => {
 	const courseContext = context.get(courseContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak diizinkan");
 	}
 
 	// Get course view data using the course context
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	const currentUser =
@@ -163,7 +163,7 @@ const createGroupAction = createGroupRpc.createAction(
 		const { courseId } = params;
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak diizinkan" });
 		}
 
 		const createResult = await tryCreateGroup({
@@ -182,7 +182,7 @@ const createGroupAction = createGroupRpc.createAction(
 			return badRequest({ error: createResult.error.message });
 		}
 
-		return ok({ success: true, message: "Group created successfully" });
+		return ok({ success: true, message: "Kelompok berhasil dibuat" });
 	},
 );
 
@@ -194,7 +194,7 @@ const deleteGroupAction = deleteGroupRpc.createAction(
 		const userSession = context.get(userContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak diizinkan" });
 		}
 
 		const deleteResult = await tryDeleteGroup({
@@ -207,7 +207,7 @@ const deleteGroupAction = deleteGroupRpc.createAction(
 			return badRequest({ error: deleteResult.error.message });
 		}
 
-		return ok({ success: true, message: "Group deleted successfully" });
+		return ok({ success: true, message: "Kelompok berhasil dihapus" });
 	},
 );
 
@@ -228,7 +228,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
+			title: "Berhasil",
 			message: actionData.message,
 			color: "green",
 		});
@@ -237,7 +237,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData?.status === StatusCode.Unauthorized
 	) {
 		notifications.show({
-			title: "Error",
+			title: "Kesalahan",
 			message: actionData.error,
 			color: "red",
 		});
@@ -300,35 +300,35 @@ function CreateGroupModal({ courseId, groups }: CreateGroupModalProps) {
 				onClick={openCreateModal}
 				loading={isCreatingGroup}
 			>
-				Create Group
+				Buat Kelompok
 			</Button>
 
 			<Modal
 				opened={opened}
 				onClose={closeCreateModal}
-				title="Create Group"
+				title="Buat Kelompok"
 				size="md"
 			>
 				<Stack gap="md">
 					<TextInput
-						label="Group Name"
-						placeholder="Enter group name"
+						label="Nama Kelompok"
+						placeholder="Masukkan nama kelompok"
 						required
 						value={groupName}
 						onChange={(e) => setGroupName(e.currentTarget.value)}
 					/>
 
 					<Textarea
-						label="Description"
-						placeholder="Enter group description (optional)"
+						label="Deskripsi"
+						placeholder="Masukkan deskripsi kelompok (opsional)"
 						value={groupDescription}
 						onChange={(e) => setGroupDescription(e.currentTarget.value)}
 						rows={3}
 					/>
 
 					<Select
-						label="Parent Group"
-						placeholder="Select parent group (optional)"
+						label="Kelompok Induk"
+						placeholder="Pilih kelompok induk (opsional)"
 						data={parentGroupOptions}
 						value={groupParent}
 						onChange={setGroupParent}
@@ -337,15 +337,15 @@ function CreateGroupModal({ courseId, groups }: CreateGroupModalProps) {
 					/>
 
 					<ColorInput
-						label="Color"
-						placeholder="Pick a color (optional)"
+						label="Warna"
+						placeholder="Pilih warna (opsional)"
 						value={groupColor}
 						onChange={setGroupColor}
 					/>
 
 					<NumberInput
-						label="Maximum Members"
-						placeholder="Leave empty for unlimited"
+						label="Jumlah Anggota Maksimum"
+						placeholder="Kosongkan untuk tanpa batas"
 						value={groupMaxMembers}
 						onChange={setGroupMaxMembers}
 						min={1}
@@ -353,14 +353,14 @@ function CreateGroupModal({ courseId, groups }: CreateGroupModalProps) {
 
 					<Group justify="flex-end" mt="md">
 						<Button variant="subtle" onClick={closeCreateModal}>
-							Cancel
+							Batal
 						</Button>
 						<Button
 							onClick={handleCreateGroup}
 							disabled={!groupName}
 							loading={isCreatingGroup}
 						>
-							Create Group
+							Buat Kelompok
 						</Button>
 					</Group>
 				</Stack>
@@ -383,7 +383,7 @@ function DeleteGroupActionIcon({
 	const handleDeleteGroup = async () => {
 		if (
 			window.confirm(
-				"Are you sure you want to delete this group? This action cannot be undone.",
+				"Apakah Anda yakin ingin menghapus kelompok ini? Tindakan ini tidak dapat dibatalkan.",
 			)
 		) {
 			await deleteGroup({
@@ -419,14 +419,14 @@ export default function CourseGroupsPage({ loaderData }: Route.ComponentProps) {
 	return (
 		<Stack gap="md">
 			<Group justify="space-between">
-				<Title order={3}>Course Groups</Title>
+				<Title order={3}>Kelompok Kursus</Title>
 				{canManage && <CreateGroupModal courseId={course.id} groups={groups} />}
 			</Group>
 
 			{groups.length === 0 ? (
 				<Paper p="xl" withBorder>
 					<Text c="dimmed" ta="center">
-						No groups created yet. Click "Create Group" to add one.
+						Belum ada kelompok yang dibuat. Klik "Buat Kelompok" untuk menambahkannya.
 					</Text>
 				</Paper>
 			) : (
@@ -434,11 +434,11 @@ export default function CourseGroupsPage({ loaderData }: Route.ComponentProps) {
 					<Table striped highlightOnHover>
 						<Table.Thead>
 							<Table.Tr>
-								<Table.Th>Name</Table.Th>
-								<Table.Th>Path</Table.Th>
-								<Table.Th>Description</Table.Th>
-								<Table.Th>Members</Table.Th>
-								{canManage && <Table.Th>Actions</Table.Th>}
+								<Table.Th>Nama</Table.Th>
+								<Table.Th>Jalur</Table.Th>
+								<Table.Th>Deskripsi</Table.Th>
+								<Table.Th>Anggota</Table.Th>
+								{canManage && <Table.Th>Tindakan</Table.Th>}
 							</Table.Tr>
 						</Table.Thead>
 						<Table.Tbody>

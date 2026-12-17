@@ -62,13 +62,13 @@ import { GreetingHeader } from "./components/greeting-header";
 export function formatSchedule(schedule: string): string {
 	// Convert day names to abbreviations
 	const dayMap: Record<string, string> = {
-		Monday: "Mon",
-		Tuesday: "Tue",
-		Wednesday: "Wed",
-		Thursday: "Thu",
-		Friday: "Fri",
-		Saturday: "Sat",
-		Sunday: "Sun",
+		Monday: "Sen",
+		Tuesday: "Sel",
+		Wednesday: "Rab",
+		Thursday: "Kam",
+		Friday: "Jum",
+		Saturday: "Sab",
+		Sunday: "Min",
 	};
 
 	// Replace full day names with abbreviations
@@ -171,7 +171,7 @@ export const loader = createRouteLoaderWithParams(
 				overrideAccess: true,
 				req: payloadRequest,
 			}).getOrElse(() => {
-				throw new ForbiddenResponse("Failed to get registration settings");
+				throw new ForbiddenResponse("Gagal mengambil pengaturan pendaftaran");
 			});
 			showRegistrationButton = reg.showRegistrationButton;
 
@@ -259,7 +259,7 @@ export const loader = createRouteLoaderWithParams(
 			req: payloadRequest,
 		})
 			.getOrElse((_error) => {
-				throw new InternalServerErrorResponse("Failed to get recent notes");
+				throw new InternalServerErrorResponse("Gagal mengambil catatan terbaru");
 			})
 			.then((notes) => {
 				return notes.map((note) => {
@@ -881,8 +881,8 @@ function AuthenticatedDashboard({
 
 	const hour = new Date().getHours();
 	const greeting =
-		hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-	const userName = user.firstName || "there";
+		hour < 12 ? "Selamat pagi" : hour < 18 ? "Selamat siang" : "Selamat malam";
+	const userName = user.firstName || "di sana";
 
 	// Neon theme classNames for dark mode
 	const neonClassNames =
@@ -953,7 +953,7 @@ function AuthenticatedDashboard({
 								</ThemeIcon>
 								<Stack gap={4}>
 									<Text size="sm" c="dimmed">
-										Current Program
+										Program Saat Ini
 									</Text>
 									<Title order={3}>{program.name}</Title>
 									<Text size="sm" c="dimmed">
@@ -973,7 +973,7 @@ function AuthenticatedDashboard({
 								}
 								onClick={() => setShowCurriculumMap(!showCurriculumMap)}
 							>
-								{showCurriculumMap ? "Hide" : "Show"} Curriculum Map
+								{showCurriculumMap ? "Sembunyikan" : "Tampilkan"} Peta Kurikulum
 							</Button>
 						</Group>
 
@@ -981,11 +981,11 @@ function AuthenticatedDashboard({
 						<Stack gap="xs">
 							<Group justify="space-between">
 								<Text size="sm" fw={500}>
-									{program.completedCredits} of {program.totalCredits} credits
-									completed
+									{program.completedCredits} dari {program.totalCredits} kredit
+									selesai
 								</Text>
 								<Text size="sm" c="dimmed">
-									{program.totalCredits - program.completedCredits} remaining
+									{program.totalCredits - program.completedCredits} tersisa
 								</Text>
 							</Group>
 							<Progress
@@ -1001,9 +1001,9 @@ function AuthenticatedDashboard({
 							<Collapse in={showCurriculumMap}>
 								<Stack gap="md" pt="md">
 									<Group justify="space-between">
-										<Title order={4}>Curriculum Map</Title>
+										<Title order={4}>Peta Kurikulum</Title>
 										<Text size="sm" c="dimmed">
-											Track your program progress
+											Pantau kemajuan program Anda
 										</Text>
 									</Group>
 									<ReactFlowProvider>
@@ -1023,14 +1023,14 @@ function AuthenticatedDashboard({
 					<Grid.Col span={{ base: 12, lg: 8 }}>
 						<Stack gap="md">
 							<Group justify="space-between">
-								<Title order={3}>Recent Courses</Title>
+								<Title order={3}>Kursus Terbaru</Title>
 								<Button
 									component={Link}
 									to={href("/course")}
 									variant="subtle"
 									size="sm"
 								>
-									View All
+									Lihat Semua
 								</Button>
 							</Group>
 							<SimpleGrid cols={{ base: 1, sm: 2, md: 3 }}>
@@ -1080,7 +1080,7 @@ function AuthenticatedDashboard({
 																color="var(--mantine-color-dimmed)"
 															/>
 															<Text size="xs" c="dimmed" lineClamp={1}>
-																Start:{" "}
+																Mulai:{" "}
 																{formatDateTimeForDisplay(course.startDate, {
 																	style: "dayjs",
 																})}
@@ -1094,7 +1094,7 @@ function AuthenticatedDashboard({
 																color="var(--mantine-color-dimmed)"
 															/>
 															<Text size="xs" c="dimmed" lineClamp={1}>
-																End:{" "}
+																Selesai:{" "}
 																{formatDateTimeForDisplay(course.endDate, {
 																	style: "dayjs",
 																})}
@@ -1134,7 +1134,7 @@ function AuthenticatedDashboard({
 											{course.completionPercentage > 0 && (
 												<Stack gap="xs">
 													<Text size="sm" c="dimmed">
-														{course.completionPercentage}% complete
+														{course.completionPercentage}% selesai
 													</Text>
 													<Progress
 														value={course.completionPercentage}
@@ -1151,9 +1151,9 @@ function AuthenticatedDashboard({
 								<Paper withBorder p="xl" radius="md">
 									<Stack align="center" gap="md">
 										<IconBooks size={48} color="var(--mantine-color-dimmed)" />
-										<Text c="dimmed">No courses enrolled yet</Text>
+										<Text c="dimmed">Belum terdaftar di kursus mana pun</Text>
 										<Button component={Link} to={href("/course")}>
-											Browse Courses
+											Jelajahi Kursus
 										</Button>
 									</Stack>
 								</Paper>
@@ -1204,11 +1204,11 @@ function PublicDashboard({
 						</ThemeIcon>
 						<Stack gap="xs">
 							<Title order={1} size="h1">
-								Welcome to Paideia LMS
+								Selamat datang di GezyKBM
 							</Title>
 							<Text size="lg" c="dimmed" maw={600}>
-								A modern, flexible, and powerful Learning Management System
-								designed for the future of education
+								Sistem Manajemen Pembelajaran yang modern, fleksibel, dan canggih
+								yang dirancang untuk masa depan pendidikan
 							</Text>
 						</Stack>
 						<Group>
@@ -1218,7 +1218,7 @@ function PublicDashboard({
 								size="lg"
 								leftSection={<IconLogin size={20} />}
 							>
-								Login
+								Masuk
 							</Button>
 							{showRegistrationButton && (
 								<Button
@@ -1228,7 +1228,7 @@ function PublicDashboard({
 									variant="outline"
 									leftSection={<IconUserPlus size={20} />}
 								>
-									Register
+									Daftar
 								</Button>
 							)}
 						</Group>
@@ -1238,7 +1238,7 @@ function PublicDashboard({
 				{/* Featured Courses */}
 				{featuredCourses.length > 0 && (
 					<Stack gap="md">
-						<Title order={2}>Featured Courses</Title>
+						<Title order={2}>Kursus Unggulan</Title>
 						<SimpleGrid cols={{ base: 1, sm: 2, md: 3 }}>
 							{featuredCourses.map((course) => (
 								<Card
@@ -1280,17 +1280,17 @@ function PublicDashboard({
 
 				{/* Features Showcase */}
 				<Stack gap="md">
-					<Title order={2}>Platform Features</Title>
+					<Title order={2}>Fitur Platform</Title>
 					<SimpleGrid cols={{ base: 1, sm: 2, md: 4 }}>
 						<Card shadow="sm" padding="lg" radius="md" withBorder>
 							<Stack align="center" gap="sm" ta="center">
 								<ThemeIcon size="xl" radius="md" variant="light" color="blue">
 									<IconBooks size={28} />
 								</ThemeIcon>
-								<Text fw={500}>Course Management</Text>
+								<Text fw={500}>Pengelolaan Kursus</Text>
 								<Text size="sm" c="dimmed">
-									Organize and deliver content with hierarchical course
-									structures
+									Susun dan sampaikan materi dengan struktur kursus
+									berjenjang
 								</Text>
 							</Stack>
 						</Card>
@@ -1300,9 +1300,9 @@ function PublicDashboard({
 								<ThemeIcon size="xl" radius="md" variant="light" color="green">
 									<IconChartBar size={28} />
 								</ThemeIcon>
-								<Text fw={500}>Grade Tracking</Text>
+								<Text fw={500}>Pemantauan Nilai</Text>
 								<Text size="sm" c="dimmed">
-									Comprehensive gradebook with flexible grading categories
+									Buku nilai lengkap dengan kategori penilaian yang fleksibel
 								</Text>
 							</Stack>
 						</Card>
@@ -1312,9 +1312,9 @@ function PublicDashboard({
 								<ThemeIcon size="xl" radius="md" variant="light" color="orange">
 									<IconMessageCircle size={28} />
 								</ThemeIcon>
-								<Text fw={500}>Discussions</Text>
+								<Text fw={500}>Diskusi</Text>
 								<Text size="sm" c="dimmed">
-									Engage students with interactive discussion forums
+									Libatkan siswa dengan forum diskusi interaktif
 								</Text>
 							</Stack>
 						</Card>
@@ -1324,9 +1324,9 @@ function PublicDashboard({
 								<ThemeIcon size="xl" radius="md" variant="light" color="violet">
 									<IconFileText size={28} />
 								</ThemeIcon>
-								<Text fw={500}>Rich Content</Text>
+								<Text fw={500}>Konten Kaya</Text>
 								<Text size="sm" c="dimmed">
-									Create assignments, quizzes, and notes with powerful editors
+									Buat tugas, kuis, dan catatan dengan editor yang canggih
 								</Text>
 							</Stack>
 						</Card>
@@ -1336,9 +1336,9 @@ function PublicDashboard({
 								<ThemeIcon size="xl" radius="md" variant="light" color="red">
 									<IconUsers size={28} />
 								</ThemeIcon>
-								<Text fw={500}>User Management</Text>
+								<Text fw={500}>Pengelolaan Pengguna</Text>
 								<Text size="sm" c="dimmed">
-									Role-based access control with flexible permissions
+									Kontrol akses berbasis peran dengan izin yang fleksibel
 								</Text>
 							</Stack>
 						</Card>
@@ -1348,9 +1348,9 @@ function PublicDashboard({
 								<ThemeIcon size="xl" radius="md" variant="light" color="cyan">
 									<IconNotes size={28} />
 								</ThemeIcon>
-								<Text fw={500}>Personal Notes</Text>
+								<Text fw={500}>Catatan Pribadi</Text>
 								<Text size="sm" c="dimmed">
-									Keep track of learning with personal note-taking
+									Catat pembelajaran dengan catatan pribadi
 								</Text>
 							</Stack>
 						</Card>
@@ -1360,9 +1360,9 @@ function PublicDashboard({
 								<ThemeIcon size="xl" radius="md" variant="light" color="pink">
 									<IconSchool size={28} />
 								</ThemeIcon>
-								<Text fw={500}>Program Tracking</Text>
+								<Text fw={500}>Pemantauan Program</Text>
 								<Text size="sm" c="dimmed">
-									Visualize curriculum with prerequisite mapping
+									Visualisasikan kurikulum dengan pemetaan prasyarat
 								</Text>
 							</Stack>
 						</Card>
@@ -1372,9 +1372,9 @@ function PublicDashboard({
 								<ThemeIcon size="xl" radius="md" variant="light" color="yellow">
 									<IconCalendar size={28} />
 								</ThemeIcon>
-								<Text fw={500}>Calendar & Scheduling</Text>
+								<Text fw={500}>Kalender & Penjadwalan</Text>
 								<Text size="sm" c="dimmed">
-									Stay organized with integrated calendar and due dates
+									Tetap teratur dengan kalender terpadu dan tanggal tenggat
 								</Text>
 							</Stack>
 						</Card>
@@ -1387,19 +1387,19 @@ function PublicDashboard({
 
 export default function Index({ loaderData }: Route.ComponentProps) {
 	const title = loaderData.isAuthenticated
-		? "Dashboard | Paideia LMS"
-		: "Paideia LMS | Learning Management System";
+		? "Dasbor | GezyKBM"
+		: "GezyKBM | Sistem Manajemen Pembelajaran";
 	return (
 		<>
 			<title>{title}</title>
 			<meta
 				name="description"
-				content="Paideia Learning Management System - Modern, flexible, and powerful LMS for education"
+				content="Paideia, Sistem Manajemen Pembelajaran - LMS modern, fleksibel, dan canggih untuk pendidikan"
 			/>
 			<meta property="og:title" content={title} />
 			<meta
 				property="og:description"
-				content="Paideia Learning Management System - Modern, flexible, and powerful LMS for education"
+				content="Paideia, Sistem Manajemen Pembelajaran - LMS modern, fleksibel, dan canggih untuk pendidikan"
 			/>
 
 			{loaderData.isAuthenticated ? (

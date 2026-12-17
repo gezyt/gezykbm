@@ -98,7 +98,7 @@ export function QuestionsList({
 	return (
 		<Stack gap="md">
 			<Title order={5}>
-				Questions
+				Soal
 				<ActionIcon variant="subtle" onClick={() => setIsExpanded(!isExpanded)}>
 					{isExpanded ? (
 						<IconChevronUp size={16} />
@@ -118,7 +118,7 @@ export function QuestionsList({
 
 					{orderedQuestions.length === 0 ? (
 						<Paper withBorder p="xl" radius="md">
-							<p>No questions yet. Add a question above.</p>
+							<p>Belum ada soal. Tambahkan soal di atas.</p>
 						</Paper>
 					) : (
 						<DndContext
@@ -146,7 +146,7 @@ export function QuestionsList({
 									))}
 								</Stack>
 								<DragOverlay>
-									{activeQuestionId && <div>Dragging: {activeQuestionId}</div>}
+									{activeQuestionId && <div>Menyeret: {activeQuestionId}</div>}
 								</DragOverlay>
 							</SortableContext>
 						</DndContext>

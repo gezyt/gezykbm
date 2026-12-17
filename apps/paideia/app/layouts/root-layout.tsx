@@ -246,7 +246,7 @@ export function HeaderTabs({
 									src={href(`/api/media/file/:mediaId`, {
 										mediaId: logoMedia.id.toString(),
 									})}
-									alt="Paideia LMS"
+									alt="GezyKBM"
 									h={32}
 									fit="contain"
 									style={{
@@ -255,7 +255,7 @@ export function HeaderTabs({
 								/>
 							</Box>
 						) : (
-							<Text>Paideia LMS</Text>
+							<Text>GezyKBM</Text>
 						)}
 					</Box>
 					<Box style={{ flex: 1, display: "flex", justifyContent: "center" }}>

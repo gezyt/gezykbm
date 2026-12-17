@@ -47,7 +47,7 @@ interface FormableWhiteboardProps<T> {
  * @usage
  *
  * ```
- * <FormableWhiteboard form={form} formKey={form.key("whiteboardContent")} key={form.key("whiteboardContent")} label="Whiteboard Canvas" />
+ * <FormableWhiteboard form={form} formKey={form.key("whiteboardContent")} key={form.key("whiteboardContent")} label="Kanvas Papan Tulis" />
  * ```
  */
 export function FormableWhiteboard<T>({
@@ -137,14 +137,14 @@ export function FormableWhiteboard<T>({
 							theme={colorScheme === "dark" ? "dark" : "light"}
 							renderTopRightUI={() => (
 								<Tooltip
-									label={fullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+									label={fullscreen ? "Keluar Layar Penuh" : "Layar Penuh"}
 								>
 									<ActionIcon
 										onClick={toggle}
 										variant="default"
 										size="lg"
 										aria-label={
-											fullscreen ? "Exit fullscreen" : "Enter fullscreen"
+											fullscreen ? "Keluar layar penuh" : "Layar penuh"
 										}
 									>
 										{fullscreen ? (

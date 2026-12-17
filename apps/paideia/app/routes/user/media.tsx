@@ -128,7 +128,7 @@ export const loader = createRouteLoader({
 
 	// Check if user can access this data
 	if (userId !== currentUser.id && currentUser.role !== "admin") {
-		throw new ForbiddenResponse("You can only view your own media");
+		throw new ForbiddenResponse("Anda hanya dapat melihat media Anda sendiri");
 	}
 
 	// Get storage limit from system globals
@@ -242,21 +242,21 @@ const uploadAction = createUploadActionRpc.createAction(
 		const userSession = context.get(userContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak berwenang" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak berwenang" });
 		}
 
 		const userId = params.id ? Number(params.id) : currentUser.id;
 
 		// Check if user can access this data
 		if (userId !== currentUser.id && currentUser.role !== "admin") {
-			return unauthorized({ error: "You can only manage your own media" });
+			return unauthorized({ error: "Anda hanya dapat mengelola media Anda sendiri" });
 		}
 
 		// Get upload limit from system globals
@@ -265,13 +265,13 @@ const uploadAction = createUploadActionRpc.createAction(
 		const file = formData.file;
 
 		if (!file || !(file instanceof File)) {
-			return badRequest({ error: "File is required" });
+			return badRequest({ error: "Berkas wajib diisi" });
 		}
 
 		// Validate file size
 		if (maxFileSize !== undefined && file.size > maxFileSize) {
 			return badRequest({
-				error: `File size exceeds maximum allowed size of ${prettyBytes(maxFileSize)}`,
+				error: `Ukuran berkas melebihi ukuran maksimum yang diizinkan sebesar ${prettyBytes(maxFileSize)}`,
 			});
 		}
 
@@ -294,12 +294,12 @@ const uploadAction = createUploadActionRpc.createAction(
 
 		if (!createResult.ok) {
 			return badRequest({
-				error: createResult.error.message || "Failed to upload media",
+				error: createResult.error.message || "Gagal mengunggah media",
 			});
 		}
 
 		return ok({
-			message: "Media uploaded successfully",
+			message: "Media berhasil diunggah",
 		});
 	},
 );
@@ -312,26 +312,26 @@ const updateAction = createUpdateActionRpc.createAction(
 		const userSession = context.get(userContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak berwenang" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak berwenang" });
 		}
 
 		const userId = params.id ? Number(params.id) : currentUser.id;
 
 		// Check if user can access this data
 		if (userId !== currentUser.id && currentUser.role !== "admin") {
-			return unauthorized({ error: "You can only manage your own media" });
+			return unauthorized({ error: "Anda hanya dapat mengelola media Anda sendiri" });
 		}
 
 		const mediaId = Number(formData.mediaId);
 		if (Number.isNaN(mediaId)) {
-			return badRequest({ error: "Invalid media ID" });
+			return badRequest({ error: "ID media tidak valid" });
 		}
 
 		const transactionInfo = await handleTransactionId(payload, payloadRequest);
@@ -360,7 +360,7 @@ const updateAction = createUpdateActionRpc.createAction(
 				return unauthorized({
 					error:
 						deletePermission.reason ||
-						"You don't have permission to update this media",
+						"Anda tidak memiliki izin untuk memperbarui media ini",
 				});
 			}
 
@@ -399,7 +399,7 @@ const updateAction = createUpdateActionRpc.createAction(
 			}
 
 			return ok({
-				message: "Media updated successfully",
+				message: "Media berhasil diperbarui",
 			});
 		});
 	},
@@ -413,25 +413,25 @@ const deleteAction = createDeleteActionRpc.createAction(
 		const userSession = context.get(userContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak berwenang" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak berwenang" });
 		}
 
 		const userId = params.id ? Number(params.id) : currentUser.id;
 
 		// Check if user can access this data
 		if (userId !== currentUser.id && currentUser.role !== "admin") {
-			return unauthorized({ error: "You can only manage your own media" });
+			return unauthorized({ error: "Anda hanya dapat mengelola media Anda sendiri" });
 		}
 
 		if (formData.mediaIds.length === 0) {
-			return badRequest({ error: "At least one media ID is required" });
+			return badRequest({ error: "Minimal satu ID media diperlukan" });
 		}
 
 		// Fetch media records to check permissions
@@ -459,7 +459,7 @@ const deleteAction = createDeleteActionRpc.createAction(
 				return unauthorized({
 					error:
 						deletePermission.reason ||
-						"You don't have permission to delete this media",
+						"Anda tidak memiliki izin untuk menghapus media ini",
 				});
 			}
 		}
@@ -471,7 +471,7 @@ const deleteAction = createDeleteActionRpc.createAction(
 				(id) => !foundIds.includes(id),
 			);
 			return badRequest({
-				error: `Media records not found: ${missingIds.join(", ")}`,
+				error: `Catatan media tidak ditemukan: ${missingIds.join(", ")}`,
 			});
 		}
 
@@ -484,15 +484,15 @@ const deleteAction = createDeleteActionRpc.createAction(
 
 		if (!result.ok) {
 			return badRequest({
-				error: result.error?.message ?? "Failed to delete media",
+				error: result.error?.message ?? "Gagal menghapus media",
 			});
 		}
 
 		return ok({
 			message:
 				formData.mediaIds.length === 1
-					? "Media deleted successfully"
-					: `${formData.mediaIds.length} media files deleted successfully`,
+					? "Media berhasil dihapus"
+					: `${formData.mediaIds.length} berkas media berhasil dihapus`,
 		});
 	},
 );
@@ -512,20 +512,20 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Success",
-			message: actionData.message || "Operation completed successfully",
+			title: "Berhasil",
+			message: actionData.message || "Operasi berhasil diselesaikan",
 			color: "green",
 		});
 	} else if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
-			message: actionData.error || "Failed to process request",
+			title: "Galat",
+			message: actionData.error || "Gagal memproses permintaan",
 			color: "red",
 		});
 	} else if (actionData?.status === StatusCode.Unauthorized) {
 		notifications.show({
-			title: "Error",
-			message: actionData.error || "Unauthorized",
+			title: "Galat",
+			message: actionData.error || "Tidak berwenang",
 			color: "red",
 		});
 	}
@@ -626,8 +626,8 @@ function UploadButton({
 
 			if (!allAcceptedTypes.includes(file.type)) {
 				notifications.show({
-					title: "Upload failed",
-					message: "File type not supported",
+					title: "Unggahan gagal",
+					message: "Jenis berkas tidak didukung",
 					color: "red",
 				});
 				return;
@@ -636,8 +636,8 @@ function UploadButton({
 			// Validate file size using server-provided limit
 			if (uploadLimit !== undefined && file.size > uploadLimit) {
 				notifications.show({
-					title: "Upload failed",
-					message: `File size exceeds maximum allowed size of ${prettyBytes(uploadLimit)}`,
+					title: "Unggahan gagal",
+					message: `Ukuran berkas melebihi ukuran maksimum yang diizinkan sebesar ${prettyBytes(uploadLimit)}`,
 					color: "red",
 				});
 				return;
@@ -658,7 +658,7 @@ function UploadButton({
 	return (
 		<>
 			<Button leftSection={<IconPlus size={16} />} onClick={handleUploadClick}>
-				Upload
+				Unggah
 			</Button>
 			<input
 				id={fileInputId}
@@ -705,11 +705,11 @@ function MediaHeader({
 	return (
 		<Group justify="space-between" align="center">
 			<Title order={1}>
-				{isOwnProfile ? "My Media Drive" : `${fullName}'s Media Drive`}
+				{isOwnProfile ? "Penyimpanan Media Saya" : `Penyimpanan Media ${fullName}`}
 			</Title>
 			<Group gap="md">
 				<Text size="sm" c="dimmed">
-					{totalDocs} file{totalDocs !== 1 ? "s" : ""}
+					{totalDocs} berkas
 				</Text>
 				{isOwnProfile && (
 					<UploadButton userId={userId} uploadLimit={uploadLimit} />
@@ -721,7 +721,7 @@ function MediaHeader({
 							label: (
 								<Group gap="xs" w={64}>
 									<IconLayoutGrid size={16} />
-									<Text size="sm">Card</Text>
+									<Text size="sm">Kartu</Text>
 								</Group>
 							),
 						},
@@ -730,7 +730,7 @@ function MediaHeader({
 							label: (
 								<Group gap="xs" w={64}>
 									<IconList size={16} />
-									<Text size="sm">Table</Text>
+									<Text size="sm">Tabel</Text>
 								</Group>
 							),
 						},
@@ -802,7 +802,7 @@ function BatchActions({ userId }: { userId: number }) {
 
 		if (
 			!window.confirm(
-				`Are you sure you want to delete ${selectedCardIds.length} media file${selectedCardIds.length !== 1 ? "s" : ""}? This action cannot be undone.`,
+				`Apakah Anda yakin ingin menghapus ${selectedCardIds.length} berkas media? Tindakan ini tidak dapat dibatalkan.`,
 			)
 		) {
 			return;
@@ -821,7 +821,7 @@ function BatchActions({ userId }: { userId: number }) {
 	return (
 		<Group justify="space-between" align="center">
 			<Text size="sm" c="dimmed">
-				{selectedCount} file{selectedCount !== 1 ? "s" : ""} selected
+				{selectedCount} berkas dipilih
 			</Text>
 			<Group gap="xs">
 				<Menu shadow="md">
@@ -836,7 +836,7 @@ function BatchActions({ userId }: { userId: number }) {
 							color="red"
 							onClick={handleDelete}
 						>
-							Delete {selectedCount} file{selectedCount !== 1 ? "s" : ""}
+							Hapus {selectedCount} berkas
 						</Menu.Item>
 					</Menu.Dropdown>
 				</Menu>
@@ -880,10 +880,10 @@ function AudioPreview({
 					<track
 						kind="captions"
 						src="data:text/vtt;base64,V0VCVlRUCg=="
-						label="No captions available"
+						label="Tidak ada keterangan tersedia"
 						default={false}
 					/>
-					Your browser does not support the audio element.
+					Peramban Anda tidak mendukung elemen audio.
 				</audio>
 			</Group>
 		);
@@ -898,10 +898,10 @@ function AudioPreview({
 				<track
 					kind="captions"
 					src="data:text/vtt;base64,V0VCVlRUCg=="
-					label="No captions available"
+					label="Tidak ada keterangan tersedia"
 					default={false}
 				/>
-				Your browser does not support the audio element.
+				Peramban Anda tidak mendukung elemen audio.
 			</audio>
 			<Text size="sm" c="dimmed">
 				{filename}
@@ -947,10 +947,10 @@ function VideoPreview({
 					<track
 						kind="captions"
 						src="data:text/vtt;base64,V0VCVlRUCg=="
-						label="No captions available"
+						label="Tidak ada keterangan tersedia"
 						default={false}
 					/>
-					Your browser does not support the video element.
+					Peramban Anda tidak mendukung elemen video.
 				</video>
 			</Group>
 		);
@@ -969,10 +969,10 @@ function VideoPreview({
 				<track
 					kind="captions"
 					src="data:text/vtt;base64,V0VCVlRUCg=="
-					label="No captions available"
+					label="Tidak ada keterangan tersedia"
 					default={false}
 				/>
-				Your browser does not support the video element.
+				Peramban Anda tidak mendukung elemen video.
 			</video>
 			<Text size="sm" c="dimmed">
 				{filename}
@@ -1004,7 +1004,7 @@ export const MediaRenameModal = forwardRef<
 		},
 		validate: {
 			filename: (value) =>
-				!value || value.trim().length === 0 ? "Filename is required" : null,
+				!value || value.trim().length === 0 ? "Nama berkas wajib diisi" : null,
 		},
 	});
 
@@ -1028,14 +1028,14 @@ export const MediaRenameModal = forwardRef<
 			opened={opened}
 			onClose={() => setOpened(false)}
 			onExitTransitionEnd={() => form.reset()}
-			title="Rename File"
+			title="Ganti Nama Berkas"
 			centered
 		>
 			<form onSubmit={handleSubmit}>
 				<Stack gap="md">
 					<TextInput
-						label="Filename"
-						placeholder="Enter new filename"
+						label="Nama Berkas"
+						placeholder="Masukkan nama berkas baru"
 						{...form.getInputProps("filename")}
 					/>
 					<Group justify="flex-end">
@@ -1044,9 +1044,9 @@ export const MediaRenameModal = forwardRef<
 							onClick={() => setOpened(false)}
 							type="button"
 						>
-							Cancel
+							Batal
 						</Button>
-						<Button type="submit">Rename</Button>
+						<Button type="submit">Ganti Nama</Button>
 					</Group>
 				</Stack>
 			</form>
@@ -1100,14 +1100,14 @@ export const MediaUsageModal = forwardRef<
 		<Modal
 			opened={opened}
 			onClose={() => setOpened(false)}
-			title={file ? `Usage for ${file.filename ?? "Media"}` : "Media Usage"}
+			title={file ? `Penggunaan untuk ${file.filename ?? "Media"}` : "Penggunaan Media"}
 			centered
 		>
 			<Stack gap="md">
-				{isLoading && <Text c="dimmed">Loading usage data...</Text>}
+				{isLoading && <Text c="dimmed">Memuat data penggunaan...</Text>}
 				{mediaUsageData?.status === StatusCode.BadRequest && (
 					<Text c="red" size="sm">
-						Error: {mediaUsageData.error}
+						Galat: {mediaUsageData.error}
 					</Text>
 				)}
 				{mediaUsageData?.status === StatusCode.Ok &&
@@ -1115,11 +1115,11 @@ export const MediaUsageModal = forwardRef<
 					file.id === dataFileIdRef.current && (
 						<>
 							<Text size="sm" fw={500}>
-								Total Usages: {mediaUsageData.totalUsages}
+								Total Penggunaan: {mediaUsageData.totalUsages}
 							</Text>
 							{mediaUsageData.totalUsages === 0 ? (
 								<Text c="dimmed" size="sm">
-									This media file is not currently used anywhere.
+									Berkas media ini saat ini tidak digunakan di mana pun.
 								</Text>
 							) : (
 								<Stack gap="xs">
@@ -1134,10 +1134,10 @@ export const MediaUsageModal = forwardRef<
 													{usage.collection}
 												</Text>
 												<Text size="sm" c="dimmed">
-													Document ID: {usage.documentId}
+													ID Dokumen: {usage.documentId}
 												</Text>
 												<Text size="sm" c="dimmed">
-													Field: {usage.fieldPath}
+													Bidang: {usage.fieldPath}
 												</Text>
 											</Group>
 										</Card>
@@ -1225,14 +1225,14 @@ export const MediaPreviewModal = forwardRef<
 						height: "80vh",
 						border: "none",
 					}}
-					title={file.filename ?? "PDF Preview"}
+					title={file.filename ?? "Pratinjau PDF"}
 				/>
 			);
 		}
 
 		return (
 			<Text c="dimmed" ta="center">
-				Preview not available for this file type
+				Pratinjau tidak tersedia untuk jenis berkas ini
 			</Text>
 		);
 	};
@@ -1241,7 +1241,7 @@ export const MediaPreviewModal = forwardRef<
 		<Modal
 			opened={opened}
 			onClose={() => setOpened(false)}
-			title={file.filename ?? "Media Preview"}
+			title={file.filename ?? "Pratinjau Media"}
 			size="xl"
 			centered
 		>
@@ -1278,10 +1278,10 @@ function MediaActionMenu({
 	const handleDelete = async () => {
 		if (!file.deletePermission?.allowed) {
 			notifications.show({
-				title: "Error",
+				title: "Galat",
 				message:
 					file.deletePermission?.reason ||
-					"You don't have permission to delete this media",
+					"Anda tidak memiliki izin untuk menghapus media ini",
 				color: "red",
 			});
 			return;
@@ -1289,7 +1289,7 @@ function MediaActionMenu({
 
 		if (
 			!window.confirm(
-				"Are you sure you want to delete this media file? This action cannot be undone.",
+				"Apakah Anda yakin ingin menghapus berkas media ini? Tindakan ini tidak dapat dibatalkan.",
 			)
 		) {
 			return;
@@ -1317,7 +1317,7 @@ function MediaActionMenu({
 							leftSection={<IconEye size={16} />}
 							onClick={() => previewModalRef.current?.open()}
 						>
-							Preview
+							Pratinjau
 						</Menu.Item>
 					)}
 					{mediaUrl && (
@@ -1325,20 +1325,20 @@ function MediaActionMenu({
 							leftSection={<IconDownload size={16} />}
 							onClick={() => downloadMedia(file)}
 						>
-							Download
+							Unduh
 						</Menu.Item>
 					)}
 					<Menu.Item
 						leftSection={<IconInfoCircle size={16} />}
 						onClick={() => usageModalRef.current?.open()}
 					>
-						Show Usage
+						Tampilkan Penggunaan
 					</Menu.Item>
 					<Menu.Item
 						leftSection={<IconPencil size={16} />}
 						onClick={() => renameModalRef.current?.open()}
 					>
-						Rename
+						Ganti Nama
 					</Menu.Item>
 					{canDelete && (
 						<Menu.Item
@@ -1346,7 +1346,7 @@ function MediaActionMenu({
 							color="red"
 							onClick={handleDelete}
 						>
-							Delete
+							Hapus
 						</Menu.Item>
 					)}
 				</Menu.Dropdown>
@@ -1457,7 +1457,7 @@ function MediaCard({
 									title={file.filename ?? undefined}
 									style={{ wordBreak: "break-word" }}
 								>
-									{file.filename ?? "Untitled"}
+									{file.filename ?? "Tanpa Judul"}
 								</Text>
 								<Group gap="xs" justify="space-between" wrap="nowrap">
 									<Text size="xs" c="dimmed" style={{ flexShrink: 0 }}>
@@ -1526,7 +1526,7 @@ function MediaTableView({
 	const columns = [
 		{
 			accessor: "filename",
-			title: "Name",
+			title: "Nama",
 			render: (file: Route.ComponentProps["loaderData"]["media"][number]) => (
 				<Group gap="xs">
 					{file.mimeType?.startsWith("image/") ? (
@@ -1535,14 +1535,14 @@ function MediaTableView({
 						<IconFile size={20} />
 					)}
 					<Text size="sm" fw={500} lineClamp={1}>
-						{file.filename ?? "Untitled"}
+						{file.filename ?? "Tanpa Judul"}
 					</Text>
 				</Group>
 			),
 		},
 		{
 			accessor: "filesize",
-			title: "Size",
+			title: "Ukuran",
 			render: (file: Route.ComponentProps["loaderData"]["media"][number]) => (
 				<Text size="sm" c="dimmed">
 					{prettyBytes(file.filesize || 0)}
@@ -1551,7 +1551,7 @@ function MediaTableView({
 		},
 		{
 			accessor: "createdAt",
-			title: "Created",
+			title: "Dibuat",
 			render: (file: Route.ComponentProps["loaderData"]["media"][number]) => (
 				<Text size="sm" c="dimmed">
 					{dayjs(file.createdAt).format("MMM DD, YYYY")}
@@ -1619,20 +1619,20 @@ export default function MediaPage({ loaderData }: Route.ComponentProps) {
 		uploadLimit,
 		searchParams: { viewMode },
 	} = loaderData;
-	const fullName = `${user.firstName} ${user.lastName}`.trim() || "Anonymous";
+	const fullName = `${user.firstName} ${user.lastName}`.trim() || "Anonim";
 
-	const title = `Media | ${fullName} | Paideia LMS`;
+	const title = `Media | ${fullName} | GezyKBM`;
 	return (
 		<Container size="lg" py="xl">
 			<title>{title}</title>
 			<meta
 				name="description"
-				content={`View ${isOwnProfile ? "your" : fullName + "'s"} media files`}
+				content={`Lihat berkas media ${isOwnProfile ? "Anda" : fullName}`}
 			/>
-			<meta property="og:title" content={`Media | ${fullName} | Paideia LMS`} />
+			<meta property="og:title" content={`Media | ${fullName} | GezyKBM`} />
 			<meta
 				property="og:description"
-				content={`View ${isOwnProfile ? "your" : fullName + "'s"} media files`}
+				content={`Lihat berkas media ${isOwnProfile ? "Anda" : fullName}`}
 			/>
 
 			<Stack gap="xl">
@@ -1649,11 +1649,11 @@ export default function MediaPage({ loaderData }: Route.ComponentProps) {
 				{stats && (
 					<Card withBorder padding="lg" radius="md">
 						<Stack gap="lg">
-							<Title order={3}>Media Drive Statistics</Title>
+							<Title order={3}>Statistik Penyimpanan Media</Title>
 							<Grid>
 								<Grid.Col span={{ base: 12, md: 6 }}>
 									<Stack gap="md">
-										<Text fw={500}>Media by Type</Text>
+										<Text fw={500}>Media menurut Jenis</Text>
 										<PieChart
 											data={Object.entries(stats.mediaTypeCount)
 												.filter(([, count]) => count > 0)
@@ -1672,17 +1672,17 @@ export default function MediaPage({ loaderData }: Route.ComponentProps) {
 								</Grid.Col>
 								<Grid.Col span={{ base: 12, md: 6 }}>
 									<Stack gap="md">
-										<Text fw={500}>Storage Usage</Text>
+										<Text fw={500}>Penggunaan Penyimpanan</Text>
 										{storageLimit !== null && storageLimit !== undefined ? (
 											<DonutChart
 												data={[
 													{
-														name: "Used",
+														name: "Terpakai",
 														value: stats.totalSize,
 														color: "blue",
 													},
 													{
-														name: "Available",
+														name: "Tersedia",
 														value: Math.max(0, storageLimit - stats.totalSize),
 														color: "gray.3",
 													},
@@ -1698,7 +1698,7 @@ export default function MediaPage({ loaderData }: Route.ComponentProps) {
 											<DonutChart
 												data={[
 													{
-														name: "Used",
+														name: "Terpakai",
 														value: stats.totalSize,
 														color: "blue",
 													},
@@ -1716,17 +1716,17 @@ export default function MediaPage({ loaderData }: Route.ComponentProps) {
 							</Grid>
 							<Group gap="md">
 								<Text size="sm" c="dimmed">
-									Total Files: <strong>{stats.count}</strong>
+									Total Berkas: <strong>{stats.count}</strong>
 								</Text>
 								<Text size="sm" c="dimmed">
-									Total Size: <strong>{prettyBytes(stats.totalSize)}</strong>
+									Total Ukuran: <strong>{prettyBytes(stats.totalSize)}</strong>
 								</Text>
 								<Text size="sm" c="dimmed">
-									Allowance:{" "}
+									Jatah:{" "}
 									<strong>
 										{storageLimit !== null && storageLimit !== undefined
 											? prettyBytes(storageLimit)
-											: "Unlimited"}
+											: "Tidak Terbatas"}
 									</strong>
 								</Text>
 							</Group>
@@ -1736,7 +1736,7 @@ export default function MediaPage({ loaderData }: Route.ComponentProps) {
 
 				{media.length === 0 ? (
 					<Text c="dimmed" ta="center" py="xl">
-						No media files yet.
+						Belum ada berkas media.
 					</Text>
 				) : (
 					<MediaSelectionProvider media={media}>

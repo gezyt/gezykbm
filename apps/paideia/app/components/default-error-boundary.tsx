@@ -23,14 +23,14 @@ export function DefaultErrorBoundary({ error }: DefaultErrorBoundaryProps) {
 				// this is likely to be a client error, it should be ok to show the stack trace
 				<>
 					<Title order={1} c="red">
-						Error
+						Kesalahan
 					</Title>
 					<Text>{error.message}</Text>
 					<Code block>{error.stack}</Code>
 				</>
 			) : (
 				<Title order={1} c="red">
-					Unknown Error
+					Kesalahan Tidak Diketahui
 				</Title>
 			)}
 		</Box>

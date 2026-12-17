@@ -158,7 +158,7 @@ export interface SearchUserComboboxProps {
 export function SearchUserCombobox({
 	value,
 	onChange,
-	placeholder = "Search users...",
+	placeholder = "Cari pengguna...",
 	limit = 10,
 	disabled = false,
 	excludeUserIds = [],

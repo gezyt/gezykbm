@@ -31,17 +31,17 @@ export const loader = createRouteLoader()(async ({ context }) => {
 	const courseSectionContext = context.get(courseSectionContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak Diizinkan");
 	}
 
 	// Get course context to ensure user has access to this course
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	// Get section context from layout
 	if (!courseSectionContext) {
-		throw new ForbiddenResponse("Section not found or access denied");
+		throw new ForbiddenResponse("Bagian tidak ditemukan atau akses ditolak");
 	}
 
 	return ok({
@@ -61,15 +61,15 @@ function DangerZone({ section, course }: DangerZoneProps) {
 
 	const handleDelete = () => {
 		modals.openConfirmModal({
-			title: "Delete Section",
+			title: "Hapus Bagian",
 			children: (
 				<Text size="sm">
-					Are you sure you want to delete this section? This action cannot be
-					undone. The section must not have any subsections or activity modules
-					to be deleted.
+					Apakah Anda yakin ingin menghapus bagian ini? Tindakan ini tidak dapat
+					dibatalkan. Bagian ini tidak boleh memiliki subbagian atau modul
+					aktivitas agar dapat dihapus.
 				</Text>
 			),
-			labels: { confirm: "Delete", cancel: "Cancel" },
+			labels: { confirm: "Hapus", cancel: "Batal" },
 			confirmProps: { color: "red" },
 			onConfirm: () => {
 				deleteSection({
@@ -92,10 +92,10 @@ function DangerZone({ section, course }: DangerZoneProps) {
 			<Stack gap="md">
 				<div>
 					<Title order={3} c="red">
-						Danger Zone
+						Zona Berbahaya
 					</Title>
 					<Text size="sm" c="dimmed" mt="xs">
-						Irreversible and destructive actions
+						Tindakan yang tidak dapat dibatalkan dan merusak
 					</Text>
 				</div>
 
@@ -104,12 +104,12 @@ function DangerZone({ section, course }: DangerZoneProps) {
 				<Group justify="space-between" align="flex-start">
 					<div style={{ flex: 1 }}>
 						<Text fw={500} mb="xs">
-							Delete this section
+							Hapus bagian ini
 						</Text>
 						<Text size="sm" c="dimmed">
-							Once you delete a section, there is no going back. Please be
-							certain. The section must not have any subsections or activity
-							modules to be deleted.
+							Setelah Anda menghapus bagian, tidak ada jalan kembali. Pastikan
+							keputusan Anda. Bagian ini tidak boleh memiliki subbagian atau
+							modul aktivitas agar dapat dihapus.
 						</Text>
 					</div>
 					<Button
@@ -120,7 +120,7 @@ function DangerZone({ section, course }: DangerZoneProps) {
 						loading={isDeleting}
 						style={{ minWidth: "150px" }}
 					>
-						Delete Section
+						Hapus Bagian
 					</Button>
 				</Group>
 			</Stack>
@@ -141,10 +141,10 @@ export default function SectionEditPage({ loaderData }: Route.ComponentProps) {
 		validate: {
 			title: (value) => {
 				if (!value || value.trim().length === 0) {
-					return "Title is required";
+					return "Judul wajib diisi";
 				}
 				if (value.length > 255) {
-					return "Title must be less than 255 characters";
+					return "Judul harus kurang dari 255 karakter";
 				}
 				return null;
 			},
@@ -161,19 +161,19 @@ export default function SectionEditPage({ loaderData }: Route.ComponentProps) {
 		});
 	});
 
-	const title = `Edit ${section.title} | ${course.title} | Paideia LMS`;
+	const title = `Ubah ${section.title} | ${course.title} | GezyKBM`;
 
 	return (
 		<Container size="xl" py="xl">
 			<title>{title}</title>
 			<meta
 				name="description"
-				content={`Edit ${section.title} section in ${course.title}`}
+				content={`Ubah bagian ${section.title} di ${course.title}`}
 			/>
 			<meta property="og:title" content={title} />
 			<meta
 				property="og:description"
-				content={`Edit ${section.title} section in ${course.title}`}
+				content={`Ubah bagian ${section.title} di ${course.title}`}
 			/>
 
 			<Stack gap="xl">
@@ -181,16 +181,16 @@ export default function SectionEditPage({ loaderData }: Route.ComponentProps) {
 					<form onSubmit={handleSubmit}>
 						<Stack gap="md">
 							<TextInput
-								label="Section Title"
-								placeholder="Enter section title"
+								label="Judul Bagian"
+								placeholder="Masukkan judul bagian"
 								required
 								key={form.key("title")}
 								{...form.getInputProps("title")}
 							/>
 
 							<Textarea
-								label="Description"
-								placeholder="Enter section description (optional)"
+								label="Deskripsi"
+								placeholder="Masukkan deskripsi bagian (opsional)"
 								key={form.key("description")}
 								{...form.getInputProps("description")}
 							/>
@@ -204,14 +204,14 @@ export default function SectionEditPage({ loaderData }: Route.ComponentProps) {
 									variant="light"
 									disabled={isLoading}
 								>
-									Cancel
+									Batal
 								</Button>
 								<Button
 									type="submit"
 									loading={isLoading}
 									leftSection={<IconCheck size={16} />}
 								>
-									Save Changes
+									Simpan Perubahan
 								</Button>
 							</Group>
 						</Stack>

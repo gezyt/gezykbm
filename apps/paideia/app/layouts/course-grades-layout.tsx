@@ -98,11 +98,11 @@ export default function CourseGradesLayout({
 
 	return (
 		<Container size="xl" py="xl">
-			<title>{`${course.title} - Grades | Paideia LMS`}</title>
+			<title>{`${course.title} - Grades | GezyKBM`}</title>
 			<meta name="description" content={`${course.title} grades management`} />
 			<meta
 				property="og:title"
-				content={`${course.title} - Grades | Paideia LMS`}
+				content={`${course.title} - Grades | GezyKBM`}
 			/>
 			<meta
 				property="og:description"

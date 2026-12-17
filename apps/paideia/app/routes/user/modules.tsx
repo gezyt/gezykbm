@@ -3,19 +3,19 @@ import { Container, Paper, Stack, Text, Title } from "@mantine/core";
 export default function ModulesPage() {
 	return (
 		<Container size="md" py="xl">
-			<title>Activity Modules | Paideia LMS</title>
-			<meta name="description" content="Manage your activity modules" />
-			<meta property="og:title" content="Activity Modules | Paideia LMS" />
-			<meta property="og:description" content="Manage your activity modules" />
+			<title>Modul Aktivitas | GezyKBM</title>
+			<meta name="description" content="Kelola modul aktivitas Anda" />
+			<meta property="og:title" content="Modul Aktivitas | GezyKBM" />
+			<meta property="og:description" content="Kelola modul aktivitas Anda" />
 
 			<Paper withBorder shadow="md" p="xl" radius="md">
 				<Stack gap="md" align="center" py="xl">
-					<Title order={2}>Activity Modules</Title>
+					<Title order={2}>Modul Aktivitas</Title>
 					<Text size="lg" c="dimmed" ta="center">
-						Select a module from the list on the left to view or edit it.
+						Pilih modul dari daftar di kiri untuk melihat atau mengubahnya.
 					</Text>
 					<Text size="sm" c="dimmed" ta="center">
-						You can also create a new module by clicking the + button.
+						Anda juga dapat membuat modul baru dengan mengklik tombol +.
 					</Text>
 				</Stack>
 			</Paper>

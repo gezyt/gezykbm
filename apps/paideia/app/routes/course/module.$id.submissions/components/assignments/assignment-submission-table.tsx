@@ -93,8 +93,8 @@ export function AssignmentBatchActions({
 		if (emailAddresses) {
 			clipboard.copy(emailAddresses);
 			notifications.show({
-				title: "Copied",
-				message: `Copied ${selectedEnrollments.length} email address${selectedEnrollments.length !== 1 ? "es" : ""} to clipboard`,
+				title: "Disalin",
+				message: `Disalin ${selectedEnrollments.length} alamat email${selectedEnrollments.length !== 1 ? "" : ""} ke papan klip`,
 				color: "green",
 			});
 		}
@@ -109,10 +109,10 @@ export function AssignmentBatchActions({
 			<Group justify="space-between">
 				<Group gap="md">
 					<Badge size="lg" variant="filled">
-						{selectedCount} selected
+						{selectedCount} dipilih
 					</Badge>
 					<Text size="sm" c="dimmed">
-						Batch actions available
+						Tindakan massal tersedia
 					</Text>
 				</Group>
 				<Group gap="xs">
@@ -123,7 +123,7 @@ export function AssignmentBatchActions({
 						onClick={handleBatchEmailCopy}
 						size="sm"
 					>
-						{clipboard.copied ? "Copied!" : "Copy Emails"}
+						{clipboard.copied ? "Disalin!" : "Salin Email"}
 					</Button>
 					<Menu position="bottom-end">
 						<Menu.Target>
@@ -137,7 +137,7 @@ export function AssignmentBatchActions({
 								leftSection={<IconTrash size={16} />}
 								onClick={onClearSelection}
 							>
-								Clear Selection
+								Hapus Pilihan
 							</Menu.Item>
 						</Menu.Dropdown>
 					</Menu>
@@ -192,7 +192,7 @@ function StudentSubmissionRow({
 			<Table.Tr>
 				<Table.Td>
 					<Checkbox
-						aria-label="Select row"
+						aria-label="Pilih baris"
 						checked={isSelected}
 						onChange={(event) =>
 							onSelectRow(enrollment.id, event.currentTarget.checked)
@@ -206,7 +206,7 @@ function StudentSubmissionRow({
 								variant="subtle"
 								size="sm"
 								onClick={toggle}
-								aria-label={opened ? "Collapse" : "Expand"}
+								aria-label={opened ? "Ciutkan" : "Perluas"}
 							>
 								{opened ? (
 									<IconChevronDown size={16} />
@@ -245,12 +245,12 @@ function StudentSubmissionRow({
 							variant="light"
 						>
 							{latestSubmission.status === "draft"
-								? "No submission"
+								? "Tidak ada pengumpulan"
 								: latestSubmission.status}
 						</Badge>
 					) : (
 						<Badge color="gray" variant="light">
-							No submission
+							Tidak ada pengumpulan
 						</Badge>
 					)}
 				</Table.Td>
@@ -291,7 +291,7 @@ function StudentSubmissionRow({
 										)}
 										leftSection={<IconPencil size={14} />}
 									>
-										Grade
+										Beri Nilai
 									</Menu.Item>
 									{latestSubmission.grade &&
 										latestSubmission.grade.baseGrade !== null &&
@@ -311,14 +311,14 @@ function StudentSubmissionRow({
 												}}
 												disabled={isReleasing}
 											>
-												{isReleasing ? "Releasing..." : "Release Grade"}
+												{isReleasing ? "Merilis..." : "Rilis Nilai"}
 											</Menu.Item>
 										)}
 								</Menu.Dropdown>
 							</Menu>
 						) : (
 							<Button size="xs" variant="light" disabled>
-								Actions
+								Tindakan
 							</Button>
 						)}
 					</Group>
@@ -331,8 +331,10 @@ function StudentSubmissionRow({
 							<Box p="md">
 								<Stack gap="md">
 									<Text size="sm" fw={600}>
-										Submission History ({submittedSubmissions.length}{" "}
-										{submittedSubmissions.length === 1 ? "attempt" : "attempts"}
+										Riwayat Pengumpulan ({submittedSubmissions.length}{" "}
+										{submittedSubmissions.length === 1
+											? "percobaan"
+											: "percobaan"}
 										)
 									</Text>
 									{/* sort by submittedAt ascending */}
@@ -444,18 +446,20 @@ export function AssignmentSubmissionTable({
 							<Table.Tr>
 								<Table.Th style={{ width: 40 }}>
 									<Checkbox
-										aria-label="Select all rows"
+										aria-label="Pilih semua baris"
 										checked={allSelected}
 										indeterminate={someSelected}
 										onChange={handleSelectAll}
 									/>
 								</Table.Th>
-								<Table.Th style={{ minWidth: 200 }}>Student Name</Table.Th>
+								<Table.Th style={{ minWidth: 200 }}>Nama Siswa</Table.Th>
 								<Table.Th style={{ minWidth: 200 }}>Email</Table.Th>
 								<Table.Th style={{ minWidth: 120 }}>Status</Table.Th>
-								<Table.Th style={{ minWidth: 80 }}>Attempts</Table.Th>
-								<Table.Th style={{ minWidth: 180 }}>Latest Submission</Table.Th>
-								<Table.Th style={{ minWidth: 100 }}>Actions</Table.Th>
+								<Table.Th style={{ minWidth: 80 }}>Percobaan</Table.Th>
+								<Table.Th style={{ minWidth: 180 }}>
+									Pengumpulan Terakhir
+								</Table.Th>
+								<Table.Th style={{ minWidth: 100 }}>Tindakan</Table.Th>
 							</Table.Tr>
 						</Table.Thead>
 						<Table.Tbody>

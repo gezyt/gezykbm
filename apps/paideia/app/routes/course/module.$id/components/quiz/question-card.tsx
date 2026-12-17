@@ -58,7 +58,7 @@ function FlagButton({
 	};
 
 	return (
-		<Tooltip label="Flag for review" position="top">
+		<Tooltip label="Tandai untuk ditinjau" position="top">
 			<ActionIcon
 				variant="light"
 				color="gray"
@@ -102,7 +102,7 @@ function UnflagButton({
 	};
 
 	return (
-		<Tooltip label="Remove flag" position="top">
+		<Tooltip label="Hapus tanda" position="top">
 			<ActionIcon
 				variant="filled"
 				color="red"
@@ -153,7 +153,7 @@ function SavedAnswerBadge({
 		!readonly && Boolean(moduleLinkId) && Boolean(submissionId);
 
 	return (
-		<Tooltip label="Answer saved to database" position="top">
+		<Tooltip label="Jawaban tersimpan ke database" position="top">
 			<Badge
 				size="lg"
 				variant="light"
@@ -178,7 +178,7 @@ function SavedAnswerBadge({
 					) : undefined
 				}
 			>
-				Saved
+				Tersimpan
 			</Badge>
 		</Tooltip>
 	);
@@ -304,14 +304,14 @@ export function QuestionCard() {
 									color="blue"
 									leftSection={<IconInfoCircle size={14} />}
 								>
-									{getQuestionPoints(question)} pt
-									{getQuestionPoints(question) !== 1 ? "s" : ""}
+									{getQuestionPoints(question)} poin
+									{getQuestionPoints(question) !== 1 ? "" : ""}
 								</Badge>
 							</Tooltip>
 						)}
 						{isAnswering ? (
 							<Badge size="lg" variant="light" color="blue">
-								Saving...
+								Menyimpan...
 							</Badge>
 						) : (
 							answer !== undefined &&

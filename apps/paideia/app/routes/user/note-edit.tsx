@@ -92,14 +92,14 @@ const updateNoteAction = createUpdateNoteActionRpc.createAction(
 		const userSession = context.get(userContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return badRequest({ error: "Unauthorized" });
+			return badRequest({ error: "Tidak berwenang" });
 		}
 
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 
 		if (!currentUser) {
-			return badRequest({ error: "Unauthorized" });
+			return badRequest({ error: "Tidak berwenang" });
 		}
 
 		const noteId = params.noteId;
@@ -141,7 +141,7 @@ export const clientAction = async ({
 	const actionData = await serverAction();
 	if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData?.error,
 			color: "red",
 		});
@@ -181,13 +181,13 @@ export default function NoteEditPage({
 
 	return (
 		<Container size="md" py="xl">
-			<title>Edit Note | Paideia LMS</title>
-			<meta name="description" content="Edit your note" />
-			<meta property="og:title" content="Edit Note | Paideia LMS" />
-			<meta property="og:description" content="Edit your note" />
+			<title>Ubah Catatan | GezyKBM</title>
+			<meta name="description" content="Ubah catatan Anda" />
+			<meta property="og:title" content="Ubah Catatan | GezyKBM" />
+			<meta property="og:description" content="Ubah catatan Anda" />
 
 			<Stack gap="xl">
-				<Title order={1}>Edit Note</Title>
+				<Title order={1}>Ubah Catatan</Title>
 
 				<fetcher.Form method="post" onSubmit={handleSubmit}>
 					<Paper withBorder shadow="md" p="xl" radius="md">
@@ -196,15 +196,15 @@ export default function NoteEditPage({
 								form={form}
 								formKey={"content"}
 								key={form.key("content")}
-								label="Content"
-								placeholder="Write your note here..."
+								label="Isi"
+								placeholder="Tulis catatan Anda di sini..."
 							/>
 
 							<Checkbox
 								{...form.getInputProps("isPublic", { type: "checkbox" })}
 								key={form.key("isPublic")}
-								label="Make this note public"
-								description="Public notes can be viewed by other users"
+								label="Jadikan catatan ini publik"
+								description="Catatan publik dapat dilihat oleh pengguna lain"
 							/>
 
 							{(actionData?.error || fetcher.data?.error) && (
@@ -219,7 +219,7 @@ export default function NoteEditPage({
 									onClick={() => navigate("/user/notes")}
 									type="button"
 								>
-									Cancel
+									Batal
 								</Button>
 								<Button
 									type="submit"
@@ -228,7 +228,7 @@ export default function NoteEditPage({
 									}
 									loading={fetcher.state !== "idle"}
 								>
-									Update Note
+									Perbarui Catatan
 								</Button>
 							</Group>
 						</Stack>

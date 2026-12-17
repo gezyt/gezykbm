@@ -34,7 +34,7 @@ export function RemovePageButton({
 			loading={isLoading}
 			disabled={disabled}
 		>
-			Remove
+			Hapus
 		</Button>
 	);
 }

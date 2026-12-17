@@ -24,18 +24,18 @@ export function WeightDisplay({
 
 	// Special handling for auto-weighted-0 categories
 	if (autoWeightedZero && isCategory && !hasWeight) {
-		displayText = "auto (0%)";
+		displayText = "otomatis (0%)";
 		tooltipContent = (
 			<Stack gap="xs">
 				<div>
 					<Text size="xs" fw={700}>
-						No weight specified
+						Tidak ada bobot yang ditentukan
 					</Text>
 				</div>
 				<div>
 					<Text size="xs">
-						This category has no non-extra-credit items and is treated as 0%
-						weight. It does not participate in weight distribution.
+						Kategori ini tidak memiliki item selain nilai tambahan dan diperlakukan sebagai bobot 0%.
+						Kategori ini tidak ikut dalam distribusi bobot.
 					</Text>
 				</div>
 			</Stack>
@@ -47,11 +47,11 @@ export function WeightDisplay({
 				<Stack gap="xs">
 					<div>
 						<Text size="xs" fw={700}>
-							Specified weight: {weight.toFixed(2)}%
+							Bobot yang ditentukan: {weight.toFixed(2)}%
 						</Text>
 					</div>
 					<div>
-						<Text size="xs">Adjusted weight: {adjustedWeight.toFixed(2)}%</Text>
+						<Text size="xs">Bobot yang disesuaikan: {adjustedWeight.toFixed(2)}%</Text>
 					</div>
 				</Stack>
 			);
@@ -61,50 +61,50 @@ export function WeightDisplay({
 				<Stack gap="xs">
 					<div>
 						<Text size="xs" fw={700}>
-							Specified weight: {weight.toFixed(2)}%
+							Bobot yang ditentukan: {weight.toFixed(2)}%
 						</Text>
 					</div>
 					<div>
-						<Text size="xs">Adjusted weight: {adjustedWeight.toFixed(2)}%</Text>
+						<Text size="xs">Bobot yang disesuaikan: {adjustedWeight.toFixed(2)}%</Text>
 					</div>
 					<div>
 						<Text size="xs">
-							The adjusted weight is different from the specified weight because
-							weights are distributed to sum to 100% at this level.
+							Bobot yang disesuaikan berbeda dari bobot yang ditentukan karena
+							bobot didistribusikan agar berjumlah 100% pada tingkat ini.
 						</Text>
 					</div>
 				</Stack>
 			);
 		}
 	} else if (!hasWeight && hasAdjustedWeight) {
-		displayText = `auto (${adjustedWeight.toFixed(2)}%)`;
+		displayText = `otomatis (${adjustedWeight.toFixed(2)}%)`;
 		tooltipContent = (
 			<Stack gap="xs">
 				<div>
 					<Text size="xs" fw={700}>
-						No weight specified
+						Tidak ada bobot yang ditentukan
 					</Text>
 				</div>
 				<div>
-					<Text size="xs">Adjusted weight: {adjustedWeight.toFixed(2)}%</Text>
+					<Text size="xs">Bobot yang disesuaikan: {adjustedWeight.toFixed(2)}%</Text>
 				</div>
 				<div>
 					<Text size="xs">
-						This weight was automatically calculated to ensure all weights sum
-						to 100% at this level.
+						Bobot ini dihitung secara otomatis untuk memastikan semua bobot berjumlah
+						100% pada tingkat ini.
 					</Text>
 				</div>
 			</Stack>
 		);
 	} else {
-		displayText = "auto (0%)";
+		displayText = "otomatis (0%)";
 		tooltipContent = (
 			<Stack gap="xs">
 				<div>
-					<Text size="xs">No weight specified</Text>
+					<Text size="xs">Tidak ada bobot yang ditentukan</Text>
 				</div>
 				<div>
-					<Text size="xs">No adjusted weight calculated</Text>
+					<Text size="xs">Tidak ada bobot yang disesuaikan yang dihitung</Text>
 				</div>
 			</Stack>
 		);
@@ -119,12 +119,12 @@ export function WeightDisplay({
 					label={
 						<Stack gap="xs">
 							<Text size="xs" fw={700}>
-								Extra Credit
+								Nilai Tambahan
 							</Text>
 							<Text size="xs">
 								{isCategory
-									? "This category is marked as extra credit. Extra credit categories do not participate in weight distribution and allow the total to exceed 100%."
-									: "This item is marked as extra credit. Extra credit items do not participate in weight distribution and allow categories to total above 100%."}
+									? "Kategori ini ditandai sebagai nilai tambahan. Kategori nilai tambahan tidak ikut dalam distribusi bobot dan memungkinkan total melebihi 100%."
+									: "Item ini ditandai sebagai nilai tambahan. Item nilai tambahan tidak ikut dalam distribusi bobot dan memungkinkan total kategori di atas 100%."}
 							</Text>
 						</Stack>
 					}
@@ -172,20 +172,20 @@ export function OverallWeightDisplay({
 				<Stack gap="xs">
 					<div>
 						<Text size="xs" fw={700}>
-							Effective weight: {overallWeight.toFixed(2)}% of course
+							Bobot efektif: {overallWeight.toFixed(2)}% dari kursus
 						</Text>
 					</div>
 					{weightExplanation ? (
 						<div>
 							<Text size="xs" fw={700} mb={4}>
-								Calculation:
+								Perhitungan:
 							</Text>
 							<Text size="xs">{weightExplanation}</Text>
 						</div>
 					) : (
 						<Text size="xs">
-							This is the effective weight of this item in the overall course
-							grade calculation.
+							Ini adalah bobot efektif item ini dalam perhitungan nilai kursus
+							secara keseluruhan.
 						</Text>
 					)}
 				</Stack>

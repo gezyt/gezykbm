@@ -155,9 +155,9 @@ export function CreateThreadForm({
 		<Paper withBorder p="xl" radius="md">
 			<Stack gap="lg">
 				<Group justify="space-between">
-					<Title order={3}>Create New Thread</Title>
+					<Title order={3}>Buat Utas Baru</Title>
 					<Button variant="default" onClick={onCancel} disabled={isSubmitting}>
-						Cancel
+						Batal
 					</Button>
 				</Group>
 
@@ -166,24 +166,24 @@ export function CreateThreadForm({
 						<Textarea
 							{...form.getInputProps("title")}
 							key={form.key("title")}
-							label="Thread Title"
-							placeholder="Enter a descriptive title..."
+							label="Judul Utas"
+							placeholder="Masukkan judul yang deskriptif..."
 							required
 							disabled={isSubmitting}
 						/>
 
-						<Input.Wrapper label="Content" required>
+						<Input.Wrapper label="Konten" required>
 							<SimpleRichTextEditor
 								readonly={isSubmitting}
 								content={form.getValues().content || ""}
 								onChange={(value) => form.setFieldValue("content", value)}
-								placeholder="Write your thread content..."
+								placeholder="Tulis isi utas Anda..."
 							/>
 						</Input.Wrapper>
 
 						<Group justify="flex-end">
 							<Button type="submit" loading={isSubmitting}>
-								Post Thread
+								Kirim Utas
 							</Button>
 						</Group>
 					</Stack>

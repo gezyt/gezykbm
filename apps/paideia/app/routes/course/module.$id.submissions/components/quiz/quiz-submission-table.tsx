@@ -124,7 +124,7 @@ function QuizStudentSubmissionRow({
 								variant="subtle"
 								size="sm"
 								onClick={toggle}
-								aria-label={opened ? "Collapse" : "Expand"}
+								aria-label={opened ? "Ciutkan" : "Perluas"}
 							>
 								{opened ? (
 									<IconChevronDown size={16} />
@@ -165,16 +165,16 @@ function QuizStudentSubmissionRow({
 							variant="light"
 						>
 							{latestSubmission.status === "in_progress"
-								? "In Progress"
+								? "Berlangsung"
 								: latestSubmission.status === "completed"
-									? "Completed"
+									? "Selesai"
 									: latestSubmission.status === "graded"
-										? "Graded"
-										: "Returned"}
+										? "Dinilai"
+										: "Dikembalikan"}
 						</Badge>
 					) : (
 						<Badge color="gray" variant="light">
-							No submission
+							Tidak ada pengumpulan
 						</Badge>
 					)}
 				</Table.Td>
@@ -197,7 +197,7 @@ function QuizStudentSubmissionRow({
 						</Text>
 					) : latestSubmission?.status === "completed" ? (
 						<Text size="sm" c="dimmed">
-							Pending
+							Menunggu
 						</Text>
 					) : (
 						<Text size="sm" c="dimmed">
@@ -207,7 +207,9 @@ function QuizStudentSubmissionRow({
 				</Table.Td>
 				<Table.Td>
 					{latestSubmission?.timeSpent ? (
-						<Text size="sm">{Math.round(latestSubmission.timeSpent)} min</Text>
+						<Text size="sm">
+							{Math.round(latestSubmission.timeSpent)} menit
+						</Text>
 					) : (
 						<Text size="sm" c="dimmed">
 							-
@@ -218,7 +220,7 @@ function QuizStudentSubmissionRow({
 					{latestSubmission?.submittedAt
 						? new Date(latestSubmission.submittedAt).toLocaleString()
 						: latestSubmission?.startedAt
-							? `Started: ${new Date(latestSubmission.startedAt).toLocaleString()}`
+							? `Dimulai: ${new Date(latestSubmission.startedAt).toLocaleString()}`
 							: "-"}
 				</Table.Td>
 				<Table.Td>
@@ -242,7 +244,7 @@ function QuizStudentSubmissionRow({
 										)}
 										leftSection={<IconPencil size={14} />}
 									>
-										Grade
+										Beri Nilai
 									</Menu.Item>
 									{latestSubmission.status === "graded" &&
 										latestSubmission.totalScore !== null &&
@@ -262,14 +264,14 @@ function QuizStudentSubmissionRow({
 												}}
 												disabled={isReleasing}
 											>
-												{isReleasing ? "Releasing..." : "Release Grade"}
+												{isReleasing ? "Merilis..." : "Rilis Nilai"}
 											</Menu.Item>
 										)}
 								</Menu.Dropdown>
 							</Menu>
 						) : (
 							<Button size="xs" variant="light" disabled>
-								Actions
+								Tindakan
 							</Button>
 						)}
 					</Group>
@@ -282,8 +284,10 @@ function QuizStudentSubmissionRow({
 							<Box p="md">
 								<Stack gap="md">
 									<Text size="sm" fw={600}>
-										Submission History ({submittedSubmissions.length}{" "}
-										{submittedSubmissions.length === 1 ? "attempt" : "attempts"}
+										Riwayat Pengumpulan ({submittedSubmissions.length}{" "}
+										{submittedSubmissions.length === 1
+											? "percobaan"
+											: "percobaan"}
 										)
 									</Text>
 									{/* sort by submittedAt descending */}
@@ -357,14 +361,16 @@ export function QuizSubmissionTable({
 				<Table highlightOnHover style={{ minWidth: 900 }}>
 					<Table.Thead>
 						<Table.Tr>
-							<Table.Th style={{ minWidth: 200 }}>Student Name</Table.Th>
+							<Table.Th style={{ minWidth: 200 }}>Nama Siswa</Table.Th>
 							<Table.Th style={{ minWidth: 200 }}>Email</Table.Th>
 							<Table.Th style={{ minWidth: 100 }}>Status</Table.Th>
-							<Table.Th style={{ minWidth: 80 }}>Attempts</Table.Th>
-							<Table.Th style={{ minWidth: 100 }}>Score</Table.Th>
-							<Table.Th style={{ minWidth: 120 }}>Time Spent</Table.Th>
-							<Table.Th style={{ minWidth: 180 }}>Latest Submission</Table.Th>
-							<Table.Th style={{ minWidth: 100 }}>Actions</Table.Th>
+							<Table.Th style={{ minWidth: 80 }}>Percobaan</Table.Th>
+							<Table.Th style={{ minWidth: 100 }}>Skor</Table.Th>
+							<Table.Th style={{ minWidth: 120 }}>Durasi</Table.Th>
+							<Table.Th style={{ minWidth: 180 }}>
+								Pengumpulan Terakhir
+							</Table.Th>
+							<Table.Th style={{ minWidth: 100 }}>Tindakan</Table.Th>
 						</Table.Tr>
 					</Table.Thead>
 					<Table.Tbody>

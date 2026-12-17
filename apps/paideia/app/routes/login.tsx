@@ -52,7 +52,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 			overrideAccess: true,
 			req: payloadRequest,
 		}).getOrElse(() => {
-			throw new InternalServerErrorResponse("Failed to get user count");
+			throw new InternalServerErrorResponse("Gagal mengambil jumlah pengguna");
 		}),
 		tryGetRegistrationSettings({
 			payload,
@@ -61,7 +61,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 			req: payloadRequest,
 		}).getOrElse(() => {
 			throw new InternalServerErrorResponse(
-				"Failed to get registration settings",
+				"Gagal mengambil pengaturan pendaftaran",
 			);
 		}),
 	]);
@@ -74,7 +74,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 
 	return {
 		user: null,
-		message: "Welcome to login page",
+		message: "Selamat datang di halaman masuk",
 		NODE_ENV: process.env.NODE_ENV,
 		DEV_CONSTANTS: devConstants,
 		registrationDisabled,
@@ -113,7 +113,7 @@ const loginAction = loginRpc.createAction(
 		if (!loginResult.ok) {
 			return badRequest({
 				success: false,
-				error: "Invalid credentials",
+				error: "Email atau kata sandi salah",
 			});
 		}
 
@@ -145,12 +145,12 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.success) {
 		notifications.show({
-			title: "Login successful",
-			message: "You are now logged in",
+			title: "Berhasil masuk",
+			message: "Anda sekarang sudah masuk",
 		});
 	} else if ("error" in actionData) {
 		notifications.show({
-			title: "Login failed",
+			title: "Gagal masuk",
 			message: actionData?.error,
 		});
 	}
@@ -168,9 +168,9 @@ export default function LoginPage({ loaderData }: Route.ComponentProps) {
 			password: "",
 		},
 		validate: {
-			email: isEmail("Invalid email"),
+			email: isEmail("Email tidak valid"),
 			password: (value) =>
-				value.length < 6 ? "Password must be at least 6 characters" : null,
+				value.length < 6 ? "Kata sandi harus minimal 6 karakter" : null,
 		},
 	});
 
@@ -193,15 +193,15 @@ export default function LoginPage({ loaderData }: Route.ComponentProps) {
 				alignItems: "center",
 			}}
 		>
-			<title>Login | Paideia LMS</title>
+			<title>Masuk | GezyKBM</title>
 			<meta
 				name="description"
-				content="Log in to Paideia Learning Management System"
+				content="Masuk ke Paideia, Sistem Manajemen Pembelajaran"
 			/>
-			<meta property="og:title" content="Login | Paideia LMS" />
+			<meta property="og:title" content="Masuk | GezyKBM" />
 			<meta
 				property="og:description"
-				content="Log in to Paideia Learning Management System"
+				content="Masuk ke Paideia, Sistem Manajemen Pembelajaran"
 			/>
 
 			<Paper
@@ -212,7 +212,7 @@ export default function LoginPage({ loaderData }: Route.ComponentProps) {
 				style={{ width: 400, margin: "0 auto" }}
 			>
 				<Title order={1} ta="center" mb="md">
-					Login
+					Masuk
 				</Title>
 				<Text ta="center" mb="lg">
 					{message}
@@ -227,7 +227,7 @@ export default function LoginPage({ loaderData }: Route.ComponentProps) {
 						mb="md"
 						size="sm"
 					>
-						🚀 Auto-fill (Dev Only)
+						🚀 Isi Otomatis (Khusus Dev)
 					</Button>
 				)}
 
@@ -245,7 +245,7 @@ export default function LoginPage({ loaderData }: Route.ComponentProps) {
 						{...form.getInputProps("email")}
 						key={form.key("email")}
 						label="Email"
-						placeholder="Enter your email"
+						placeholder="Masukkan email Anda"
 						type="email"
 						required
 						mb="md"
@@ -254,15 +254,15 @@ export default function LoginPage({ loaderData }: Route.ComponentProps) {
 					<PasswordInput
 						{...form.getInputProps("password")}
 						key={form.key("password")}
-						label="Password"
-						placeholder="Enter your password"
+						label="Kata Sandi"
+						placeholder="Masukkan kata sandi Anda"
 						required
 						mb="lg"
 					/>
 
 					<Stack gap="sm">
 						<Button type="submit" fullWidth size="lg" loading={isLoading}>
-							Login
+							Masuk
 						</Button>
 						{!registrationDisabled && (
 							<Text ta="center" c="dimmed" size="sm">
@@ -271,7 +271,7 @@ export default function LoginPage({ loaderData }: Route.ComponentProps) {
 									to={getRouteUrl("/registration", {})}
 									underline="always"
 								>
-									Create an account
+									Buat akun
 								</Anchor>
 							</Text>
 						)}

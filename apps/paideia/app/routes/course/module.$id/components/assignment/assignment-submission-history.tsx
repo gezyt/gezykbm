@@ -10,7 +10,7 @@ import {
 
 export function AssignmentSubmissionHistory({
 	submissions,
-	title = "Submission History",
+	title = "Riwayat Pengumpulan",
 }: {
 	submissions: AssignmentSubmissionData[];
 	title?: string;

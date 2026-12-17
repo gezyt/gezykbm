@@ -237,7 +237,7 @@ export function QuestionRenderer({
 				/>
 			);
 		default:
-			return <Text c="red">Unknown question type</Text>;
+			return <Text c="red">Jenis soal tidak diketahui</Text>;
 	}
 }
 
@@ -292,7 +292,7 @@ function ShortAnswerRenderer({
 			<TextInput
 				value={value || ""}
 				onChange={(e) => onChange(e.currentTarget.value)}
-				placeholder="Enter your answer"
+				placeholder="Masukkan jawaban Anda"
 				disabled={disabled}
 			/>
 			{showFeedback && question.feedback && (
@@ -323,7 +323,7 @@ function LongAnswerRenderer({
 			<Textarea
 				value={value || ""}
 				onChange={(e) => onChange(e.currentTarget.value)}
-				placeholder="Enter your answer"
+				placeholder="Masukkan jawaban Anda"
 				minRows={4}
 				disabled={disabled}
 			/>
@@ -355,7 +355,7 @@ function ArticleRenderer({
 			<SimpleRichTextEditor
 				content={value || ""}
 				onChange={onChange}
-				placeholder="Write your article here..."
+				placeholder="Tulis artikel Anda di sini..."
 				readonly={disabled}
 			/>
 			{showFeedback && question.feedback && (
@@ -729,8 +729,8 @@ function MultipleSelectionMatrixRenderer({
 			<Table striped highlightOnHover withTableBorder>
 				<Table.Thead>
 					<Table.Tr>
-						<Table.Th>Question</Table.Th>
-						<Table.Th>Answer</Table.Th>
+						<Table.Th>Soal</Table.Th>
+						<Table.Th>Jawaban</Table.Th>
 					</Table.Tr>
 				</Table.Thead>
 				<Table.Tbody>
@@ -742,7 +742,7 @@ function MultipleSelectionMatrixRenderer({
 									value={answers[rowKey] || null}
 									onChange={(val) => handleChange(rowKey, val)}
 									data={columnData}
-									placeholder="Select an option"
+									placeholder="Pilih salah satu opsi"
 									disabled={disabled}
 									clearable
 								/>
@@ -867,14 +867,14 @@ function WhiteboardRenderer({
 							viewModeEnabled={disabled}
 							renderTopRightUI={() => (
 								<Tooltip
-									label={fullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+									label={fullscreen ? "Keluar Layar Penuh" : "Layar Penuh"}
 								>
 									<ActionIcon
 										onClick={toggle}
 										variant="default"
 										size="lg"
 										aria-label={
-											fullscreen ? "Exit fullscreen" : "Enter fullscreen"
+											fullscreen ? "Keluar layar penuh" : "Layar penuh"
 										}
 									>
 										{fullscreen ? (

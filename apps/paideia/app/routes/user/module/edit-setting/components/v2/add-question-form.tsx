@@ -36,31 +36,31 @@ export function AddQuestionForm({
 	return (
 		<form onSubmit={form.onSubmit(handleSubmit)}>
 			<Stack gap="md">
-				<Title order={5}>Add Question</Title>
+				<Title order={5}>Tambah Soal</Title>
 				<Select
 					{...form.getInputProps("type")}
-					label="Question Type"
+					label="Jenis Soal"
 					data={[
-						{ value: "multiple-choice", label: "Multiple Choice" },
-						{ value: "choice", label: "Choice (Multiple Selection)" },
-						{ value: "short-answer", label: "Short Answer" },
-						{ value: "long-answer", label: "Long Answer" },
-						{ value: "article", label: "Article" },
-						{ value: "fill-in-the-blank", label: "Fill in the Blank" },
-						{ value: "ranking", label: "Ranking" },
+						{ value: "multiple-choice", label: "Pilihan Ganda" },
+						{ value: "choice", label: "Pilihan (Pilihan Ganda)" },
+						{ value: "short-answer", label: "Jawaban Singkat" },
+						{ value: "long-answer", label: "Jawaban Panjang" },
+						{ value: "article", label: "Artikel" },
+						{ value: "fill-in-the-blank", label: "Isian" },
+						{ value: "ranking", label: "Peringkat" },
 						{
 							value: "single-selection-matrix",
-							label: "Single Selection Matrix",
+							label: "Matriks Pilihan Tunggal",
 						},
 						{
 							value: "multiple-selection-matrix",
-							label: "Multiple Selection Matrix",
+							label: "Matriks Pilihan Ganda",
 						},
-						{ value: "whiteboard", label: "Whiteboard" },
+						{ value: "whiteboard", label: "Papan Tulis" },
 					]}
 				/>
 				<Button type="submit" loading={isLoading}>
-					Add Question
+					Tambah Soal
 				</Button>
 			</Stack>
 		</form>

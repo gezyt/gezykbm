@@ -43,7 +43,7 @@ export async function loader({ context }: Route.LoaderArgs) {
 	const currentUser =
 		userSession.effectiveUser ?? userSession.authenticatedUser;
 	if (currentUser.role !== "admin") {
-		throw new ForbiddenResponse("Only admins can access this area");
+		throw new ForbiddenResponse("Hanya admin yang dapat mengakses area ini");
 	}
 
 	const settings = await tryGetSitePolicies({
@@ -52,7 +52,7 @@ export async function loader({ context }: Route.LoaderArgs) {
 	});
 
 	if (!settings.ok) {
-		throw new ForbiddenResponse("Failed to get site policies");
+		throw new ForbiddenResponse("Gagal mengambil kebijakan situs");
 	}
 
 	return { settings: settings.value };
@@ -100,7 +100,7 @@ const updateSitePoliciesAction = updateSitePoliciesRpc.createAction(
 		const currentUser =
 			userSession.effectiveUser ?? userSession.authenticatedUser;
 		if (currentUser.role !== "admin") {
-			return forbidden({ error: "Only admins can access this area" });
+			return forbidden({ error: "Hanya admin yang dapat mengakses area ini" });
 		}
 
 		const updateResult = await tryUpdateSitePolicies({
@@ -135,15 +135,15 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 	const res = await serverAction();
 	if (res?.status === 200) {
 		notifications.show({
-			title: "Site policies updated",
-			message: "Your changes have been saved.",
+			title: "Kebijakan situs diperbarui",
+			message: "Perubahan Anda telah disimpan.",
 			color: "green",
 		});
 	} else {
 		const errorMessage =
-			typeof res?.error === "string" ? res.error : "Unexpected error";
+			typeof res?.error === "string" ? res.error : "Kesalahan tak terduga";
 		notifications.show({
-			title: "Failed to update",
+			title: "Gagal memperbarui",
 			message: errorMessage,
 			color: "red",
 		});
@@ -157,7 +157,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
 // Storage options (in bytes)
 const storageOptions = [
-	{ value: "", label: "Unlimited" },
+	{ value: "", label: "Tanpa Batas" },
 	{ value: String(100 * 1024 * 1024), label: "100 MB" },
 	{ value: String(500 * 1024 * 1024), label: "500 MB" },
 	{ value: String(1024 * 1024 * 1024), label: "1 GB" },
@@ -165,12 +165,12 @@ const storageOptions = [
 	{ value: String(10 * 1024 * 1024 * 1024), label: "10 GB" },
 	{ value: String(50 * 1024 * 1024 * 1024), label: "50 GB" },
 	{ value: String(100 * 1024 * 1024 * 1024), label: "100 GB" },
-	{ value: "custom", label: "Custom..." },
+	{ value: "custom", label: "Kustom..." },
 ];
 
 // Upload limit options (in bytes)
 const uploadLimitOptions = [
-	{ value: "", label: "Unlimited" },
+	{ value: "", label: "Tanpa Batas" },
 	{ value: String(1 * 1024 * 1024), label: "1 MB" },
 	{ value: String(5 * 1024 * 1024), label: "5 MB" },
 	{ value: String(10 * 1024 * 1024), label: "10 MB" },
@@ -179,7 +179,7 @@ const uploadLimitOptions = [
 	{ value: String(100 * 1024 * 1024), label: "100 MB" },
 	{ value: String(500 * 1024 * 1024), label: "500 MB" },
 	{ value: String(1024 * 1024 * 1024), label: "1 GB" },
-	{ value: "custom", label: "Custom..." },
+	{ value: "custom", label: "Kustom..." },
 ];
 
 export default function AdminSitePolicies({
@@ -225,19 +225,22 @@ export default function AdminSitePolicies({
 
 	return (
 		<Stack gap="md" my="lg">
-			<title>Site Policies | Admin | Paideia LMS</title>
+			<title>Kebijakan Situs | Admin | GezyKBM</title>
 			<meta
 				name="description"
-				content="Configure media storage limits and upload restrictions"
+				content="Atur batas penyimpanan media dan pembatasan unggahan"
 			/>
-			<meta property="og:title" content="Site Policies | Admin | Paideia LMS" />
+			<meta
+				property="og:title"
+				content="Kebijakan Situs | Admin | GezyKBM"
+			/>
 			<meta
 				property="og:description"
-				content="Configure media storage limits and upload restrictions"
+				content="Atur batas penyimpanan media dan pembatasan unggahan"
 			/>
-			<Title order={2}>Site Policies</Title>
+			<Title order={2}>Kebijakan Situs</Title>
 			<Text c="dimmed" size="sm">
-				Configure media storage limits and upload restrictions for the site.
+				Atur batas penyimpanan media dan pembatasan unggahan untuk situs.
 			</Text>
 			<form
 				method="post"
@@ -262,9 +265,9 @@ export default function AdminSitePolicies({
 					<Select
 						{...form.getInputProps("userMediaStorageTotalPreset")}
 						key={form.key("userMediaStorageTotalPreset")}
-						label="User Media Storage Total"
-						description="Quick select a preset value or choose 'Custom...' to enter a specific value"
-						placeholder="Select a preset"
+						label="Total Penyimpanan Media Pengguna"
+						description="Pilih cepat nilai preset atau pilih 'Kustom...' untuk memasukkan nilai tertentu"
+						placeholder="Pilih preset"
 						data={storageOptions}
 						clearable={false}
 						allowDeselect={false}
@@ -283,9 +286,9 @@ export default function AdminSitePolicies({
 						<NumberInput
 							{...form.getInputProps("userMediaStorageTotal")}
 							key={form.key("userMediaStorageTotal")}
-							label="Custom User Media Storage Total (bytes)"
-							description="Enter a custom storage limit in bytes"
-							placeholder="Enter bytes"
+							label="Total Penyimpanan Media Pengguna Kustom (byte)"
+							description="Masukkan batas penyimpanan kustom dalam byte"
+							placeholder="Masukkan byte"
 							min={0}
 							allowDecimal={false}
 							onChange={(value) => {
@@ -304,9 +307,9 @@ export default function AdminSitePolicies({
 					<Select
 						{...form.getInputProps("siteUploadLimitPreset")}
 						key={form.key("siteUploadLimitPreset")}
-						label="Site Upload Limit"
-						description="Quick select a preset value or choose 'Custom...' to enter a specific value"
-						placeholder="Select a preset"
+						label="Batas Unggahan Situs"
+						description="Pilih cepat nilai preset atau pilih 'Kustom...' untuk memasukkan nilai tertentu"
+						placeholder="Pilih preset"
 						data={uploadLimitOptions}
 						clearable={false}
 						allowDeselect={false}
@@ -325,9 +328,9 @@ export default function AdminSitePolicies({
 						<NumberInput
 							{...form.getInputProps("siteUploadLimit")}
 							key={form.key("siteUploadLimit")}
-							label="Custom Site Upload Limit (bytes)"
-							description="Enter a custom upload limit in bytes"
-							placeholder="Enter bytes"
+							label="Batas Unggahan Situs Kustom (byte)"
+							description="Masukkan batas unggahan kustom dalam byte"
+							placeholder="Masukkan byte"
 							min={0}
 							allowDecimal={false}
 							onChange={(value) => {
@@ -345,7 +348,7 @@ export default function AdminSitePolicies({
 
 					<Group justify="flex-start" mt="sm">
 						<Button type="submit" loading={isLoading}>
-							Save changes
+							Simpan perubahan
 						</Button>
 					</Group>
 				</Stack>

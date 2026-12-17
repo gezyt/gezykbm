@@ -75,7 +75,7 @@ export const loader = createRouteLoader(async ({ context, params }) => {
 
 	// Check if user can access this data
 	if (userId !== currentUser.id && currentUser.role !== "admin") {
-		throw new ForbiddenResponse("You can only view your own data");
+		throw new ForbiddenResponse("Anda hanya dapat melihat data Anda sendiri");
 	}
 
 	// Fetch the user profile
@@ -174,7 +174,7 @@ const updateAction = createUpdateActionRpc.createAction(
 		if (!userSession?.isAuthenticated) {
 			return unauthorized({
 				success: false,
-				error: "Unauthorized",
+				error: "Tidak berwenang",
 			});
 		}
 
@@ -186,7 +186,7 @@ const updateAction = createUpdateActionRpc.createAction(
 		if (userId !== currentUser.id && currentUser.role !== "admin") {
 			return unauthorized({
 				success: false,
-				error: "Only admins can edit other users",
+				error: "Hanya admin yang dapat mengubah pengguna lain",
 			});
 		}
 
@@ -197,7 +197,7 @@ const updateAction = createUpdateActionRpc.createAction(
 		if (isFirstUser && formData.role && formData.role !== "admin") {
 			return badRequest({
 				success: false,
-				error: "The first user cannot change their admin role",
+				error: "Pengguna pertama tidak dapat mengubah peran adminnya",
 			});
 		}
 
@@ -233,7 +233,7 @@ const updateAction = createUpdateActionRpc.createAction(
 
 		return ok({
 			success: true,
-			message: "Profile updated successfully",
+			message: "Profil berhasil diperbarui",
 		});
 	},
 );
@@ -251,9 +251,9 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 
 	if (actionData?.status === StatusCode.Ok) {
 		notifications.show({
-			title: "Profile updated",
+			title: "Profil diperbarui",
 			message:
-				actionData.message || "Your profile has been updated successfully",
+				actionData.message || "Profil Anda berhasil diperbarui",
 			color: "green",
 		});
 	} else if (
@@ -261,8 +261,8 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData.status === StatusCode.Unauthorized
 	) {
 		notifications.show({
-			title: "Update failed",
-			message: actionData?.error || "Failed to update profile",
+			title: "Pembaruan gagal",
+			message: actionData?.error || "Gagal memperbarui profil",
 			color: "red",
 		});
 	}
@@ -292,7 +292,7 @@ function ImpersonateButton({ userId }: ImpersonateButtonProps) {
 			loading={isImpersonating}
 			leftSection={<IconUserCheck size={16} />}
 		>
-			Impersonate User
+			Menyamar sebagai Pengguna
 		</Button>
 	);
 }
@@ -329,13 +329,13 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 			role: user.role ?? "student",
 		},
 		validate: {
-			firstName: (value) => (!value ? "First name is required" : null),
-			lastName: (value) => (!value ? "Last name is required" : null),
+			firstName: (value) => (!value ? "Nama depan wajib diisi" : null),
+			lastName: (value) => (!value ? "Nama belakang wajib diisi" : null),
 			email: (value) => {
 				if (isAdmin) {
-					if (!value) return "Email is required";
+					if (!value) return "Email wajib diisi";
 					if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-						return "Invalid email address";
+						return "Alamat email tidak valid";
 					}
 				}
 				return null;
@@ -384,23 +384,23 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 		});
 	};
 
-	const fullName = `${user.firstName} ${user.lastName}`.trim() || "Anonymous";
+	const fullName = `${user.firstName} ${user.lastName}`.trim() || "Anonim";
 	const moduleCount = userProfile?.activityModules.length ?? 0;
 	const enrollmentCount = userProfile?.enrollments.length ?? 0;
 
-	const title = `${fullName} | Profile | Paideia LMS`;
+	const title = `${fullName} | Profil | GezyKBM`;
 
 	return (
 		<Container size="lg" py="xl">
 			<title>{title}</title>
 			<meta
 				name="description"
-				content={`Edit ${isOwnData ? "your" : fullName + "'s"} profile`}
+				content={`Ubah profil ${isOwnData ? "Anda" : fullName}`}
 			/>
 			<meta property="og:title" content={title} />
 			<meta
 				property="og:description"
-				content={`Edit ${isOwnData ? "your" : fullName + "'s"} profile`}
+				content={`Ubah profil ${isOwnData ? "Anda" : fullName}`}
 			/>
 
 			<Stack gap="xl">
@@ -412,7 +412,7 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 						variant="light"
 						leftSection={<IconEye size={16} />}
 					>
-						View Public Profile
+						Lihat Profil Publik
 					</Button>
 					{canImpersonate && <ImpersonateButton userId={user.id} />}
 				</Group>
@@ -420,11 +420,11 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 				{/* Edit Profile Form */}
 				<Paper withBorder shadow="md" p="xl" radius="md">
 					<Title order={2} mb="xl">
-						Edit Profile
+						Ubah Profil
 					</Title>
 
 					{!canEdit.allowed && (
-						<Alert color="red" title="Editing Restricted" mb="xl">
+						<Alert color="red" title="Penyuntingan Dibatasi" mb="xl">
 							<Text size="sm">{canEdit.reason}</Text>
 						</Alert>
 					)}
@@ -438,7 +438,7 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 								<Group gap="md">
 									<Avatar
 										src={form.values.avatar ?? undefined}
-										alt="Profile"
+										alt="Profil"
 										size={120}
 										radius={120}
 									/>
@@ -446,8 +446,8 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 										onDrop={handleDrop}
 										onReject={() => {
 											notifications.show({
-												title: "Upload failed",
-												message: "File must be an image under 5MB",
+												title: "Unggahan gagal",
+												message: "Berkas harus berupa gambar di bawah 5MB",
 												color: "red",
 											});
 										}}
@@ -486,10 +486,10 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 
 											<div>
 												<Text size="sm" inline>
-													Drag image here or click to select
+													Seret gambar ke sini atau klik untuk memilih
 												</Text>
 												<Text size="xs" c="dimmed" inline mt={7}>
-													Image should not exceed 5MB
+													Gambar tidak boleh melebihi 5MB
 												</Text>
 											</div>
 										</Group>
@@ -500,8 +500,8 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 							<TextInput
 								{...form.getInputProps("firstName")}
 								key={form.key("firstName")}
-								label="First Name"
-								placeholder="Enter your first name"
+								label="Nama Depan"
+								placeholder="Masukkan nama depan Anda"
 								required
 								disabled={!firstNamePermission.allowed}
 								description={
@@ -514,8 +514,8 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 							<TextInput
 								{...form.getInputProps("lastName")}
 								key={form.key("lastName")}
-								label="Last Name"
-								placeholder="Enter your last name"
+								label="Nama Belakang"
+								placeholder="Masukkan nama belakang Anda"
 								required
 								disabled={!lastNamePermission.allowed}
 								description={
@@ -540,15 +540,15 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 							<Select
 								{...form.getInputProps("role")}
 								key={form.key("role")}
-								label="System Role"
-								placeholder="Select user role"
+								label="Peran Sistem"
+								placeholder="Pilih peran pengguna"
 								disabled={!rolePermission.allowed}
 								required
 								data={[
-									{ value: "student", label: "Student" },
-									{ value: "instructor", label: "Instructor" },
-									{ value: "content-manager", label: "Content Manager" },
-									{ value: "analytics-viewer", label: "Analytics Viewer" },
+									{ value: "student", label: "Siswa" },
+									{ value: "instructor", label: "Guru" },
+									{ value: "content-manager", label: "Pengelola Konten" },
+									{ value: "analytics-viewer", label: "Penampil Analitik" },
 									{ value: "admin", label: "Administrator" },
 								]}
 								description={rolePermission.reason}
@@ -558,7 +558,7 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 								{...form.getInputProps("bio")}
 								key={form.key("bio")}
 								label="Bio"
-								placeholder="Tell us about yourself"
+								placeholder="Ceritakan tentang diri Anda"
 								minRows={4}
 								maxRows={8}
 								disabled={!bioPermission.allowed}
@@ -579,7 +579,7 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 										!avatarPermission.allowed
 									}
 								>
-									Save Changes
+									Simpan Perubahan
 								</Button>
 							</Group>
 						</Stack>
@@ -592,7 +592,7 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 						<Card withBorder shadow="sm" padding="lg" radius="md">
 							<Group justify="space-between" mb="xs">
 								<Text size="sm" fw={500}>
-									Enrollments
+									Pendaftaran
 								</Text>
 								<IconTrophy size={20} color="var(--mantine-color-blue-6)" />
 							</Group>
@@ -617,7 +617,7 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 									))}
 									{userProfile.enrollments.length > 3 && (
 										<Text size="xs" c="dimmed">
-											+{userProfile.enrollments.length - 3} more
+											+{userProfile.enrollments.length - 3} lainnya
 										</Text>
 									)}
 								</Stack>
@@ -630,7 +630,7 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 								mt="md"
 								fullWidth
 							>
-								View All Courses
+								Lihat Semua Kursus
 							</Button>
 						</Card>
 					</Grid.Col>
@@ -639,7 +639,7 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 						<Card withBorder shadow="sm" padding="lg" radius="md">
 							<Group justify="space-between" mb="xs">
 								<Text size="sm" fw={500}>
-									Activity Modules
+									Modul Aktivitas
 								</Text>
 								<IconBooks size={20} color="var(--mantine-color-green-6)" />
 							</Group>
@@ -654,7 +654,7 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 								mt="md"
 								fullWidth
 							>
-								View Modules
+								Lihat Modul
 							</Button>
 						</Card>
 					</Grid.Col>
@@ -663,7 +663,7 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 						<Card withBorder shadow="sm" padding="lg" radius="md">
 							<Group justify="space-between" mb="xs">
 								<Text size="sm" fw={500}>
-									Notes
+									Catatan
 								</Text>
 								<IconNotes size={20} color="var(--mantine-color-orange-6)" />
 							</Group>
@@ -678,7 +678,7 @@ export default function UserOverviewPage({ loaderData }: Route.ComponentProps) {
 								mt="md"
 								fullWidth
 							>
-								View Notes
+								Lihat Catatan
 							</Button>
 						</Card>
 					</Grid.Col>

@@ -75,7 +75,7 @@ const createNoteAction = createCreateNoteActionRpc.createAction(
 
 		if (!userSession?.isAuthenticated) {
 			return unauthorized({
-				error: "Unauthorized",
+				error: "Tidak berwenang",
 			});
 		}
 
@@ -84,7 +84,7 @@ const createNoteAction = createCreateNoteActionRpc.createAction(
 
 		if (!currentUser) {
 			return unauthorized({
-				error: "Unauthorized",
+				error: "Tidak berwenang",
 			});
 		}
 
@@ -126,7 +126,7 @@ export const clientAction = async ({
 	const actionData = await serverAction();
 	if (actionData?.status === StatusCode.BadRequest) {
 		notifications.show({
-			title: "Error",
+			title: "Galat",
 			message: actionData?.error,
 			color: "red",
 		});
@@ -158,13 +158,13 @@ export default function NoteCreatePage({ actionData }: Route.ComponentProps) {
 
 	return (
 		<Container size="md" py="xl">
-			<title>Create Note | Paideia LMS</title>
-			<meta name="description" content="Create a new note" />
-			<meta property="og:title" content="Create Note | Paideia LMS" />
-			<meta property="og:description" content="Create a new note" />
+			<title>Buat Catatan | GezyKBM</title>
+			<meta name="description" content="Buat catatan baru" />
+			<meta property="og:title" content="Buat Catatan | GezyKBM" />
+			<meta property="og:description" content="Buat catatan baru" />
 
 			<Stack gap="xl">
-				<Title order={1}>Create Note</Title>
+				<Title order={1}>Buat Catatan</Title>
 
 				<fetcher.Form method="post" onSubmit={handleSubmit}>
 					<Paper withBorder shadow="md" p="xl" radius="md">
@@ -173,15 +173,15 @@ export default function NoteCreatePage({ actionData }: Route.ComponentProps) {
 								form={form}
 								formKey={"content"}
 								key={form.key("content")}
-								label="Content"
-								placeholder="Write your note here..."
+								label="Isi"
+								placeholder="Tulis catatan Anda di sini..."
 							/>
 
 							<Checkbox
 								{...form.getInputProps("isPublic", { type: "checkbox" })}
 								key={form.key("isPublic")}
-								label="Make this note public"
-								description="Public notes can be viewed by other users"
+								label="Jadikan catatan ini publik"
+								description="Catatan publik dapat dilihat oleh pengguna lain"
 							/>
 
 							{(actionData?.error || fetcher.data?.error) && (
@@ -196,7 +196,7 @@ export default function NoteCreatePage({ actionData }: Route.ComponentProps) {
 									onClick={() => navigate("/user/notes")}
 									type="button"
 								>
-									Cancel
+									Batal
 								</Button>
 								<Button
 									type="submit"
@@ -205,7 +205,7 @@ export default function NoteCreatePage({ actionData }: Route.ComponentProps) {
 									}
 									loading={fetcher.state !== "idle"}
 								>
-									Create Note
+									Buat Catatan
 								</Button>
 							</Group>
 						</Stack>

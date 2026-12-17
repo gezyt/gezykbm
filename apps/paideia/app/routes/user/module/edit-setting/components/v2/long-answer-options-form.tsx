@@ -39,15 +39,15 @@ export function LongAnswerOptionsForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={5}>Sample/Expected Answer</Title>
+				<Title order={5}>Contoh/Jawaban yang Diharapkan</Title>
 				<Textarea
 					{...form.getInputProps("correctAnswer")}
-					label="Sample/Expected Answer (optional)"
-					description="For reference purposes (requires manual grading)"
+					label="Contoh/Jawaban yang Diharapkan (opsional)"
+					description="Untuk keperluan referensi (memerlukan penilaian manual)"
 					minRows={3}
 				/>
 				<Button type="submit" loading={isLoading}>
-					Save Answer
+					Simpan Jawaban
 				</Button>
 			</Stack>
 		</form>

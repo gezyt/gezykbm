@@ -106,22 +106,22 @@ export const loader = createRouteLoader({
 	const courseModuleContext = context.get(courseModuleContextKey);
 
 	if (!userSession?.isAuthenticated) {
-		throw new ForbiddenResponse("Unauthorized");
+		throw new ForbiddenResponse("Tidak Diizinkan");
 	}
 
 	if (!courseContext) {
-		throw new ForbiddenResponse("Course not found or access denied");
+		throw new ForbiddenResponse("Kursus tidak ditemukan atau akses ditolak");
 	}
 
 	if (!courseModuleContext) {
-		throw new ForbiddenResponse("Module not found or access denied");
+		throw new ForbiddenResponse("Modul tidak ditemukan atau akses ditolak");
 	}
 
 	// Check if user can see submissions
 	const canSee = courseModuleContext.permissions.canSeeSubmissions.allowed;
 	if (!canSee) {
 		throw new ForbiddenResponse(
-			"You don't have permission to view submissions",
+			"Anda tidak memiliki izin untuk melihat pengumpulan",
 		);
 	}
 	const canDelete = courseModuleContext.permissions.canDelete.allowed;
@@ -262,7 +262,7 @@ export const loader = createRouteLoader({
 		};
 	}
 
-	throw new BadRequestResponse("Unsupported module type");
+	throw new BadRequestResponse("Tipe modul tidak didukung");
 });
 
 const deleteSubmissionAction = deleteSubmissionRpc.createAction(
@@ -272,17 +272,17 @@ const deleteSubmissionAction = deleteSubmissionRpc.createAction(
 		const courseModuleContext = context.get(courseModuleContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		// Check if user can delete submissions
 		if (!courseModuleContext.permissions.canDelete.allowed) {
 			return unauthorized({
-				error: "You don't have permission to delete submissions",
+				error: "Anda tidak memiliki izin untuk menghapus pengumpulan",
 			});
 		}
 
@@ -304,7 +304,7 @@ const deleteSubmissionAction = deleteSubmissionRpc.createAction(
 
 			return ok({
 				success: true,
-				message: "Submission deleted successfully",
+				message: "Pengumpulan berhasil dihapus",
 			});
 		});
 	},
@@ -322,11 +322,11 @@ const gradeSubmissionAction = gradeSubmissionRpc.createAction(
 		const courseModuleContext = context.get(courseModuleContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		const currentUser =
@@ -335,7 +335,7 @@ const gradeSubmissionAction = gradeSubmissionRpc.createAction(
 		// Check if user can grade submissions (same as viewing submissions)
 		if (!courseModuleContext.permissions.canSeeSubmissions.allowed) {
 			return unauthorized({
-				error: "You don't have permission to grade submissions",
+				error: "Anda tidak memiliki izin untuk memberi nilai pengumpulan",
 			});
 		}
 
@@ -367,7 +367,7 @@ const gradeSubmissionAction = gradeSubmissionRpc.createAction(
 					return ok({
 						success: true,
 						submission: gradeResult.value,
-						message: "Submission graded successfully",
+						message: "Pengumpulan berhasil dinilai",
 					});
 				} else if (moduleType === "quiz") {
 					// For quiz, we need to get the submission first to get enrollment and gradebook item
@@ -393,7 +393,7 @@ const gradeSubmissionAction = gradeSubmissionRpc.createAction(
 						});
 
 					if (!gradebookItemResult.ok) {
-						return badRequest({ error: "Gradebook item not found" });
+						return badRequest({ error: "Item buku nilai tidak ditemukan" });
 					}
 
 					const gradebookItemId = gradebookItemResult.value.id;
@@ -416,7 +416,7 @@ const gradeSubmissionAction = gradeSubmissionRpc.createAction(
 					return ok({
 						success: true,
 						submission: gradeResult.value,
-						message: "Quiz submission graded successfully",
+						message: "Pengumpulan kuis berhasil dinilai",
 					});
 				} else if (moduleType === "discussion") {
 					// Grade the discussion submission
@@ -438,10 +438,12 @@ const gradeSubmissionAction = gradeSubmissionRpc.createAction(
 					return ok({
 						success: true,
 						submission: gradeResult.value,
-						message: "Discussion submission graded successfully",
+						message: "Pengumpulan diskusi berhasil dinilai",
 					});
 				} else {
-					return badRequest({ error: "Unsupported module type for grading" });
+					return badRequest({
+						error: "Tipe modul tidak didukung untuk penilaian",
+					});
 				}
 			},
 			(errorResponse) => errorResponse.data.status === StatusCode.BadRequest,
@@ -461,17 +463,17 @@ const releaseGradeAction = releaseGradeRpc.createAction(
 		const courseModuleContext = context.get(courseModuleContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		// Check if user can grade submissions (same as viewing submissions)
 		if (!courseModuleContext.permissions.canSeeSubmissions.allowed) {
 			return unauthorized({
-				error: "You don't have permission to release grades",
+				error: "Anda tidak memiliki izin untuk merilis nilai",
 			});
 		}
 
@@ -511,7 +513,7 @@ const releaseGradeAction = releaseGradeRpc.createAction(
 
 			if (!releaseResult) {
 				return badRequest({
-					error: "Unsupported module type for releasing grades",
+					error: "Tipe modul tidak didukung untuk merilis nilai",
 				});
 			}
 
@@ -522,7 +524,7 @@ const releaseGradeAction = releaseGradeRpc.createAction(
 			return ok({
 				success: true,
 				released: true,
-				message: "Grade released successfully",
+				message: "Nilai berhasil dirilis",
 			});
 		});
 	},
@@ -539,17 +541,17 @@ const removeGradeAction = removeGradeRpc.createAction(
 		const courseModuleContext = context.get(courseModuleContextKey);
 
 		if (!userSession?.isAuthenticated) {
-			return unauthorized({ error: "Unauthorized" });
+			return unauthorized({ error: "Tidak Diizinkan" });
 		}
 
 		if (!courseModuleContext) {
-			return badRequest({ error: "Module not found" });
+			return badRequest({ error: "Modul tidak ditemukan" });
 		}
 
 		// Check if user can grade submissions (same as viewing submissions)
 		if (!courseModuleContext.permissions.canSeeSubmissions.allowed) {
 			return unauthorized({
-				error: "You don't have permission to remove grades",
+				error: "Anda tidak memiliki izin untuk menghapus nilai",
 			});
 		}
 
@@ -577,21 +579,21 @@ const removeGradeAction = removeGradeRpc.createAction(
 				return ok({
 					success: true,
 					submission: removeGradeResult.value,
-					message: "Grade removed successfully",
+					message: "Nilai berhasil dihapus",
 				});
 			} else if (moduleType === "quiz") {
 				console.log("Remove grade for quiz not yet implemented", { id });
 				return badRequest({
-					error: "Remove grade for quiz not yet implemented",
+					error: "Penghapusan nilai kuis belum diterapkan",
 				});
 			} else if (moduleType === "discussion") {
 				console.log("Remove grade for discussion not yet implemented", { id });
 				return badRequest({
-					error: "Remove grade for discussion not yet implemented",
+					error: "Penghapusan nilai diskusi belum diterapkan",
 				});
 			} else {
 				return badRequest({
-					error: "Unsupported module type for removing grades",
+					error: "Tipe modul tidak didukung untuk menghapus nilai",
 				});
 			}
 		});
@@ -626,7 +628,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		actionData.status === StatusCode.Unauthorized
 	) {
 		notifications.show({
-			title: "Error",
+			title: "Kesalahan",
 			message: actionData.error,
 			color: "red",
 		});
@@ -634,7 +636,7 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 		// Determine which action succeeded based on the request method
 		// This will be handled by the specific hooks
 		notifications.show({
-			title: "Success",
+			title: "Berhasil",
 			message: actionData.message,
 			color: "green",
 		});
@@ -659,19 +661,19 @@ export default function ModuleSubmissionsPage({
 		loaderData.moduleSettings && "name" in loaderData.moduleSettings
 			? loaderData.moduleSettings.name
 			: null;
-	const title = `${moduleName ?? loaderData.module.title} - ${loaderData.module.type === "quiz" ? "Results" : "Submissions"} | ${loaderData.course.title} | Paideia LMS`;
+	const title = `${moduleName ?? loaderData.module.title} - ${loaderData.module.type === "quiz" ? "Hasil" : "Pengumpulan"} | ${loaderData.course.title} | GezyKBM`;
 
 	return (
 		<Container size="xl" py="xl">
 			<title>{title}</title>
 			<meta
 				name="description"
-				content={`${loaderData.module.title} submissions`}
+				content={`${loaderData.module.title} pengumpulan`}
 			/>
 			<meta property="og:title" content={title} />
 			<meta
 				property="og:description"
-				content={`${loaderData.module.title} submissions`}
+				content={`${loaderData.module.title} pengumpulan`}
 			/>
 
 			{loaderData.moduleType === "assignment" ? (

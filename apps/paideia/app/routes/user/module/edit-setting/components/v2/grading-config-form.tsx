@@ -54,17 +54,17 @@ export function GradingConfigForm({
 			})}
 		>
 			<Stack gap="md">
-				<Title order={4}>Grading Configuration</Title>
+				<Title order={4}>Konfigurasi Penilaian</Title>
 				<Checkbox
 					{...form.getInputProps("enabled", { type: "checkbox" })}
-					label="Enable Grading"
+					label="Aktifkan Penilaian"
 				/>
 				{form.values.enabled && (
 					<>
 						<NumberInput
 							{...form.getInputProps("passingScore")}
-							label="Passing Score (%)"
-							description="Minimum percentage to pass (0-100)"
+							label="Skor Kelulusan (%)"
+							description="Persentase minimum untuk lulus (0-100)"
 							min={0}
 							max={100}
 						/>
@@ -72,18 +72,18 @@ export function GradingConfigForm({
 							{...form.getInputProps("showScoreToStudent", {
 								type: "checkbox",
 							})}
-							label="Show Score to Student Immediately"
+							label="Tampilkan Skor ke Siswa Segera"
 						/>
 						<Checkbox
 							{...form.getInputProps("showCorrectAnswers", {
 								type: "checkbox",
 							})}
-							label="Show Correct Answers After Submission"
+							label="Tampilkan Jawaban Benar Setelah Pengiriman"
 						/>
 					</>
 				)}
 				<Button type="submit" loading={isLoading} disabled={!form.isDirty()}>
-					Save Grading Configuration
+					Simpan Konfigurasi Penilaian
 				</Button>
 			</Stack>
 		</form>

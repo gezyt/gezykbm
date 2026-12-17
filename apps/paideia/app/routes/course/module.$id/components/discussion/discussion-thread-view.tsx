@@ -36,8 +36,8 @@ export function DiscussionThreadView({
 		return (
 			<Paper withBorder p="xl" radius="md">
 				<Stack gap="md">
-					<Title order={3}>Discussion Preview</Title>
-					<Text c="dimmed">No discussion data available.</Text>
+					<Title order={3}>Pratinjau Diskusi</Title>
+					<Text c="dimmed">Tidak ada data diskusi tersedia.</Text>
 				</Stack>
 			</Paper>
 		);
