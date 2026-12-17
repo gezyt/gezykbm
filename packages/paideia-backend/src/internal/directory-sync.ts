@@ -1168,6 +1168,22 @@ async function syncAssignments(
 
 let syncBerjalan = false;
 
+// Kemajuan sinkronisasi yang sedang berjalan, untuk bilah kemajuan
+// di halaman admin. Persen per tahap, bukan per baris.
+let syncProgress: { phase: string; percent: number } | null = null;
+
+export function getDirectorySyncProgress(): {
+	running: boolean;
+	phase: string | null;
+	percent: number;
+} {
+	return {
+		running: syncBerjalan,
+		phase: syncProgress?.phase ?? null,
+		percent: syncProgress?.percent ?? 0,
+	};
+}
+
 function laporanBaru(dryRun: boolean): DirectorySyncReport {
 	const counts: Record<string, DirectorySyncCounts> = {};
 	for (const entitas of ENTITAS) {
@@ -1225,6 +1241,10 @@ async function catatHasilSync(args: {
  * apa pun (termasuk riwayat dan state). Maksimal satu sinkronisasi
  * berjalan pada satu waktu.
  */
+export function isDirectorySyncRunning(): boolean {
+	return syncBerjalan;
+}
+
 export async function runDirectorySync(args: {
 	payload: Payload;
 	dryRun?: boolean;
@@ -1239,13 +1259,20 @@ export async function runDirectorySync(args: {
 	const startedAt = new Date();
 	const report = laporanBaru(dryRun);
 	try {
+		syncProgress = { phase: "Mengambil data dari GezyLogin", percent: 10 };
 		const central = await fetchCentralData(fetchFn, report);
 		const ctx = await loadSyncContext(args.payload, dryRun, report);
+		syncProgress = { phase: "Menyinkronkan mata pelajaran", percent: 20 };
 		await syncSubjects(ctx, central);
+		syncProgress = { phase: "Menyinkronkan kelas", percent: 30 };
 		await syncClasses(ctx, central);
+		syncProgress = { phase: "Menyinkronkan guru", percent: 45 };
 		await syncTeachers(ctx, central);
+		syncProgress = { phase: "Menyinkronkan siswa", percent: 75 };
 		await syncStudents(ctx, central);
+		syncProgress = { phase: "Menyinkronkan enrolmen kelas", percent: 85 };
 		await syncEnrollments(ctx, central);
+		syncProgress = { phase: "Menyinkronkan penugasan guru", percent: 95 };
 		await syncAssignments(ctx, central);
 
 		if (!dryRun) {
@@ -1283,6 +1310,7 @@ export async function runDirectorySync(args: {
 		throw error;
 	} finally {
 		syncBerjalan = false;
+		syncProgress = null;
 	}
 }
 

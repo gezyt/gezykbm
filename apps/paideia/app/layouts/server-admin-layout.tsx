@@ -26,6 +26,7 @@ enum AdminTab {
 	Server = "server",
 	Reports = "reports",
 	Development = "development",
+	Sinkronisasi = "sinkronisasi",
 }
 
 export const loaderSearchParams = {
@@ -58,10 +59,10 @@ const getCurrentTab = (
 		pageInfo.is["routes/admin/cron-jobs"] ||
 		pageInfo.is["routes/admin/scheduled-tasks"] ||
 		pageInfo.is["routes/admin/maintenance"] ||
-		pageInfo.is["routes/admin/media"] ||
-		pageInfo.is["routes/admin/sinkronisasi"]
-	)
+		pageInfo.is["routes/admin/media"])
 		return AdminTab.Server;
+	if (pageInfo.is["routes/admin/sinkronisasi"])
+		return AdminTab.Sinkronisasi;
 	if (pageInfo.is["routes/admin/migrations"]) return AdminTab.Development;
 	if (
 		pageInfo.is["routes/admin/appearance"] ||
@@ -149,6 +150,10 @@ export default function ServerAdminLayout({
 
 	const handleTabChange = (value: string | null) => {
 		if (!value) return;
+		if (value === AdminTab.Sinkronisasi) {
+			navigate("/admin/sinkronisasi");
+			return;
+		}
 
 		switch (value) {
 			case AdminTab.General:
@@ -198,6 +203,7 @@ export default function ServerAdminLayout({
 							<Tabs.Tab value={AdminTab.Server}>Server</Tabs.Tab>
 							<Tabs.Tab value={AdminTab.Reports}>Reports</Tabs.Tab>
 							<Tabs.Tab value={AdminTab.Development}>Development</Tabs.Tab>
+							<Tabs.Tab value={AdminTab.Sinkronisasi}>Sinkronisasi</Tabs.Tab>
 						</Tabs.List>
 					</Tabs>
 				</Container>

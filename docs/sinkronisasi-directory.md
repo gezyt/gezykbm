@@ -64,13 +64,13 @@ mengurus data master pada tabel di atas, ditambah riwayat
    Laporan yang sama ditampilkan, dan jalannya dicatat di riwayat
    halaman itu (pemicu, mode, status, waktu, pesan).
 
-Batas v1 yang perlu diketahui: sinkronisasi penuh berjalan **sinkron
-di dalam request** tombol itu — halaman menunggu sampai selesai.
-Profil guru diambil satu per satu dari pusat (paralel terbatas), jadi
-dengan ratusan guru prosesnya bisa memakan waktu cukup lama. Jalankan
-di luar jam sibuk dan jangan tutup halaman sebelum laporan muncul.
-Maksimal satu sinkronisasi berjalan pada satu waktu; percobaan kedua
-ditolak dengan pesan "Sinkronisasi sedang berjalan".
+Sinkronisasi penuh berjalan **di latar server**: tombol langsung
+menjawab dan prosesnya berlanjut, karena menulis ratusan baris
+melewati batas timeout Cloudflare (524) bila ditunggu di dalam
+request. Muat ulang halaman Sinkronisasi beberapa menit kemudian
+untuk melihat riwayat hasilnya. Maksimal satu sinkronisasi berjalan
+pada satu waktu; klik berikutnya selama proses berjalan hanya
+memberi tahu bahwa sinkronisasi sudah berjalan.
 
 ## Provisioning: menjadikan klien confidential
 

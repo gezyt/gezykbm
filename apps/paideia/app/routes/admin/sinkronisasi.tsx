@@ -5,6 +5,7 @@ import {
 	Button,
 	Group,
 	Paper,
+	Progress,
 	Stack,
 	Switch,
 	Table,
@@ -12,7 +13,8 @@ import {
 	Title,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRevalidator } from "react-router";
 import { DefaultErrorBoundary } from "app/components/default-error-boundary";
 import {
 	createActionMap,
@@ -24,7 +26,9 @@ import { globalContextKey } from "server/contexts/global-context";
 import { userContextKey } from "server/contexts/user-context";
 import {
 	DirectorySyncError,
+	getDirectorySyncProgress,
 	getDirectorySyncStatus,
+	isDirectorySyncRunning,
 	runDirectorySync,
 	setDirectoryAutoEnabled,
 	type DirectorySyncReport,
@@ -76,6 +80,7 @@ interface RiwayatSinkronisasi {
 
 type HasilSinkronisasi =
 	| { success: true; report: DirectorySyncReport; status: number }
+	| { success: true; started: boolean; status: number }
 	| { success: false; error: string; status: number };
 
 function teksAtauNull(value: unknown): string | null {
@@ -151,6 +156,7 @@ export const loader = createRouteLoader()(async ({ context }) => {
 		autoSyncEnvEnabled: envVars.GEZYLOGIN_AUTO_SYNC.enabled,
 		state: normalkanKeadaan(statusSinkronisasi.state),
 		runs: normalkanRiwayat(statusSinkronisasi.runs),
+		progress: getDirectorySyncProgress(),
 	};
 });
 
@@ -187,10 +193,23 @@ async function jalankanSinkronisasi(args: {
 	payload: Parameters<typeof runDirectorySync>[0]["payload"];
 	dryRun: boolean;
 }) {
+	if (!args.dryRun) {
+		// Sinkron penuh berjalan di latar: menulis ratusan baris
+		// melewati batas timeout Cloudflare (524) bila ditunggu di
+		// dalam request. Hasilnya tercatat di riwayat halaman ini.
+		if (isDirectorySyncRunning()) {
+			return ok({ success: true, started: false });
+		}
+		void runDirectorySync({
+			payload: args.payload,
+			dryRun: false,
+			trigger: "manual",
+		}).catch((error) => {
+			console.error("Sinkronisasi Directory manual gagal:", error);
+		});
+		return ok({ success: true, started: true });
+	}
 	try {
-		// Sinkron penuh berjalan sinkron di dalam request (v1):
-		// respons baru kembali sesudah seluruh data master selesai
-		// diproses, jadi tombol menampilkan keadaan memuat selama itu.
 		const report = await runDirectorySync({
 			payload: args.payload,
 			dryRun: args.dryRun,
@@ -296,6 +315,15 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 						: ", tanpa baris gagal."
 				}`,
 				color: totalGagal > 0 ? "yellow" : "green",
+			});
+		} else if ("started" in actionData) {
+			notifications.show({
+				title: actionData.started
+					? "Sinkronisasi Directory dimulai"
+					: "Sinkronisasi Directory sudah berjalan",
+				message:
+					"Proses berjalan di latar server. Muat ulang halaman ini beberapa menit lagi untuk melihat riwayat hasilnya.",
+				color: "blue",
 			});
 		} else if ("autoEnabled" in actionData) {
 			notifications.show({
@@ -436,7 +464,15 @@ function LaporanSinkronisasi({ report }: { report: DirectorySyncReport }) {
 export default function AdminSinkronisasi({
 	loaderData,
 }: Route.ComponentProps) {
-	const { configured, autoSyncEnvEnabled, state, runs } = loaderData;
+	const { configured, autoSyncEnvEnabled, state, runs, progress } = loaderData;
+	const revalidator = useRevalidator();
+	// Selama sinkronisasi berjalan di latar, segarkan halaman berkala
+	// agar bilah kemajuan dan riwayat bergerak sendiri.
+	useEffect(() => {
+		if (!progress.running) return;
+		const id = setInterval(() => revalidator.revalidate(), 4000);
+		return () => clearInterval(id);
+	}, [progress.running, revalidator]);
 	const simulasi = useSimulasi();
 	const sinkronisasi = useSinkronisasi();
 	const otomatis = useOtomatis();
@@ -528,15 +564,32 @@ export default function AdminSinkronisasi({
 							Sinkronisasi Sekarang
 						</Button>
 					</Group>
-					{sedangBerjalan && (
-						<Text size="sm" c="dimmed">
-							Sedang berjalan di server — ratusan profil guru diambil satu per
-							satu, jadi proses ini bisa memakan waktu. Jangan tutup halaman ini
-							sebelum selesai.
-						</Text>
+					{(sedangBerjalan || progress.running) && (
+						<Stack gap={4}>
+							<Progress
+								value={progress.running ? Math.max(progress.percent, 5) : 5}
+								animated
+								striped
+								size="lg"
+								radius="xl"
+							/>
+							<Text size="sm" c="dimmed">
+								{progress.phase ?? "Sinkronisasi sedang berjalan"} —{" "}
+								{progress.percent}%. Halaman ini menyegar sendiri sampai
+								selesai.
+							</Text>
+						</Stack>
 					)}
-					{hasilTerakhir?.success && (
+					{hasilTerakhir?.success && "report" in hasilTerakhir && (
 						<LaporanSinkronisasi report={hasilTerakhir.report} />
+					)}
+					{hasilTerakhir?.success && "started" in hasilTerakhir && (
+						<Alert color="blue" title="Sinkronisasi berjalan di latar">
+							<Text size="sm">
+								Prosesnya berjalan di server dan bisa memakan beberapa menit.
+								Muat ulang halaman ini untuk melihat riwayat hasilnya.
+							</Text>
+						</Alert>
 					)}
 					{hasilTerakhir && !hasilTerakhir.success && (
 						<Alert color="red" title="Sinkronisasi Directory gagal">
