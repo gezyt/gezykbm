@@ -165,7 +165,7 @@ export const envVars = {
 		required: false,
 		sensitive: false,
 		value: process.env.GEZYLOGIN_CLIENT_ID,
-		default: "gezykbm",
+		default: "gezykbmlms",
 	},
 	// Diisi hanya bila klien GezyKBM dijadikan confidential di Panel
 	// Admin GezyLogin (mis. untuk Directory API nanti).

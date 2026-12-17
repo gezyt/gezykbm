@@ -75,13 +75,13 @@ ditolak dengan pesan "Sinkronisasi sedang berjalan".
 ## Provisioning: menjadikan klien confidential
 
 Directory API memakai token `client_credentials`, jadi klien
-`gezykbm` harus bertipe **confidential** dan GezyKBM harus memegang
+`gezykbmlms` harus bertipe **confidential** dan GezyKBM harus memegang
 secret-nya. Panel Admin GezyLogin tidak bisa membuat secret untuk
 klien yang masih public, jadi urutannya tidak bisa dibalik dan ada
 jendela singkat login SSO gagal di tengahnya — kerjakan di luar jam
 sibuk dengan env sudah disiapkan:
 
-1. Di Panel Admin GezyLogin, ubah klien `gezykbm` menjadi
+1. Di Panel Admin GezyLogin, ubah klien `gezykbmlms` menjadi
    **confidential**. Sejak detik ini penukaran code SSO wajib
    menyertakan `client_secret`; selama env GezyKBM belum terisi,
    login SSO gagal `invalid_client` (login email + kata sandi lokal

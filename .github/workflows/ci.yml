@@ -36,16 +36,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - name: Start MinIO (S3 test storage)
+      # VaultS3, sama dengan storage native di VPS. Image minio/minio
+      # sudah dihapus dari Docker Hub (September 2026), jangan dipakai lagi.
+      - name: Start VaultS3 (S3 test storage)
         run: |
-          docker run -d --name minio -p 9000:9000 \
-            -e MINIO_ROOT_USER=gezykbm_s3 \
-            -e MINIO_ROOT_PASSWORD=gezykbm_s3_secret_test \
-            minio/minio server /data
+          docker run -d --name vaults3 -p 9000:9000 \
+            -e VAULTS3_ACCESS_KEY=gezykbm_s3 \
+            -e VAULTS3_SECRET_KEY=gezykbm_s3_secret_test \
+            eniz1806/vaults3:latest
           for i in $(seq 1 30); do
-            curl -sf http://127.0.0.1:9000/minio/health/live && break
+            if curl -sf http://127.0.0.1:9000/health; then
+              echo "VaultS3 is ready"
+              exit 0
+            fi
             sleep 2
           done
+          echo "VaultS3 did not become ready"
+          docker logs vaults3
+          exit 1
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Create S3 bucket

@@ -7,8 +7,8 @@ adalah tombol "Masuk dengan GezyLogin" di halaman masuk dan kartu
 portal GezyLogin.
 
 - **GezyLogin (IdP):** `https://sso.pakgun.web.id`
-- **Klien di GezyLogin:** `client_id=gezykbm`
-- **redirect_uri terdaftar:** `https://kbm.pakgun.web.id/auth/callback`
+- **Klien di GezyLogin:** `client_id=gezykbmlms`
+- **redirect_uri terdaftar:** `https://lms.smpn1punggur.web.id/auth/callback`
   (harus sama persis — beda satu huruf pun ditolak)
 - **Peran yang diizinkan:** `admin`, `superadmin`, `guru`, `murid`.
   Peran lain (mis. `ortu`) ditolak dengan pesan di halaman masuk.
@@ -36,9 +36,9 @@ cookie itu bersama cookie login Payload.
 
 ```env
 GEZYLOGIN_BASE_URL=https://sso.pakgun.web.id
-GEZYLOGIN_CLIENT_ID=gezykbm
+GEZYLOGIN_CLIENT_ID=gezykbmlms
 GEZYLOGIN_CLIENT_SECRET=
-GEZYKBM_PUBLIC_URL=https://kbm.pakgun.web.id
+GEZYKBM_PUBLIC_URL=https://lms.smpn1punggur.web.id
 ```
 
 `GEZYKBM_PUBLIC_URL` dipakai membangun `redirect_uri`, jadi harus
@@ -72,10 +72,10 @@ jenis klien tanpa mengisi secret membuat login SSO gagal
 
 Superadmin mendaftarkan klien baru di Panel Admin → Klien Aplikasi:
 
-- `client_id`: `gezykbm`
-- `redirect_uri`: `https://kbm.pakgun.web.id/auth/callback`
+- `client_id`: `gezykbmlms`
+- `redirect_uri`: `https://lms.smpn1punggur.web.id/auth/callback`
 - `allowed_roles`: `admin`, `superadmin`, `guru`, `murid`
-- `sso_start_url`: `https://kbm.pakgun.web.id/api/v1/auth/sso/start`
+- `sso_start_url`: `https://lms.smpn1punggur.web.id/api/v1/auth/sso/start`
 - `sso_ready`: biarkan `0` dulu; aktifkan (`1`) **hanya sesudah uji
   live lolos** (login guru, murid, dan admin sampai dasbor, termasuk
   akun yang belum ada di GezyKBM harus dibuat otomatis). Kartu yang
