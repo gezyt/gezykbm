@@ -6,156 +6,31 @@
  * and re-run `payload generate:db-schema` to regenerate this file.
  */
 
-import type {} from "@payloadcms/db-postgres";
+import type {} from "payload-db-mysql";
 import {
-  pgTable,
+  mysqlTable,
   index,
   uniqueIndex,
   foreignKey,
-  integer,
+  int,
   varchar,
-  timestamp,
-  serial,
-  type AnyPgColumn,
+  longtext,
+  mysqlEnum,
+  type AnyMySqlColumn,
   boolean,
-  numeric,
-  jsonb,
-  pgEnum,
-} from "@payloadcms/db-postgres/drizzle/pg-core";
-import { sql, relations } from "@payloadcms/db-postgres/drizzle";
-export const enum_users_role = pgEnum("enum_users_role", [
-  "admin",
-  "content-manager",
-  "analytics-viewer",
-  "instructor",
-  "student",
-]);
-export const enum_users_theme = pgEnum("enum_users_theme", ["light", "dark"]);
-export const enum_users_direction = pgEnum("enum_users_direction", [
-  "ltr",
-  "rtl",
-]);
-export const enum_courses_status = pgEnum("enum_courses_status", [
-  "draft",
-  "published",
-  "archived",
-]);
-export const enum_category_role_assignments_role = pgEnum(
-  "enum_category_role_assignments_role",
-  ["category-admin", "category-coordinator", "category-reviewer"],
-);
-export const enum_enrollments_role = pgEnum("enum_enrollments_role", [
-  "student",
-  "teacher",
-  "ta",
-  "manager",
-]);
-export const enum_enrollments_status = pgEnum("enum_enrollments_status", [
-  "active",
-  "inactive",
-  "completed",
-  "dropped",
-]);
-export const enum_activity_modules_type = pgEnum("enum_activity_modules_type", [
-  "page",
-  "whiteboard",
-  "file",
-  "assignment",
-  "quiz",
-  "discussion",
-]);
-export const enum_discussions_thread_sorting = pgEnum(
-  "enum_discussions_thread_sorting",
-  ["recent", "upvoted", "active", "alphabetical"],
-);
-export const enum_assignment_submissions_status = pgEnum(
-  "enum_assignment_submissions_status",
-  ["draft", "submitted", "graded", "returned"],
-);
-export const enum_quiz_submissions_answers_question_type = pgEnum(
-  "enum_quiz_submissions_answers_question_type",
-  ["multiple_choice", "true_false", "short_answer", "essay", "fill_blank"],
-);
-export const enum_quiz_submissions_status = pgEnum(
-  "enum_quiz_submissions_status",
-  ["in_progress", "completed", "graded", "returned"],
-);
-export const enum_discussion_submissions_post_type = pgEnum(
-  "enum_discussion_submissions_post_type",
-  ["thread", "reply", "comment"],
-);
-export const enum_discussion_submissions_status = pgEnum(
-  "enum_discussion_submissions_status",
-  ["draft", "published", "hidden", "deleted"],
-);
-export const enum_user_grades_adjustments_type = pgEnum(
-  "enum_user_grades_adjustments_type",
-  ["bonus", "penalty", "late_deduction", "participation", "curve", "other"],
-);
-export const enum_user_grades_submission_type = pgEnum(
-  "enum_user_grades_submission_type",
-  ["assignment", "quiz", "discussion", "manual"],
-);
-export const enum_user_grades_base_grade_source = pgEnum(
-  "enum_user_grades_base_grade_source",
-  ["submission", "manual"],
-);
-export const enum_user_grades_status = pgEnum("enum_user_grades_status", [
-  "draft",
-  "graded",
-  "returned",
-]);
-export const enum_payload_jobs_log_task_slug = pgEnum(
-  "enum_payload_jobs_log_task_slug",
-  ["inline", "sandboxReset", "autoSubmitQuiz"],
-);
-export const enum_payload_jobs_log_state = pgEnum(
-  "enum_payload_jobs_log_state",
-  ["failed", "succeeded"],
-);
-export const enum_payload_jobs_task_slug = pgEnum(
-  "enum_payload_jobs_task_slug",
-  ["inline", "sandboxReset", "autoSubmitQuiz"],
-);
-export const enum_appearance_settings_color = pgEnum(
-  "enum_appearance_settings_color",
-  [
-    "blue",
-    "pink",
-    "indigo",
-    "green",
-    "orange",
-    "gray",
-    "grape",
-    "cyan",
-    "lime",
-    "red",
-    "violet",
-    "teal",
-    "yellow",
-  ],
-);
-export const enum_appearance_settings_radius = pgEnum(
-  "enum_appearance_settings_radius",
-  ["xs", "sm", "md", "lg", "xl"],
-);
+  double,
+} from "payload-db-mysql/drizzle/mysql-core";
+import { sql, relations } from "payload-db-mysql/drizzle";
+import { datetime, json } from "payload-db-mysql";
 
-export const users_sessions = pgTable(
+export const users_sessions = mysqlTable(
   "users_sessions",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    expiresAt: timestamp("expires_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }).notNull(),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    createdAt: datetime("created_at", { precision: 3 }),
+    expiresAt: datetime("expires_at", { precision: 3 }).notNull(),
   },
   (columns) => [
     index("users_sessions_order_idx").on(columns._order),
@@ -168,55 +43,45 @@ export const users_sessions = pgTable(
   ],
 );
 
-export const users = pgTable(
+export const users = mysqlTable(
   "users",
   {
-    id: serial("id").primaryKey(),
-    firstName: varchar("first_name"),
-    lastName: varchar("last_name"),
-    role: enum_users_role("role").default("student"),
-    bio: varchar("bio"),
-    theme: enum_users_theme("theme").notNull().default("light"),
-    direction: enum_users_direction("direction").notNull().default("ltr"),
-    avatar: integer("avatar_id").references((): AnyPgColumn => media.id, {
+    id: int("id").primaryKey().autoincrement(),
+    firstName: longtext("first_name"),
+    lastName: longtext("last_name"),
+    role: mysqlEnum("role", [
+      "admin",
+      "content-manager",
+      "analytics-viewer",
+      "instructor",
+      "student",
+    ]).default("student"),
+    bio: longtext("bio"),
+    theme: mysqlEnum("theme", ["light", "dark"]).notNull().default("light"),
+    direction: mysqlEnum("direction", ["ltr", "rtl"]).notNull().default("ltr"),
+    avatar: int("avatar_id").references((): AnyMySqlColumn => media.id, {
       onDelete: "set null",
     }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    email: varchar("email").notNull(),
-    resetPasswordToken: varchar("reset_password_token"),
-    resetPasswordExpiration: timestamp("reset_password_expiration", {
-      mode: "string",
-      withTimezone: true,
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    email: longtext("email").notNull(),
+    resetPasswordToken: longtext("reset_password_token"),
+    resetPasswordExpiration: datetime("reset_password_expiration", {
       precision: 3,
     }),
-    salt: varchar("salt"),
-    hash: varchar("hash"),
-    resetPasswordRequestedAt: timestamp("reset_password_requested_at", {
-      mode: "string",
-      withTimezone: true,
+    salt: longtext("salt"),
+    hash: longtext("hash"),
+    resetPasswordRequestedAt: datetime("reset_password_requested_at", {
       precision: 3,
     }),
     _verified: boolean("_verified"),
-    _verificationToken: varchar("_verificationtoken"),
-    loginAttempts: numeric("login_attempts", { mode: "number" }).default(0),
-    lockUntil: timestamp("lock_until", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
+    _verificationToken: longtext("_verificationtoken"),
+    loginAttempts: double("login_attempts").default(0),
+    lockUntil: datetime("lock_until", { precision: 3 }),
   },
   (columns) => [
     index("users_avatar_idx").on(columns.avatar),
@@ -226,13 +91,13 @@ export const users = pgTable(
   ],
 );
 
-export const courses_recurring_schedules_days_of_week = pgTable(
+export const courses_recurring_schedules_days_of_week = mysqlTable(
   "courses_recurring_schedules_days_of_week",
   {
-    _order: integer("_order").notNull(),
-    _parentID: varchar("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    day: numeric("day", { mode: "number" }).notNull(),
+    _order: int("_order").notNull(),
+    _parentID: longtext("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    day: double("day").notNull(),
   },
   (columns) => [
     index("courses_recurring_schedules_days_of_week_order_idx").on(
@@ -249,24 +114,16 @@ export const courses_recurring_schedules_days_of_week = pgTable(
   ],
 );
 
-export const courses_recurring_schedules = pgTable(
+export const courses_recurring_schedules = mysqlTable(
   "courses_recurring_schedules",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    startTime: varchar("start_time").notNull(),
-    endTime: varchar("end_time").notNull(),
-    startDate: timestamp("start_date", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    endDate: timestamp("end_date", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    startTime: longtext("start_time").notNull(),
+    endTime: longtext("end_time").notNull(),
+    startDate: datetime("start_date", { precision: 3 }),
+    endDate: datetime("end_date", { precision: 3 }),
   },
   (columns) => [
     index("courses_recurring_schedules_order_idx").on(columns._order),
@@ -279,19 +136,15 @@ export const courses_recurring_schedules = pgTable(
   ],
 );
 
-export const courses_specific_dates = pgTable(
+export const courses_specific_dates = mysqlTable(
   "courses_specific_dates",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    date: timestamp("date", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }).notNull(),
-    startTime: varchar("start_time").notNull(),
-    endTime: varchar("end_time").notNull(),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    date: datetime("date", { precision: 3 }).notNull(),
+    startTime: longtext("start_time").notNull(),
+    endTime: longtext("end_time").notNull(),
   },
   (columns) => [
     index("courses_specific_dates_order_idx").on(columns._order),
@@ -304,13 +157,13 @@ export const courses_specific_dates = pgTable(
   ],
 );
 
-export const courses_tags = pgTable(
+export const courses_tags = mysqlTable(
   "courses_tags",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    tag: varchar("tag"),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    tag: longtext("tag"),
   },
   (columns) => [
     index("courses_tags_order_idx").on(columns._order),
@@ -323,39 +176,33 @@ export const courses_tags = pgTable(
   ],
 );
 
-export const courses = pgTable(
+export const courses = mysqlTable(
   "courses",
   {
-    id: serial("id").primaryKey(),
-    title: varchar("title").notNull(),
-    slug: varchar("slug").notNull(),
-    description: varchar("description").notNull(),
-    status: enum_courses_status("status").notNull().default("draft"),
-    thumbnail: integer("thumbnail_id").references(() => media.id, {
+    id: int("id").primaryKey().autoincrement(),
+    title: longtext("title").notNull(),
+    slug: longtext("slug").notNull(),
+    description: longtext("description").notNull(),
+    status: mysqlEnum("status", ["draft", "published", "archived"])
+      .notNull()
+      .default("draft"),
+    thumbnail: int("thumbnail_id").references(() => media.id, {
       onDelete: "set null",
     }),
-    createdBy: integer("created_by_id")
+    createdBy: int("created_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    category: integer("category_id").references(() => course_categories.id, {
+    category: int("category_id").references(() => course_categories.id, {
       onDelete: "set null",
     }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     uniqueIndex("courses_slug_idx").on(columns.slug),
@@ -367,14 +214,14 @@ export const courses = pgTable(
   ],
 );
 
-export const courses_rels = pgTable(
+export const courses_rels = mysqlTable(
   "courses_rels",
   {
-    id: serial("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: varchar("path").notNull(),
-    mediaID: integer("media_id"),
+    id: int("id").primaryKey().autoincrement(),
+    order: int("order"),
+    parent: int("parent_id").notNull(),
+    path: longtext("path").notNull(),
+    mediaID: int("media_id"),
   },
   (columns) => [
     index("courses_rels_order_idx").on(columns.order),
@@ -394,40 +241,30 @@ export const courses_rels = pgTable(
   ],
 );
 
-export const course_sections = pgTable(
+export const course_sections = mysqlTable(
   "course_sections",
   {
-    id: serial("id").primaryKey(),
-    course: integer("course_id")
+    id: int("id").primaryKey().autoincrement(),
+    course: int("course_id")
       .notNull()
       .references(() => courses.id, {
         onDelete: "set null",
       }),
-    title: varchar("title").notNull(),
-    description: varchar("description"),
-    parentSection: integer("parent_section_id").references(
-      (): AnyPgColumn => course_sections.id,
+    title: longtext("title").notNull(),
+    description: longtext("description"),
+    parentSection: int("parent_section_id").references(
+      (): AnyMySqlColumn => course_sections.id,
       {
         onDelete: "set null",
       },
     ),
-    contentOrder: numeric("content_order", { mode: "number" })
+    contentOrder: double("content_order").notNull().default(0),
+    updatedAt: datetime("updated_at", { precision: 3 })
       .notNull()
-      .default(0),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("course_sections_course_idx").on(columns.course),
@@ -437,31 +274,23 @@ export const course_sections = pgTable(
   ],
 );
 
-export const course_categories = pgTable(
+export const course_categories = mysqlTable(
   "course_categories",
   {
-    id: serial("id").primaryKey(),
-    name: varchar("name").notNull(),
-    parent: integer("parent_id").references(
-      (): AnyPgColumn => course_categories.id,
+    id: int("id").primaryKey().autoincrement(),
+    name: longtext("name").notNull(),
+    parent: int("parent_id").references(
+      (): AnyMySqlColumn => course_categories.id,
       {
         onDelete: "set null",
       },
     ),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("course_categories_parent_idx").on(columns.parent),
@@ -470,46 +299,38 @@ export const course_categories = pgTable(
   ],
 );
 
-export const category_role_assignments = pgTable(
+export const category_role_assignments = mysqlTable(
   "category_role_assignments",
   {
-    id: serial("id").primaryKey(),
-    user: integer("user_id")
+    id: int("id").primaryKey().autoincrement(),
+    user: int("user_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    category: integer("category_id")
+    category: int("category_id")
       .notNull()
       .references(() => course_categories.id, {
         onDelete: "set null",
       }),
-    role: enum_category_role_assignments_role("role").notNull(),
-    assignedBy: integer("assigned_by_id")
+    role: mysqlEnum("role", [
+      "category-admin",
+      "category-coordinator",
+      "category-reviewer",
+    ]).notNull(),
+    assignedBy: int("assigned_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    assignedAt: timestamp("assigned_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    notes: varchar("notes"),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    assignedAt: datetime("assigned_at", { precision: 3 }),
+    notes: longtext("notes"),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("category_role_assignments_user_idx").on(columns.user),
@@ -523,46 +344,32 @@ export const category_role_assignments = pgTable(
   ],
 );
 
-export const enrollments = pgTable(
+export const enrollments = mysqlTable(
   "enrollments",
   {
-    id: serial("id").primaryKey(),
-    user: integer("user_id")
+    id: int("id").primaryKey().autoincrement(),
+    user: int("user_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    course: integer("course_id")
+    course: int("course_id")
       .notNull()
       .references(() => courses.id, {
         onDelete: "set null",
       }),
-    role: enum_enrollments_role("role").notNull(),
-    status: enum_enrollments_status("status").notNull().default("active"),
-    enrolledAt: timestamp("enrolled_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    completedAt: timestamp("completed_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    role: mysqlEnum("role", ["student", "teacher", "ta", "manager"]).notNull(),
+    status: mysqlEnum("status", ["active", "inactive", "completed", "dropped"])
+      .notNull()
+      .default("active"),
+    enrolledAt: datetime("enrolled_at", { precision: 3 }),
+    completedAt: datetime("completed_at", { precision: 3 }),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("enrollments_user_idx").on(columns.user),
@@ -573,14 +380,14 @@ export const enrollments = pgTable(
   ],
 );
 
-export const enrollments_rels = pgTable(
+export const enrollments_rels = mysqlTable(
   "enrollments_rels",
   {
-    id: serial("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: varchar("path").notNull(),
-    groupsID: integer("groups_id"),
+    id: int("id").primaryKey().autoincrement(),
+    order: int("order"),
+    parent: int("parent_id").notNull(),
+    path: longtext("path").notNull(),
+    groupsID: int("groups_id"),
   },
   (columns) => [
     index("enrollments_rels_order_idx").on(columns.order),
@@ -600,55 +407,54 @@ export const enrollments_rels = pgTable(
   ],
 );
 
-export const activity_modules = pgTable(
+export const activity_modules = mysqlTable(
   "activity_modules",
   {
-    id: serial("id").primaryKey(),
-    owner: integer("owner_id")
+    id: int("id").primaryKey().autoincrement(),
+    owner: int("owner_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    title: varchar("title").notNull(),
-    description: varchar("description"),
-    type: enum_activity_modules_type("type").notNull(),
-    createdBy: integer("created_by_id")
+    title: longtext("title").notNull(),
+    description: longtext("description"),
+    type: mysqlEnum("type", [
+      "page",
+      "whiteboard",
+      "file",
+      "assignment",
+      "quiz",
+      "discussion",
+    ]).notNull(),
+    createdBy: int("created_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    page: integer("page_id").references(() => pages.id, {
+    page: int("page_id").references(() => pages.id, {
       onDelete: "set null",
     }),
-    whiteboard: integer("whiteboard_id").references(() => whiteboards.id, {
+    whiteboard: int("whiteboard_id").references(() => whiteboards.id, {
       onDelete: "set null",
     }),
-    assignment: integer("assignment_id").references(() => assignments.id, {
+    assignment: int("assignment_id").references(() => assignments.id, {
       onDelete: "set null",
     }),
-    quiz: integer("quiz_id").references(() => quizzes.id, {
+    quiz: int("quiz_id").references(() => quizzes.id, {
       onDelete: "set null",
     }),
-    discussion: integer("discussion_id").references(() => discussions.id, {
+    discussion: int("discussion_id").references(() => discussions.id, {
       onDelete: "set null",
     }),
-    file: integer("file_id").references(() => files.id, {
+    file: int("file_id").references(() => files.id, {
       onDelete: "set null",
     }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("activity_modules_owner_idx").on(columns.owner),
@@ -672,44 +478,32 @@ export const activity_modules = pgTable(
   ],
 );
 
-export const activity_module_grants = pgTable(
+export const activity_module_grants = mysqlTable(
   "activity_module_grants",
   {
-    id: serial("id").primaryKey(),
-    activityModule: integer("activity_module_id")
+    id: int("id").primaryKey().autoincrement(),
+    activityModule: int("activity_module_id")
       .notNull()
       .references(() => activity_modules.id, {
         onDelete: "set null",
       }),
-    grantedTo: integer("granted_to_id")
+    grantedTo: int("granted_to_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    grantedBy: integer("granted_by_id")
+    grantedBy: int("granted_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    grantedAt: timestamp("granted_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }).notNull(),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    grantedAt: datetime("granted_at", { precision: 3 }).notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("activity_module_grants_activity_module_idx").on(
@@ -728,30 +522,22 @@ export const activity_module_grants = pgTable(
   ],
 );
 
-export const pages = pgTable(
+export const pages = mysqlTable(
   "pages",
   {
-    id: serial("id").primaryKey(),
-    createdBy: integer("created_by_id")
+    id: int("id").primaryKey().autoincrement(),
+    createdBy: int("created_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    content: varchar("content"),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    content: longtext("content"),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("pages_created_by_idx").on(columns.createdBy),
@@ -761,14 +547,14 @@ export const pages = pgTable(
   ],
 );
 
-export const pages_rels = pgTable(
+export const pages_rels = mysqlTable(
   "pages_rels",
   {
-    id: serial("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: varchar("path").notNull(),
-    mediaID: integer("media_id"),
+    id: int("id").primaryKey().autoincrement(),
+    order: int("order"),
+    parent: int("parent_id").notNull(),
+    path: longtext("path").notNull(),
+    mediaID: int("media_id"),
   },
   (columns) => [
     index("pages_rels_order_idx").on(columns.order),
@@ -788,30 +574,22 @@ export const pages_rels = pgTable(
   ],
 );
 
-export const whiteboards = pgTable(
+export const whiteboards = mysqlTable(
   "whiteboards",
   {
-    id: serial("id").primaryKey(),
-    content: varchar("content"),
-    createdBy: integer("created_by_id")
+    id: int("id").primaryKey().autoincrement(),
+    content: longtext("content"),
+    createdBy: int("created_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("whiteboards_created_by_idx").on(columns.createdBy),
@@ -821,14 +599,14 @@ export const whiteboards = pgTable(
   ],
 );
 
-export const assignments_allowed_file_types = pgTable(
+export const assignments_allowed_file_types = mysqlTable(
   "assignments_allowed_file_types",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    extension: varchar("extension").notNull(),
-    mimeType: varchar("mime_type").notNull(),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    extension: longtext("extension").notNull(),
+    mimeType: longtext("mime_type").notNull(),
   },
   (columns) => [
     index("assignments_allowed_file_types_order_idx").on(columns._order),
@@ -841,36 +619,28 @@ export const assignments_allowed_file_types = pgTable(
   ],
 );
 
-export const assignments = pgTable(
+export const assignments = mysqlTable(
   "assignments",
   {
-    id: serial("id").primaryKey(),
-    title: varchar("title").notNull(),
-    description: varchar("description"),
-    instructions: varchar("instructions"),
-    maxFileSize: numeric("max_file_size", { mode: "number" }).default(10),
-    maxFiles: numeric("max_files", { mode: "number" }).default(1),
+    id: int("id").primaryKey().autoincrement(),
+    title: longtext("title").notNull(),
+    description: longtext("description"),
+    instructions: longtext("instructions"),
+    maxFileSize: double("max_file_size").default(10),
+    maxFiles: double("max_files").default(1),
     requireTextSubmission: boolean("require_text_submission").default(true),
     requireFileSubmission: boolean("require_file_submission").default(true),
-    createdBy: integer("created_by_id")
+    createdBy: int("created_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("assignments_created_by_idx").on(columns.createdBy),
@@ -880,33 +650,25 @@ export const assignments = pgTable(
   ],
 );
 
-export const quizzes = pgTable(
+export const quizzes = mysqlTable(
   "quizzes",
   {
-    id: serial("id").primaryKey(),
-    title: varchar("title").notNull(),
-    description: varchar("description"),
-    instructions: varchar("instructions"),
-    rawQuizConfig: jsonb("raw_quiz_config").notNull(),
-    createdBy: integer("created_by_id")
+    id: int("id").primaryKey().autoincrement(),
+    title: longtext("title").notNull(),
+    description: longtext("description"),
+    instructions: longtext("instructions"),
+    rawQuizConfig: json("raw_quiz_config").notNull(),
+    createdBy: int("created_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("quizzes_created_by_idx").on(columns.createdBy),
@@ -916,23 +678,19 @@ export const quizzes = pgTable(
   ],
 );
 
-export const discussions_pinned_threads = pgTable(
+export const discussions_pinned_threads = mysqlTable(
   "discussions_pinned_threads",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    thread: integer("thread_id")
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    thread: int("thread_id")
       .notNull()
       .references(() => discussion_submissions.id, {
         onDelete: "set null",
       }),
-    pinnedAt: timestamp("pinned_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }).notNull(),
-    pinnedBy: integer("pinned_by_id")
+    pinnedAt: datetime("pinned_at", { precision: 3 }).notNull(),
+    pinnedBy: int("pinned_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
@@ -951,24 +709,18 @@ export const discussions_pinned_threads = pgTable(
   ],
 );
 
-export const discussions = pgTable(
+export const discussions = mysqlTable(
   "discussions",
   {
-    id: serial("id").primaryKey(),
-    title: varchar("title").notNull(),
-    description: varchar("description"),
-    instructions: varchar("instructions"),
-    dueDate: timestamp("due_date", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
+    id: int("id").primaryKey().autoincrement(),
+    title: longtext("title").notNull(),
+    description: longtext("description"),
+    instructions: longtext("instructions"),
+    dueDate: datetime("due_date", { precision: 3 }),
     requireThread: boolean("require_thread").default(true),
     requireReplies: boolean("require_replies").default(true),
-    minReplies: numeric("min_replies", { mode: "number" }).default(2),
-    minWordsPerPost: numeric("min_words_per_post", { mode: "number" }).default(
-      50,
-    ),
+    minReplies: double("min_replies").default(2),
+    minWordsPerPost: double("min_words_per_post").default(50),
     allowAttachments: boolean("allow_attachments").default(true),
     allowUpvotes: boolean("allow_upvotes").default(true),
     allowEditing: boolean("allow_editing").default(true),
@@ -976,28 +728,24 @@ export const discussions = pgTable(
     moderationRequired: boolean("moderation_required").default(false),
     anonymousPosting: boolean("anonymous_posting").default(false),
     groupDiscussion: boolean("group_discussion").default(false),
-    maxGroupSize: numeric("max_group_size", { mode: "number" }),
-    threadSorting:
-      enum_discussions_thread_sorting("thread_sorting").default("recent"),
-    createdBy: integer("created_by_id")
+    maxGroupSize: double("max_group_size"),
+    threadSorting: mysqlEnum("thread_sorting", [
+      "recent",
+      "upvoted",
+      "active",
+      "alphabetical",
+    ]).default("recent"),
+    createdBy: int("created_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("discussions_created_by_idx").on(columns.createdBy),
@@ -1009,43 +757,33 @@ export const discussions = pgTable(
   ],
 );
 
-export const course_activity_module_links = pgTable(
+export const course_activity_module_links = mysqlTable(
   "course_activity_module_links",
   {
-    id: serial("id").primaryKey(),
-    course: integer("course_id")
+    id: int("id").primaryKey().autoincrement(),
+    course: int("course_id")
       .notNull()
       .references(() => courses.id, {
         onDelete: "set null",
       }),
-    activityModule: integer("activity_module_id")
+    activityModule: int("activity_module_id")
       .notNull()
       .references(() => activity_modules.id, {
         onDelete: "set null",
       }),
-    section: integer("section_id")
+    section: int("section_id")
       .notNull()
       .references(() => course_sections.id, {
         onDelete: "set null",
       }),
-    contentOrder: numeric("content_order", { mode: "number" })
+    contentOrder: double("content_order").notNull().default(0),
+    settings: json("settings"),
+    updatedAt: datetime("updated_at", { precision: 3 })
       .notNull()
-      .default(0),
-    settings: jsonb("settings"),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("course_activity_module_links_course_idx").on(columns.course),
@@ -1058,41 +796,33 @@ export const course_activity_module_links = pgTable(
   ],
 );
 
-export const media = pgTable(
+export const media = mysqlTable(
   "media",
   {
-    id: serial("id").primaryKey(),
-    alt: varchar("alt"),
-    caption: varchar("caption"),
-    createdBy: integer("created_by_id")
+    id: int("id").primaryKey().autoincrement(),
+    alt: longtext("alt"),
+    caption: longtext("caption"),
+    createdBy: int("created_by_id")
       .notNull()
-      .references((): AnyPgColumn => users.id, {
+      .references((): AnyMySqlColumn => users.id, {
         onDelete: "set null",
       }),
-    _objectKey: varchar("_objectkey"),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    url: varchar("url"),
-    thumbnailURL: varchar("thumbnail_u_r_l"),
-    filename: varchar("filename"),
-    mimeType: varchar("mime_type"),
-    filesize: numeric("filesize", { mode: "number" }),
-    width: numeric("width", { mode: "number" }),
-    height: numeric("height", { mode: "number" }),
-    focalX: numeric("focal_x", { mode: "number" }),
-    focalY: numeric("focal_y", { mode: "number" }),
+    _objectKey: longtext("_objectkey"),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    url: longtext("url"),
+    thumbnailURL: longtext("thumbnail_u_r_l"),
+    filename: longtext("filename"),
+    mimeType: longtext("mime_type"),
+    filesize: double("filesize"),
+    width: double("width"),
+    height: double("height"),
+    focalX: double("focal_x"),
+    focalY: double("focal_y"),
   },
   (columns) => [
     index("media_created_by_idx").on(columns.createdBy),
@@ -1103,31 +833,23 @@ export const media = pgTable(
   ],
 );
 
-export const notes = pgTable(
+export const notes = mysqlTable(
   "notes",
   {
-    id: serial("id").primaryKey(),
-    createdBy: integer("created_by_id")
+    id: int("id").primaryKey().autoincrement(),
+    createdBy: int("created_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    content: varchar("content").notNull(),
+    content: longtext("content").notNull(),
     isPublic: boolean("is_public").default(false),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("notes_created_by_idx").on(columns.createdBy),
@@ -1136,14 +858,14 @@ export const notes = pgTable(
   ],
 );
 
-export const notes_rels = pgTable(
+export const notes_rels = mysqlTable(
   "notes_rels",
   {
-    id: serial("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: varchar("path").notNull(),
-    mediaID: integer("media_id"),
+    id: int("id").primaryKey().autoincrement(),
+    order: int("order"),
+    parent: int("parent_id").notNull(),
+    path: longtext("path").notNull(),
+    mediaID: int("media_id"),
   },
   (columns) => [
     index("notes_rels_order_idx").on(columns.order),
@@ -1163,30 +885,22 @@ export const notes_rels = pgTable(
   ],
 );
 
-export const gradebooks = pgTable(
+export const gradebooks = mysqlTable(
   "gradebooks",
   {
-    id: serial("id").primaryKey(),
-    course: integer("course_id")
+    id: int("id").primaryKey().autoincrement(),
+    course: int("course_id")
       .notNull()
       .references(() => courses.id, {
         onDelete: "set null",
       }),
     enabled: boolean("enabled").default(true),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("gradebooks_course_idx").on(columns.course),
@@ -1196,40 +910,32 @@ export const gradebooks = pgTable(
   ],
 );
 
-export const gradebook_categories = pgTable(
+export const gradebook_categories = mysqlTable(
   "gradebook_categories",
   {
-    id: serial("id").primaryKey(),
-    gradebook: integer("gradebook_id")
+    id: int("id").primaryKey().autoincrement(),
+    gradebook: int("gradebook_id")
       .notNull()
       .references(() => gradebooks.id, {
         onDelete: "set null",
       }),
-    parent: integer("parent_id").references(
-      (): AnyPgColumn => gradebook_categories.id,
+    parent: int("parent_id").references(
+      (): AnyMySqlColumn => gradebook_categories.id,
       {
         onDelete: "set null",
       },
     ),
-    name: varchar("name").notNull(),
-    description: varchar("description"),
-    weight: numeric("weight", { mode: "number" }),
+    name: longtext("name").notNull(),
+    description: longtext("description"),
+    weight: double("weight"),
     extraCredit: boolean("extra_credit").default(false),
-    sortOrder: numeric("sort_order", { mode: "number" }).notNull(),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    sortOrder: double("sort_order").notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("gradebook_categories_gradebook_idx").on(columns.gradebook),
@@ -1241,45 +947,37 @@ export const gradebook_categories = pgTable(
   ],
 );
 
-export const gradebook_items = pgTable(
+export const gradebook_items = mysqlTable(
   "gradebook_items",
   {
-    id: serial("id").primaryKey(),
-    gradebook: integer("gradebook_id")
+    id: int("id").primaryKey().autoincrement(),
+    gradebook: int("gradebook_id")
       .notNull()
       .references(() => gradebooks.id, {
         onDelete: "set null",
       }),
-    category: integer("category_id").references(() => gradebook_categories.id, {
+    category: int("category_id").references(() => gradebook_categories.id, {
       onDelete: "set null",
     }),
-    name: varchar("name").notNull(),
-    sortOrder: numeric("sort_order", { mode: "number" }).notNull(),
-    description: varchar("description"),
-    activityModule: integer("activity_module_id").references(
+    name: longtext("name").notNull(),
+    sortOrder: double("sort_order").notNull(),
+    description: longtext("description"),
+    activityModule: int("activity_module_id").references(
       () => course_activity_module_links.id,
       {
         onDelete: "set null",
       },
     ),
-    maxGrade: numeric("max_grade", { mode: "number" }).notNull().default(100),
-    minGrade: numeric("min_grade", { mode: "number" }).notNull().default(0),
-    weight: numeric("weight", { mode: "number" }),
+    maxGrade: double("max_grade").notNull().default(100),
+    minGrade: double("min_grade").notNull().default(0),
+    weight: double("weight"),
     extraCredit: boolean("extra_credit").default(false),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("gradebook_items_gradebook_idx").on(columns.gradebook),
@@ -1292,18 +990,18 @@ export const gradebook_items = pgTable(
   ],
 );
 
-export const assignment_submissions_attachments = pgTable(
+export const assignment_submissions_attachments = mysqlTable(
   "assignment_submissions_attachments",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    file: integer("file_id")
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    file: int("file_id")
       .notNull()
       .references(() => media.id, {
         onDelete: "set null",
       }),
-    description: varchar("description"),
+    description: longtext("description"),
   },
   (columns) => [
     index("assignment_submissions_attachments_order_idx").on(columns._order),
@@ -1319,63 +1017,45 @@ export const assignment_submissions_attachments = pgTable(
   ],
 );
 
-export const assignment_submissions = pgTable(
+export const assignment_submissions = mysqlTable(
   "assignment_submissions",
   {
-    id: serial("id").primaryKey(),
-    courseModuleLink: integer("course_module_link_id")
+    id: int("id").primaryKey().autoincrement(),
+    courseModuleLink: int("course_module_link_id")
       .notNull()
       .references(() => course_activity_module_links.id, {
         onDelete: "set null",
       }),
-    student: integer("student_id")
+    student: int("student_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    enrollment: integer("enrollment_id")
+    enrollment: int("enrollment_id")
       .notNull()
       .references(() => enrollments.id, {
         onDelete: "set null",
       }),
-    attemptNumber: numeric("attempt_number", { mode: "number" })
-      .notNull()
-      .default(1),
-    status: enum_assignment_submissions_status("status")
+    attemptNumber: double("attempt_number").notNull().default(1),
+    status: mysqlEnum("status", ["draft", "submitted", "graded", "returned"])
       .notNull()
       .default("draft"),
-    submittedAt: timestamp("submitted_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    grade: numeric("grade", { mode: "number" }),
-    feedback: varchar("feedback"),
-    gradedBy: integer("graded_by_id").references(() => users.id, {
+    submittedAt: datetime("submitted_at", { precision: 3 }),
+    grade: double("grade"),
+    feedback: longtext("feedback"),
+    gradedBy: int("graded_by_id").references(() => users.id, {
       onDelete: "set null",
     }),
-    gradedAt: timestamp("graded_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    content: varchar("content"),
+    gradedAt: datetime("graded_at", { precision: 3 }),
+    content: longtext("content"),
     isLate: boolean("is_late").default(false),
-    timeSpent: numeric("time_spent", { mode: "number" }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    timeSpent: double("time_spent"),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("assignment_submissions_course_module_link_idx").on(
@@ -1399,13 +1079,13 @@ export const assignment_submissions = pgTable(
   ],
 );
 
-export const quiz_submissions_answers_multiple_choice_answers = pgTable(
+export const quiz_submissions_answers_multiple_choice_answers = mysqlTable(
   "quiz_submissions_answers_multiple_choice_answers",
   {
-    _order: integer("_order").notNull(),
-    _parentID: varchar("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    option: varchar("option").notNull(),
+    _order: int("_order").notNull(),
+    _parentID: longtext("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    option: longtext("option").notNull(),
     isSelected: boolean("is_selected").default(false),
   },
   (columns) => [
@@ -1423,21 +1103,26 @@ export const quiz_submissions_answers_multiple_choice_answers = pgTable(
   ],
 );
 
-export const quiz_submissions_answers = pgTable(
+export const quiz_submissions_answers = mysqlTable(
   "quiz_submissions_answers",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    questionId: varchar("question_id").notNull(),
-    questionText: varchar("question_text"),
-    questionType:
-      enum_quiz_submissions_answers_question_type("question_type").notNull(),
-    selectedAnswer: varchar("selected_answer"),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    questionId: longtext("question_id").notNull(),
+    questionText: longtext("question_text"),
+    questionType: mysqlEnum("question_type", [
+      "multiple_choice",
+      "true_false",
+      "short_answer",
+      "essay",
+      "fill_blank",
+    ]).notNull(),
+    selectedAnswer: longtext("selected_answer"),
     isCorrect: boolean("is_correct"),
-    pointsEarned: numeric("points_earned", { mode: "number" }),
-    maxPoints: numeric("max_points", { mode: "number" }),
-    feedback: varchar("feedback"),
+    pointsEarned: double("points_earned"),
+    maxPoints: double("max_points"),
+    feedback: longtext("feedback"),
   },
   (columns) => [
     index("quiz_submissions_answers_order_idx").on(columns._order),
@@ -1450,13 +1135,13 @@ export const quiz_submissions_answers = pgTable(
   ],
 );
 
-export const quiz_submissions_flagged_questions = pgTable(
+export const quiz_submissions_flagged_questions = mysqlTable(
   "quiz_submissions_flagged_questions",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    questionId: varchar("question_id").notNull(),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    questionId: longtext("question_id").notNull(),
   },
   (columns) => [
     index("quiz_submissions_flagged_questions_order_idx").on(columns._order),
@@ -1471,23 +1156,15 @@ export const quiz_submissions_flagged_questions = pgTable(
   ],
 );
 
-export const quiz_submissions_completed_nested_quizzes = pgTable(
+export const quiz_submissions_completed_nested_quizzes = mysqlTable(
   "quiz_submissions_completed_nested_quizzes",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    nestedQuizId: varchar("nested_quiz_id").notNull(),
-    startedAt: timestamp("started_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    completedAt: timestamp("completed_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    nestedQuizId: longtext("nested_quiz_id").notNull(),
+    startedAt: datetime("started_at", { precision: 3 }),
+    completedAt: datetime("completed_at", { precision: 3 }),
   },
   (columns) => [
     index("quiz_submissions_completed_nested_quizzes_order_idx").on(
@@ -1504,72 +1181,55 @@ export const quiz_submissions_completed_nested_quizzes = pgTable(
   ],
 );
 
-export const quiz_submissions = pgTable(
+export const quiz_submissions = mysqlTable(
   "quiz_submissions",
   {
-    id: serial("id").primaryKey(),
-    courseModuleLink: integer("course_module_link_id")
+    id: int("id").primaryKey().autoincrement(),
+    courseModuleLink: int("course_module_link_id")
       .notNull()
       .references(() => course_activity_module_links.id, {
         onDelete: "set null",
       }),
-    student: integer("student_id")
+    student: int("student_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    enrollment: integer("enrollment_id")
+    enrollment: int("enrollment_id")
       .notNull()
       .references(() => enrollments.id, {
         onDelete: "set null",
       }),
-    attemptNumber: numeric("attempt_number", { mode: "number" })
-      .notNull()
-      .default(1),
-    status: enum_quiz_submissions_status("status")
+    attemptNumber: double("attempt_number").notNull().default(1),
+    status: mysqlEnum("status", [
+      "in_progress",
+      "completed",
+      "graded",
+      "returned",
+    ])
       .notNull()
       .default("in_progress"),
     isPreview: boolean("is_preview").default(false),
-    startedAt: timestamp("started_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    submittedAt: timestamp("submitted_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    timeSpent: numeric("time_spent", { mode: "number" }),
-    totalScore: numeric("total_score", { mode: "number" }),
-    maxScore: numeric("max_score", { mode: "number" }),
-    percentage: numeric("percentage", { mode: "number" }),
+    startedAt: datetime("started_at", { precision: 3 }),
+    submittedAt: datetime("submitted_at", { precision: 3 }),
+    timeSpent: double("time_spent"),
+    totalScore: double("total_score"),
+    maxScore: double("max_score"),
+    percentage: double("percentage"),
     isLate: boolean("is_late").default(false),
     autoGraded: boolean("auto_graded").default(false),
-    grade: numeric("grade", { mode: "number" }),
-    feedback: varchar("feedback"),
-    gradedBy: integer("graded_by_id").references(() => users.id, {
+    grade: double("grade"),
+    feedback: longtext("feedback"),
+    gradedBy: int("graded_by_id").references(() => users.id, {
       onDelete: "set null",
     }),
-    gradedAt: timestamp("graded_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    gradedAt: datetime("graded_at", { precision: 3 }),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("quiz_submissions_course_module_link_idx").on(
@@ -1594,18 +1254,18 @@ export const quiz_submissions = pgTable(
   ],
 );
 
-export const discussion_submissions_attachments = pgTable(
+export const discussion_submissions_attachments = mysqlTable(
   "discussion_submissions_attachments",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    file: integer("file_id")
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    file: int("file_id")
       .notNull()
       .references(() => media.id, {
         onDelete: "set null",
       }),
-    description: varchar("description"),
+    description: longtext("description"),
   },
   (columns) => [
     index("discussion_submissions_attachments_order_idx").on(columns._order),
@@ -1621,22 +1281,18 @@ export const discussion_submissions_attachments = pgTable(
   ],
 );
 
-export const discussion_submissions_upvotes = pgTable(
+export const discussion_submissions_upvotes = mysqlTable(
   "discussion_submissions_upvotes",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    user: integer("user_id")
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    user: int("user_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    upvotedAt: timestamp("upvoted_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }).notNull(),
+    upvotedAt: datetime("upvoted_at", { precision: 3 }).notNull(),
   },
   (columns) => [
     index("discussion_submissions_upvotes_order_idx").on(columns._order),
@@ -1650,81 +1306,57 @@ export const discussion_submissions_upvotes = pgTable(
   ],
 );
 
-export const discussion_submissions = pgTable(
+export const discussion_submissions = mysqlTable(
   "discussion_submissions",
   {
-    id: serial("id").primaryKey(),
-    courseModuleLink: integer("course_module_link_id")
+    id: int("id").primaryKey().autoincrement(),
+    courseModuleLink: int("course_module_link_id")
       .notNull()
       .references(() => course_activity_module_links.id, {
         onDelete: "set null",
       }),
-    student: integer("student_id")
+    student: int("student_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    enrollment: integer("enrollment_id")
+    enrollment: int("enrollment_id")
       .notNull()
       .references(() => enrollments.id, {
         onDelete: "set null",
       }),
-    parentThread: integer("parent_thread_id").references(
-      (): AnyPgColumn => discussion_submissions.id,
+    parentThread: int("parent_thread_id").references(
+      (): AnyMySqlColumn => discussion_submissions.id,
       {
         onDelete: "set null",
       },
     ),
-    postType: enum_discussion_submissions_post_type("post_type")
+    postType: mysqlEnum("post_type", ["thread", "reply", "comment"])
       .notNull()
       .default("thread"),
-    title: varchar("title"),
-    content: varchar("content").notNull(),
-    status: enum_discussion_submissions_status("status")
+    title: longtext("title"),
+    content: longtext("content").notNull(),
+    status: mysqlEnum("status", ["draft", "published", "hidden", "deleted"])
       .notNull()
       .default("published"),
-    publishedAt: timestamp("published_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    editedAt: timestamp("edited_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
+    publishedAt: datetime("published_at", { precision: 3 }),
+    editedAt: datetime("edited_at", { precision: 3 }),
     isEdited: boolean("is_edited").default(false),
-    lastActivityAt: timestamp("last_activity_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
+    lastActivityAt: datetime("last_activity_at", { precision: 3 }),
     isPinned: boolean("is_pinned").default(false),
     isLocked: boolean("is_locked").default(false),
-    grade: numeric("grade", { mode: "number" }),
-    feedback: varchar("feedback"),
-    gradedBy: integer("graded_by_id").references(() => users.id, {
+    grade: double("grade"),
+    feedback: longtext("feedback"),
+    gradedBy: int("graded_by_id").references(() => users.id, {
       onDelete: "set null",
     }),
-    gradedAt: timestamp("graded_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    gradedAt: datetime("graded_at", { precision: 3 }),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("discussion_submissions_course_module_link_idx").on(
@@ -1752,16 +1384,14 @@ export const discussion_submissions = pgTable(
   ],
 );
 
-export const course_grade_tables_grade_letters = pgTable(
+export const course_grade_tables_grade_letters = mysqlTable(
   "course_grade_tables_grade_letters",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    letter: varchar("letter").notNull(),
-    minimumPercentage: numeric("minimum_percentage", {
-      mode: "number",
-    }).notNull(),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    letter: longtext("letter").notNull(),
+    minimumPercentage: double("minimum_percentage").notNull(),
   },
   (columns) => [
     index("course_grade_tables_grade_letters_order_idx").on(columns._order),
@@ -1776,30 +1406,22 @@ export const course_grade_tables_grade_letters = pgTable(
   ],
 );
 
-export const course_grade_tables = pgTable(
+export const course_grade_tables = mysqlTable(
   "course_grade_tables",
   {
-    id: serial("id").primaryKey(),
-    course: integer("course_id")
+    id: int("id").primaryKey().autoincrement(),
+    course: int("course_id")
       .notNull()
       .references(() => courses.id, {
         onDelete: "set null",
       }),
     isActive: boolean("is_active").default(true),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("course_grade_tables_course_idx").on(columns.course),
@@ -1809,39 +1431,31 @@ export const course_grade_tables = pgTable(
   ],
 );
 
-export const groups = pgTable(
+export const groups = mysqlTable(
   "groups",
   {
-    id: serial("id").primaryKey(),
-    name: varchar("name").notNull(),
-    course: integer("course_id")
+    id: int("id").primaryKey().autoincrement(),
+    name: longtext("name").notNull(),
+    course: int("course_id")
       .notNull()
       .references(() => courses.id, {
         onDelete: "set null",
       }),
-    parent: integer("parent_id").references((): AnyPgColumn => groups.id, {
+    parent: int("parent_id").references((): AnyMySqlColumn => groups.id, {
       onDelete: "set null",
     }),
-    path: varchar("path").notNull(),
-    description: varchar("description"),
-    color: varchar("color"),
-    maxMembers: numeric("max_members", { mode: "number" }),
+    path: longtext("path").notNull(),
+    description: longtext("description"),
+    color: longtext("color"),
+    maxMembers: double("max_members"),
     isActive: boolean("is_active").default(true),
-    metadata: jsonb("metadata"),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    metadata: json("metadata"),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("groups_course_idx").on(columns.course),
@@ -1853,25 +1467,28 @@ export const groups = pgTable(
   ],
 );
 
-export const user_grades_adjustments = pgTable(
+export const user_grades_adjustments = mysqlTable(
   "user_grades_adjustments",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    type: enum_user_grades_adjustments_type("type").notNull(),
-    points: numeric("points", { mode: "number" }).notNull(),
-    reason: varchar("reason").notNull(),
-    appliedBy: integer("applied_by_id")
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    type: mysqlEnum("type", [
+      "bonus",
+      "penalty",
+      "late_deduction",
+      "participation",
+      "curve",
+      "other",
+    ]).notNull(),
+    points: double("points").notNull(),
+    reason: longtext("reason").notNull(),
+    appliedBy: int("applied_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    appliedAt: timestamp("applied_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }).notNull(),
+    appliedAt: datetime("applied_at", { precision: 3 }).notNull(),
     isActive: boolean("is_active").default(true),
   },
   (columns) => [
@@ -1886,65 +1503,53 @@ export const user_grades_adjustments = pgTable(
   ],
 );
 
-export const user_grades = pgTable(
+export const user_grades = mysqlTable(
   "user_grades",
   {
-    id: serial("id").primaryKey(),
-    enrollment: integer("enrollment_id")
+    id: int("id").primaryKey().autoincrement(),
+    enrollment: int("enrollment_id")
       .notNull()
       .references(() => enrollments.id, {
         onDelete: "set null",
       }),
-    gradebookItem: integer("gradebook_item_id")
+    gradebookItem: int("gradebook_item_id")
       .notNull()
       .references(() => gradebook_items.id, {
         onDelete: "set null",
       }),
-    submissionType:
-      enum_user_grades_submission_type("submission_type").default("manual"),
-    baseGrade: numeric("base_grade", { mode: "number" }),
-    baseGradeSource:
-      enum_user_grades_base_grade_source("base_grade_source").default("manual"),
+    submissionType: mysqlEnum("submission_type", [
+      "assignment",
+      "quiz",
+      "discussion",
+      "manual",
+    ]).default("manual"),
+    baseGrade: double("base_grade"),
+    baseGradeSource: mysqlEnum("base_grade_source", [
+      "submission",
+      "manual",
+    ]).default("manual"),
     isOverridden: boolean("is_overridden").default(false),
-    overrideGrade: numeric("override_grade", { mode: "number" }),
-    overrideReason: varchar("override_reason"),
-    overriddenBy: integer("overridden_by_id").references(() => users.id, {
+    overrideGrade: double("override_grade"),
+    overrideReason: longtext("override_reason"),
+    overriddenBy: int("overridden_by_id").references(() => users.id, {
       onDelete: "set null",
     }),
-    overriddenAt: timestamp("overridden_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    feedback: varchar("feedback"),
-    gradedBy: integer("graded_by_id").references(() => users.id, {
+    overriddenAt: datetime("overridden_at", { precision: 3 }),
+    feedback: longtext("feedback"),
+    gradedBy: int("graded_by_id").references(() => users.id, {
       onDelete: "set null",
     }),
-    gradedAt: timestamp("graded_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    submittedAt: timestamp("submitted_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    status: enum_user_grades_status("status").default("draft"),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    gradedAt: datetime("graded_at", { precision: 3 }),
+    submittedAt: datetime("submitted_at", { precision: 3 }),
+    status: mysqlEnum("status", ["draft", "graded", "returned"]).default(
+      "draft",
+    ),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("user_grades_enrollment_idx").on(columns.enrollment),
@@ -1962,16 +1567,16 @@ export const user_grades = pgTable(
   ],
 );
 
-export const user_grades_rels = pgTable(
+export const user_grades_rels = mysqlTable(
   "user_grades_rels",
   {
-    id: serial("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: varchar("path").notNull(),
-    "assignment-submissionsID": integer("assignment_submissions_id"),
-    "quiz-submissionsID": integer("quiz_submissions_id"),
-    "discussion-submissionsID": integer("discussion_submissions_id"),
+    id: int("id").primaryKey().autoincrement(),
+    order: int("order"),
+    parent: int("parent_id").notNull(),
+    path: longtext("path").notNull(),
+    "assignment-submissionsID": int("assignment_submissions_id"),
+    "quiz-submissionsID": int("quiz_submissions_id"),
+    "discussion-submissionsID": int("discussion_submissions_id"),
   },
   (columns) => [
     index("user_grades_rels_order_idx").on(columns.order),
@@ -2009,29 +1614,21 @@ export const user_grades_rels = pgTable(
   ],
 );
 
-export const files = pgTable(
+export const files = mysqlTable(
   "files",
   {
-    id: serial("id").primaryKey(),
-    createdBy: integer("created_by_id")
+    id: int("id").primaryKey().autoincrement(),
+    createdBy: int("created_by_id")
       .notNull()
       .references(() => users.id, {
         onDelete: "set null",
       }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("files_created_by_idx").on(columns.createdBy),
@@ -2041,14 +1638,14 @@ export const files = pgTable(
   ],
 );
 
-export const files_rels = pgTable(
+export const files_rels = mysqlTable(
   "files_rels",
   {
-    id: serial("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: varchar("path").notNull(),
-    mediaID: integer("media_id"),
+    id: int("id").primaryKey().autoincrement(),
+    order: int("order"),
+    parent: int("parent_id").notNull(),
+    path: longtext("path").notNull(),
+    mediaID: int("media_id"),
   },
   (columns) => [
     index("files_rels_order_idx").on(columns.order),
@@ -2068,27 +1665,19 @@ export const files_rels = pgTable(
   ],
 );
 
-export const search = pgTable(
+export const search = mysqlTable(
   "search",
   {
-    id: serial("id").primaryKey(),
-    title: varchar("title"),
-    priority: numeric("priority", { mode: "number" }),
-    meta: varchar("meta"),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    id: int("id").primaryKey().autoincrement(),
+    title: longtext("title"),
+    priority: double("priority"),
+    meta: longtext("meta"),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("search_updated_at_idx").on(columns.updatedAt),
@@ -2096,15 +1685,15 @@ export const search = pgTable(
   ],
 );
 
-export const search_rels = pgTable(
+export const search_rels = mysqlTable(
   "search_rels",
   {
-    id: serial("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: varchar("path").notNull(),
-    usersID: integer("users_id"),
-    coursesID: integer("courses_id"),
+    id: int("id").primaryKey().autoincrement(),
+    order: int("order"),
+    parent: int("parent_id").notNull(),
+    path: longtext("path").notNull(),
+    usersID: int("users_id"),
+    coursesID: int("courses_id"),
   },
   (columns) => [
     index("search_rels_order_idx").on(columns.order),
@@ -2130,38 +1719,34 @@ export const search_rels = pgTable(
   ],
 );
 
-export const payload_kv = pgTable(
+export const payload_kv = mysqlTable(
   "payload_kv",
   {
-    id: serial("id").primaryKey(),
-    key: varchar("key").notNull(),
-    data: jsonb("data").notNull(),
+    id: int("id").primaryKey().autoincrement(),
+    key: longtext("key").notNull(),
+    data: json("data").notNull(),
   },
   (columns) => [uniqueIndex("payload_kv_key_idx").on(columns.key)],
 );
 
-export const payload_jobs_log = pgTable(
+export const payload_jobs_log = mysqlTable(
   "payload_jobs_log",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    executedAt: timestamp("executed_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }).notNull(),
-    completedAt: timestamp("completed_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }).notNull(),
-    taskSlug: enum_payload_jobs_log_task_slug("task_slug").notNull(),
-    taskID: varchar("task_i_d").notNull(),
-    input: jsonb("input"),
-    output: jsonb("output"),
-    state: enum_payload_jobs_log_state("state").notNull(),
-    error: jsonb("error"),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    executedAt: datetime("executed_at", { precision: 3 }).notNull(),
+    completedAt: datetime("completed_at", { precision: 3 }).notNull(),
+    taskSlug: mysqlEnum("task_slug", [
+      "inline",
+      "sandboxReset",
+      "autoSubmitQuiz",
+    ]).notNull(),
+    taskID: longtext("task_i_d").notNull(),
+    input: json("input"),
+    output: json("output"),
+    state: mysqlEnum("state", ["failed", "succeeded"]).notNull(),
+    error: json("error"),
   },
   (columns) => [
     index("payload_jobs_log_order_idx").on(columns._order),
@@ -2174,42 +1759,30 @@ export const payload_jobs_log = pgTable(
   ],
 );
 
-export const payload_jobs = pgTable(
+export const payload_jobs = mysqlTable(
   "payload_jobs",
   {
-    id: serial("id").primaryKey(),
-    input: jsonb("input"),
-    completedAt: timestamp("completed_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
-    totalTried: numeric("total_tried", { mode: "number" }).default(0),
+    id: int("id").primaryKey().autoincrement(),
+    input: json("input"),
+    completedAt: datetime("completed_at", { precision: 3 }),
+    totalTried: double("total_tried").default(0),
     hasError: boolean("has_error").default(false),
-    error: jsonb("error"),
-    taskSlug: enum_payload_jobs_task_slug("task_slug"),
-    queue: varchar("queue").default("default"),
-    waitUntil: timestamp("wait_until", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    }),
+    error: json("error"),
+    taskSlug: mysqlEnum("task_slug", [
+      "inline",
+      "sandboxReset",
+      "autoSubmitQuiz",
+    ]),
+    queue: longtext("queue").default(sql.raw("('default')")),
+    waitUntil: datetime("wait_until", { precision: 3 }),
     processing: boolean("processing").default(false),
-    meta: jsonb("meta"),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    meta: json("meta"),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("payload_jobs_completed_at_idx").on(columns.completedAt),
@@ -2224,25 +1797,17 @@ export const payload_jobs = pgTable(
   ],
 );
 
-export const payload_locked_documents = pgTable(
+export const payload_locked_documents = mysqlTable(
   "payload_locked_documents",
   {
-    id: serial("id").primaryKey(),
-    globalSlug: varchar("global_slug"),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    id: int("id").primaryKey().autoincrement(),
+    globalSlug: longtext("global_slug"),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("payload_locked_documents_global_slug_idx").on(columns.globalSlug),
@@ -2251,42 +1816,40 @@ export const payload_locked_documents = pgTable(
   ],
 );
 
-export const payload_locked_documents_rels = pgTable(
+export const payload_locked_documents_rels = mysqlTable(
   "payload_locked_documents_rels",
   {
-    id: serial("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: varchar("path").notNull(),
-    usersID: integer("users_id"),
-    coursesID: integer("courses_id"),
-    "course-sectionsID": integer("course_sections_id"),
-    "course-categoriesID": integer("course_categories_id"),
-    "category-role-assignmentsID": integer("category_role_assignments_id"),
-    enrollmentsID: integer("enrollments_id"),
-    "activity-modulesID": integer("activity_modules_id"),
-    "activity-module-grantsID": integer("activity_module_grants_id"),
-    pagesID: integer("pages_id"),
-    whiteboardsID: integer("whiteboards_id"),
-    assignmentsID: integer("assignments_id"),
-    quizzesID: integer("quizzes_id"),
-    discussionsID: integer("discussions_id"),
-    "course-activity-module-linksID": integer(
-      "course_activity_module_links_id",
-    ),
-    mediaID: integer("media_id"),
-    notesID: integer("notes_id"),
-    gradebooksID: integer("gradebooks_id"),
-    "gradebook-categoriesID": integer("gradebook_categories_id"),
-    "gradebook-itemsID": integer("gradebook_items_id"),
-    "assignment-submissionsID": integer("assignment_submissions_id"),
-    "quiz-submissionsID": integer("quiz_submissions_id"),
-    "discussion-submissionsID": integer("discussion_submissions_id"),
-    "course-grade-tablesID": integer("course_grade_tables_id"),
-    groupsID: integer("groups_id"),
-    "user-gradesID": integer("user_grades_id"),
-    filesID: integer("files_id"),
-    searchID: integer("search_id"),
+    id: int("id").primaryKey().autoincrement(),
+    order: int("order"),
+    parent: int("parent_id").notNull(),
+    path: longtext("path").notNull(),
+    usersID: int("users_id"),
+    coursesID: int("courses_id"),
+    "course-sectionsID": int("course_sections_id"),
+    "course-categoriesID": int("course_categories_id"),
+    "category-role-assignmentsID": int("category_role_assignments_id"),
+    enrollmentsID: int("enrollments_id"),
+    "activity-modulesID": int("activity_modules_id"),
+    "activity-module-grantsID": int("activity_module_grants_id"),
+    pagesID: int("pages_id"),
+    whiteboardsID: int("whiteboards_id"),
+    assignmentsID: int("assignments_id"),
+    quizzesID: int("quizzes_id"),
+    discussionsID: int("discussions_id"),
+    "course-activity-module-linksID": int("course_activity_module_links_id"),
+    mediaID: int("media_id"),
+    notesID: int("notes_id"),
+    gradebooksID: int("gradebooks_id"),
+    "gradebook-categoriesID": int("gradebook_categories_id"),
+    "gradebook-itemsID": int("gradebook_items_id"),
+    "assignment-submissionsID": int("assignment_submissions_id"),
+    "quiz-submissionsID": int("quiz_submissions_id"),
+    "discussion-submissionsID": int("discussion_submissions_id"),
+    "course-grade-tablesID": int("course_grade_tables_id"),
+    groupsID: int("groups_id"),
+    "user-gradesID": int("user_grades_id"),
+    filesID: int("files_id"),
+    searchID: int("search_id"),
   },
   (columns) => [
     index("payload_locked_documents_rels_order_idx").on(columns.order),
@@ -2498,26 +2061,18 @@ export const payload_locked_documents_rels = pgTable(
   ],
 );
 
-export const payload_preferences = pgTable(
+export const payload_preferences = mysqlTable(
   "payload_preferences",
   {
-    id: serial("id").primaryKey(),
-    key: varchar("key"),
-    value: jsonb("value"),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    id: int("id").primaryKey().autoincrement(),
+    key: longtext("key"),
+    value: json("value"),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("payload_preferences_key_idx").on(columns.key),
@@ -2526,14 +2081,14 @@ export const payload_preferences = pgTable(
   ],
 );
 
-export const payload_preferences_rels = pgTable(
+export const payload_preferences_rels = mysqlTable(
   "payload_preferences_rels",
   {
-    id: serial("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: varchar("path").notNull(),
-    usersID: integer("users_id"),
+    id: int("id").primaryKey().autoincrement(),
+    order: int("order"),
+    parent: int("parent_id").notNull(),
+    path: longtext("path").notNull(),
+    usersID: int("users_id"),
   },
   (columns) => [
     index("payload_preferences_rels_order_idx").on(columns.order),
@@ -2553,26 +2108,18 @@ export const payload_preferences_rels = pgTable(
   ],
 );
 
-export const payload_migrations = pgTable(
+export const payload_migrations = mysqlTable(
   "payload_migrations",
   {
-    id: serial("id").primaryKey(),
-    name: varchar("name"),
-    batch: numeric("batch", { mode: "number" }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
-    })
-      .defaultNow()
-      .notNull(),
+    id: int("id").primaryKey().autoincrement(),
+    name: longtext("name"),
+    batch: double("batch"),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
     index("payload_migrations_updated_at_idx").on(columns.updatedAt),
@@ -2580,16 +2127,14 @@ export const payload_migrations = pgTable(
   ],
 );
 
-export const system_grade_table_grade_letters = pgTable(
+export const system_grade_table_grade_letters = mysqlTable(
   "system_grade_table_grade_letters",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    letter: varchar("letter").notNull(),
-    minimumPercentage: numeric("minimum_percentage", {
-      mode: "number",
-    }).notNull(),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    letter: longtext("letter").notNull(),
+    minimumPercentage: double("minimum_percentage").notNull(),
   },
   (columns) => [
     index("system_grade_table_grade_letters_order_idx").on(columns._order),
@@ -2604,79 +2149,45 @@ export const system_grade_table_grade_letters = pgTable(
   ],
 );
 
-export const system_grade_table = pgTable("system_grade_table", {
-  id: serial("id").primaryKey(),
-  maxCategoryDepth: numeric("max_category_depth", { mode: "number" }),
-  updatedAt: timestamp("updated_at", {
-    mode: "string",
-    withTimezone: true,
-    precision: 3,
-  }),
-  createdAt: timestamp("created_at", {
-    mode: "string",
-    withTimezone: true,
-    precision: 3,
-  }),
+export const system_grade_table = mysqlTable("system_grade_table", {
+  id: int("id").primaryKey().autoincrement(),
+  maxCategoryDepth: double("max_category_depth"),
+  updatedAt: datetime("updated_at", { precision: 3 }),
+  createdAt: datetime("created_at", { precision: 3 }),
 });
 
-export const registration_settings = pgTable("registration_settings", {
-  id: serial("id").primaryKey(),
+export const registration_settings = mysqlTable("registration_settings", {
+  id: int("id").primaryKey().autoincrement(),
   disableRegistration: boolean("disable_registration").default(false),
   showRegistrationButton: boolean("show_registration_button").default(true),
-  updatedAt: timestamp("updated_at", {
-    mode: "string",
-    withTimezone: true,
-    precision: 3,
-  }),
-  createdAt: timestamp("created_at", {
-    mode: "string",
-    withTimezone: true,
-    precision: 3,
-  }),
+  updatedAt: datetime("updated_at", { precision: 3 }),
+  createdAt: datetime("created_at", { precision: 3 }),
 });
 
-export const maintenance_settings = pgTable("maintenance_settings", {
-  id: serial("id").primaryKey(),
+export const maintenance_settings = mysqlTable("maintenance_settings", {
+  id: int("id").primaryKey().autoincrement(),
   maintenanceMode: boolean("maintenance_mode").default(false),
-  updatedAt: timestamp("updated_at", {
-    mode: "string",
-    withTimezone: true,
-    precision: 3,
-  }),
-  createdAt: timestamp("created_at", {
-    mode: "string",
-    withTimezone: true,
-    precision: 3,
-  }),
+  updatedAt: datetime("updated_at", { precision: 3 }),
+  createdAt: datetime("created_at", { precision: 3 }),
 });
 
-export const site_policies = pgTable("site_policies", {
-  id: serial("id").primaryKey(),
-  userMediaStorageTotal: numeric("user_media_storage_total", {
-    mode: "number",
-  }).default(10737418240),
-  siteUploadLimit: numeric("site_upload_limit", { mode: "number" }).default(
-    20971520,
+export const site_policies = mysqlTable("site_policies", {
+  id: int("id").primaryKey().autoincrement(),
+  userMediaStorageTotal: double("user_media_storage_total").default(
+    10737418240,
   ),
-  updatedAt: timestamp("updated_at", {
-    mode: "string",
-    withTimezone: true,
-    precision: 3,
-  }),
-  createdAt: timestamp("created_at", {
-    mode: "string",
-    withTimezone: true,
-    precision: 3,
-  }),
+  siteUploadLimit: double("site_upload_limit").default(20971520),
+  updatedAt: datetime("updated_at", { precision: 3 }),
+  createdAt: datetime("created_at", { precision: 3 }),
 });
 
-export const appearance_settings_additional_css_stylesheets = pgTable(
+export const appearance_settings_additional_css_stylesheets = mysqlTable(
   "appearance_settings_additional_css_stylesheets",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    url: varchar("url").notNull(),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    url: longtext("url").notNull(),
   },
   (columns) => [
     index("appearance_settings_additional_css_stylesheets_order_idx").on(
@@ -2693,46 +2204,46 @@ export const appearance_settings_additional_css_stylesheets = pgTable(
   ],
 );
 
-export const appearance_settings = pgTable(
+export const appearance_settings = mysqlTable(
   "appearance_settings",
   {
-    id: serial("id").primaryKey(),
-    color: enum_appearance_settings_color("color").default("blue"),
-    radius: enum_appearance_settings_radius("radius").default("sm"),
-    logoLight: integer("logo_light_id").references(() => media.id, {
+    id: int("id").primaryKey().autoincrement(),
+    color: mysqlEnum("color", [
+      "blue",
+      "pink",
+      "indigo",
+      "green",
+      "orange",
+      "gray",
+      "grape",
+      "cyan",
+      "lime",
+      "red",
+      "violet",
+      "teal",
+      "yellow",
+    ]).default("blue"),
+    radius: mysqlEnum("radius", ["xs", "sm", "md", "lg", "xl"]).default("sm"),
+    logoLight: int("logo_light_id").references(() => media.id, {
       onDelete: "set null",
     }),
-    logoDark: integer("logo_dark_id").references(() => media.id, {
+    logoDark: int("logo_dark_id").references(() => media.id, {
       onDelete: "set null",
     }),
-    compactLogoLight: integer("compact_logo_light_id").references(
-      () => media.id,
-      {
-        onDelete: "set null",
-      },
-    ),
-    compactLogoDark: integer("compact_logo_dark_id").references(
-      () => media.id,
-      {
-        onDelete: "set null",
-      },
-    ),
-    faviconLight: integer("favicon_light_id").references(() => media.id, {
+    compactLogoLight: int("compact_logo_light_id").references(() => media.id, {
       onDelete: "set null",
     }),
-    faviconDark: integer("favicon_dark_id").references(() => media.id, {
+    compactLogoDark: int("compact_logo_dark_id").references(() => media.id, {
       onDelete: "set null",
     }),
-    updatedAt: timestamp("updated_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
+    faviconLight: int("favicon_light_id").references(() => media.id, {
+      onDelete: "set null",
     }),
-    createdAt: timestamp("created_at", {
-      mode: "string",
-      withTimezone: true,
-      precision: 3,
+    faviconDark: int("favicon_dark_id").references(() => media.id, {
+      onDelete: "set null",
     }),
+    updatedAt: datetime("updated_at", { precision: 3 }),
+    createdAt: datetime("created_at", { precision: 3 }),
   },
   (columns) => [
     index("appearance_settings_logo_light_idx").on(columns.logoLight),
@@ -2748,19 +2259,19 @@ export const appearance_settings = pgTable(
   ],
 );
 
-export const analytics_settings_additional_js_scripts = pgTable(
+export const analytics_settings_additional_js_scripts = mysqlTable(
   "analytics_settings_additional_js_scripts",
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: varchar("id").primaryKey(),
-    src: varchar("src").notNull(),
+    _order: int("_order").notNull(),
+    _parentID: int("_parent_id").notNull(),
+    id: varchar("id", { length: 255 }).primaryKey(),
+    src: longtext("src").notNull(),
     defer: boolean("defer").default(false),
     async: boolean("async").default(false),
-    dataWebsiteId: varchar("data_website_id"),
-    dataDomain: varchar("data_domain"),
-    dataSite: varchar("data_site"),
-    dataMeasurementId: varchar("data_measurement_id"),
+    dataWebsiteId: longtext("data_website_id"),
+    dataDomain: longtext("data_domain"),
+    dataSite: longtext("data_site"),
+    dataMeasurementId: longtext("data_measurement_id"),
   },
   (columns) => [
     index("analytics_settings_additional_js_scripts_order_idx").on(
@@ -2777,33 +2288,17 @@ export const analytics_settings_additional_js_scripts = pgTable(
   ],
 );
 
-export const analytics_settings = pgTable("analytics_settings", {
-  id: serial("id").primaryKey(),
-  updatedAt: timestamp("updated_at", {
-    mode: "string",
-    withTimezone: true,
-    precision: 3,
-  }),
-  createdAt: timestamp("created_at", {
-    mode: "string",
-    withTimezone: true,
-    precision: 3,
-  }),
+export const analytics_settings = mysqlTable("analytics_settings", {
+  id: int("id").primaryKey().autoincrement(),
+  updatedAt: datetime("updated_at", { precision: 3 }),
+  createdAt: datetime("created_at", { precision: 3 }),
 });
 
-export const payload_jobs_stats = pgTable("payload_jobs_stats", {
-  id: serial("id").primaryKey(),
-  stats: jsonb("stats"),
-  updatedAt: timestamp("updated_at", {
-    mode: "string",
-    withTimezone: true,
-    precision: 3,
-  }),
-  createdAt: timestamp("created_at", {
-    mode: "string",
-    withTimezone: true,
-    precision: 3,
-  }),
+export const payload_jobs_stats = mysqlTable("payload_jobs_stats", {
+  id: int("id").primaryKey().autoincrement(),
+  stats: json("stats"),
+  updatedAt: datetime("updated_at", { precision: 3 }),
+  createdAt: datetime("created_at", { precision: 3 }),
 });
 
 export const relations_users_sessions = relations(
@@ -3866,29 +3361,6 @@ export const relations_payload_jobs_stats = relations(
 );
 
 type DatabaseSchema = {
-  enum_users_role: typeof enum_users_role;
-  enum_users_theme: typeof enum_users_theme;
-  enum_users_direction: typeof enum_users_direction;
-  enum_courses_status: typeof enum_courses_status;
-  enum_category_role_assignments_role: typeof enum_category_role_assignments_role;
-  enum_enrollments_role: typeof enum_enrollments_role;
-  enum_enrollments_status: typeof enum_enrollments_status;
-  enum_activity_modules_type: typeof enum_activity_modules_type;
-  enum_discussions_thread_sorting: typeof enum_discussions_thread_sorting;
-  enum_assignment_submissions_status: typeof enum_assignment_submissions_status;
-  enum_quiz_submissions_answers_question_type: typeof enum_quiz_submissions_answers_question_type;
-  enum_quiz_submissions_status: typeof enum_quiz_submissions_status;
-  enum_discussion_submissions_post_type: typeof enum_discussion_submissions_post_type;
-  enum_discussion_submissions_status: typeof enum_discussion_submissions_status;
-  enum_user_grades_adjustments_type: typeof enum_user_grades_adjustments_type;
-  enum_user_grades_submission_type: typeof enum_user_grades_submission_type;
-  enum_user_grades_base_grade_source: typeof enum_user_grades_base_grade_source;
-  enum_user_grades_status: typeof enum_user_grades_status;
-  enum_payload_jobs_log_task_slug: typeof enum_payload_jobs_log_task_slug;
-  enum_payload_jobs_log_state: typeof enum_payload_jobs_log_state;
-  enum_payload_jobs_task_slug: typeof enum_payload_jobs_task_slug;
-  enum_appearance_settings_color: typeof enum_appearance_settings_color;
-  enum_appearance_settings_radius: typeof enum_appearance_settings_radius;
   users_sessions: typeof users_sessions;
   users: typeof users;
   courses_recurring_schedules_days_of_week: typeof courses_recurring_schedules_days_of_week;
@@ -4027,7 +3499,7 @@ type DatabaseSchema = {
   relations_payload_jobs_stats: typeof relations_payload_jobs_stats;
 };
 
-declare module "@payloadcms/db-postgres" {
+declare module "payload-db-mysql" {
   export interface GeneratedDatabaseSchema {
     schema: DatabaseSchema;
   }

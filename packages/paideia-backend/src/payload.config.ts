@@ -1,5 +1,5 @@
 import path from "node:path";
-import { postgresAdapter } from "@payloadcms/db-postgres";
+import { mysqlAdapter } from "payload-db-mysql";
 import { nodemailerAdapter } from "@payloadcms/email-nodemailer";
 import { resendAdapter } from "@payloadcms/email-resend";
 import { searchPlugin } from "@payloadcms/plugin-search";
@@ -70,10 +70,11 @@ declare global {
 	}
 }
 
-const pg = postgresAdapter({
+const db = mysqlAdapter({
 	pool: {
-		connectionString: envVars.DATABASE_URL.value,
+		uri: envVars.DATABASE_URL.value,
 	},
+	flavor: "mariadb",
 	prodMigrations: migrations,
 	// disable logger in different environments
 	logger:
@@ -85,52 +86,11 @@ const pg = postgresAdapter({
 	// ! we never want to push directly, always respect the the migrations files
 	push: false,
 	// process.env.NODE_ENV !== "test" && process.env.NODE_ENV !== "production" ,
-	afterSchemaInit: [
-		// change the foreign key constraint to delete cascade
-		({ schema }) => {
-			// console.log(Object.keys(schema.relations));
-			// Modify foreign key constraints for activity_module_grants, course_sections, and course_activity_module_links
-			const relations = [
-				{
-					relation: "relations_activity_module_grants",
-					foreignTable: "activity_modules",
-				},
-				{
-					relation: "relations_course_sections",
-					foreignTable: "courses",
-				},
-				{
-					relation: "relations_course_activity_module_links",
-					foreignTable: "courses",
-				},
-			];
-
-			relations.forEach((relation) => {
-				const index = Symbol.for("drizzle:PgInlineForeignKeys");
-				// @ts-expect-error workaround
-				const fkeys = schema.relations[relation.relation]?.table[index];
-				if (fkeys) {
-					// console.log(fkeys, relation);
-					// Loop through the foreign keys and modify them
-					// @ts-expect-error workaround
-					fkeys.forEach((foreignKey) => {
-						// console.log(foreignKey.reference().foreignTable[Symbol.for("drizzle:Name")]);
-						// Change foreign key to CASCADE on delete for both activity_modules and courses
-						if (
-							foreignKey.reference().foreignTable[
-								Symbol.for("drizzle:Name")
-							] === relation.foreignTable
-						) {
-							// console.log(foreignKey)
-							foreignKey.onDelete = "CASCADE";
-							foreignKey.onUpdate = "CASCADE";
-						}
-					});
-				}
-			});
-			return schema;
-		},
-	],
+	// Catatan MariaDB: afterSchemaInit lama untuk CASCADE tidak
+	// berpengaruh di adapter MySQL (daftar FK kosong di skema
+	// runtime), dan MariaDB menolak ON DELETE SET NULL pada kolom
+	// NOT NULL. Keduanya ditangani di file migrasi lewat
+	// scripts/fix-mariadb-migration.py setelah migrate:create.
 });
 
 const __dirname = import.meta.dirname;
@@ -178,7 +138,7 @@ const __dirname = import.meta.dirname;
 // }
 
 const sanitizedConfig = buildConfig({
-	db: pg,
+	db,
 	secret: envVars.PAYLOAD_SECRET.value,
 	// ? shall we use localhost or the domain of the server
 	serverURL: `http://localhost:${envVars.PORT.value ?? envVars.PORT.default}`,

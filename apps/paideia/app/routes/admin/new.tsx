@@ -29,7 +29,15 @@ import { globalContextKey } from "server/contexts/global-context";
 import { userContextKey } from "server/contexts/user-context";
 import { tryCreateUser } from "@paideia/paideia-backend";
 import type { User } from "@paideia/paideia-backend";
-import { enum_users_role } from "@paideia/paideia-backend/payload-generated-schema";
+// Daftar role disalin di sini, jangan impor dari payload-generated-schema:
+// skema MySQL menarik payload-db-mysql (dan Payload server) ke bundel klien.
+const USER_ROLES = [
+	"admin",
+	"content-manager",
+	"analytics-viewer",
+	"instructor",
+	"student",
+] as const;
 import { z } from "zod";
 import {
 	badRequest,
@@ -89,7 +97,7 @@ const createUserRpc = createActionRpc({
 		firstName: z.string().min(1),
 		lastName: z.string().min(1),
 		bio: z.string().optional(),
-		role: z.enum(enum_users_role.enumValues),
+		role: z.enum(USER_ROLES),
 		avatar: z.file().nullish(),
 	}),
 	method: "POST",
