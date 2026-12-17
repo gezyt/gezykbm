@@ -1,5 +1,9 @@
 import { globalContextKey } from "server/contexts/global-context";
-import { tryGetMediaStreamFromId } from "@paideia/paideia-backend";
+import {
+	createLocalReq,
+	tryGetMediaStreamFromId,
+} from "@paideia/paideia-backend";
+import { executeAuthStrategies } from "@paideia/paideia-backend/payload";
 import type { Route } from "./+types/file.$id";
 import { NotFoundResponse } from "app/utils/router/responses";
 import {
@@ -20,7 +24,29 @@ export const loader = createRouteLoader({
 })(async ({ searchParams, params, context, request }) => {
 	const id = params.mediaId;
 
-	const { payload, s3Client, payloadRequest } = context.get(globalContextKey);
+	const { payload, s3Client } = context.get(globalContextKey);
+
+	// Middleware root tidak mengisi user context untuk route API ini,
+	// jadi autentikasi langsung dari cookie permintaan.
+	const { user: currentUser } = await executeAuthStrategies({
+		headers: request.headers,
+		canSetHeaders: true,
+		payload,
+	});
+
+	if (!currentUser) {
+		console.error(
+			"Media file route: no authenticated user, cookie header:",
+			request.headers.get("cookie") ? "present" : "absent",
+		);
+		throw new NotFoundResponse("File not found");
+	}
+
+	const payloadRequest = createLocalReq({
+		request,
+		user: currentUser,
+		context: { routerContext: context },
+	});
 
 	// Check if download is requested via query parameter
 	const isDownload = searchParams.download;
