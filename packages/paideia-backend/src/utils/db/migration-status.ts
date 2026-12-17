@@ -13,9 +13,12 @@ async function migrationTableExists(payload: Payload): Promise<boolean> {
 	const adapter = payload.db;
 	let statement: string | undefined;
 
-	if (adapter.name === "postgres") {
-		const prependSchema = adapter.schemaName ? `"${adapter.schemaName}".` : "";
-		statement = `SELECT to_regclass('${prependSchema}payload_migrations') AS exists;`;
+	if (adapter.name === "mysql") {
+		statement = `
+      SELECT COUNT(*) AS \`exists\`
+      FROM information_schema.tables
+      WHERE table_schema = DATABASE()
+        AND table_name = 'payload_migrations';`;
 	}
 
 	if (adapter.name === "sqlite") {

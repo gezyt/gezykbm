@@ -26,7 +26,7 @@ import {
 	stripDepth,
 } from "./utils/internal-function-utils";
 import * as schemas from "src/payload-generated-schema";
-import { and, eq, sql } from "@payloadcms/db-postgres/drizzle";
+import { and, eq, sql } from "payload-db-mysql/drizzle";
 import {
 	getAllMediaFields,
 	mapMediaFieldsToDrizzle,
@@ -1981,7 +1981,7 @@ export function tryFindMediaUsages(args: FindMediaUsagesArgs) {
 				const parentField = fieldPathParts[0]!;
 				const nestedField = fieldPathParts.slice(1).join(".");
 
-				// Build fieldPath: 'attachments.' || _order::text || '.file'
+				// Build fieldPath: CONCAT('attachments.', _order, '.file')
 				return payload.db.drizzle
 					.select({
 						collection: sql<string>`${sql.raw(`'${field.slug}'`)}`.as(
@@ -1989,7 +1989,7 @@ export function tryFindMediaUsages(args: FindMediaUsagesArgs) {
 						),
 						documentId: parentTable.id,
 						fieldPath:
-							sql<string>`${sql.raw(`'${parentField}.'`)} || ${joinTable._order}::text || ${sql.raw(`'.${nestedField}'`)}`.as(
+							sql<string>`CONCAT(${sql.raw(`'${parentField}.'`)}, CAST(${joinTable._order} AS CHAR), ${sql.raw(`'.${nestedField}'`)})`.as(
 								"fieldPath",
 							),
 					})
@@ -2015,7 +2015,7 @@ export function tryFindMediaUsages(args: FindMediaUsagesArgs) {
 				const parentTable = schemas[parentTableRef];
 				const joinTable = schemas[joinTableRef] as any;
 
-				// Build fieldPath: 'contentMedia.' || order::text
+				// Build fieldPath: CONCAT('contentMedia.', order)
 				return payload.db.drizzle
 					.select({
 						collection: sql<string>`${sql.raw(`'${field.slug}'`)}`.as(
@@ -2023,7 +2023,7 @@ export function tryFindMediaUsages(args: FindMediaUsagesArgs) {
 						),
 						documentId: parentTable.id,
 						fieldPath:
-							sql<string>`${sql.raw(`'${field.fieldPath}.'`)} || ${joinTable.order}::text`.as(
+							sql<string>`CONCAT(${sql.raw(`'${field.fieldPath}.'`)}, CAST(${joinTable.order} AS CHAR))`.as(
 								"fieldPath",
 							),
 					})

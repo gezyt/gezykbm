@@ -95,10 +95,10 @@ const dumpAction = dumpRpc.createAction(async ({ context }) => {
 	});
 });
 
-const useDumpPostgres = dumpRpc.createHook<typeof dumpAction>();
+const useDumpDatabase = dumpRpc.createHook<typeof dumpAction>();
 
 // Export hook for use in components
-export { useDumpPostgres };
+export { useDumpDatabase };
 
 export const action = dumpAction;
 
@@ -124,11 +124,11 @@ export async function clientAction({ serverAction }: Route.ClientActionArgs) {
 	return actionData;
 }
 
-function DumpPostgresButton() {
-	const { submit: dumpPostgres, isLoading } = useDumpPostgres();
+function DumpDatabaseButton() {
+	const { submit: dumpDatabase, isLoading } = useDumpDatabase();
 	return (
 		<Button
-			onClick={() => dumpPostgres({ values: {} })}
+			onClick={() => dumpDatabase({ values: {} })}
 			disabled={isLoading}
 			loading={isLoading}
 		>
@@ -186,7 +186,7 @@ export default function MigrationsPage({ loaderData }: Route.ComponentProps) {
 					}}
 				>
 					<Title order={1}>Database Migrations</Title>
-					<DumpPostgresButton />
+					<DumpDatabaseButton />
 				</Box>
 
 				<Alert variant="light" color="blue" title="About Migrations">

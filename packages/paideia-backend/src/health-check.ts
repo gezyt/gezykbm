@@ -1,5 +1,5 @@
 import { HeadBucketCommand } from "@aws-sdk/client-s3";
-import { sql } from "@payloadcms/db-postgres/drizzle";
+import { sql } from "payload-db-mysql/drizzle";
 import { ensureBucket } from "../scripts/ensure-s3-bucket";
 import { envVars } from "./env";
 import { s3Client } from "./utils/s3-client";

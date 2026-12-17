@@ -9,5 +9,9 @@
 		},
 	},
 	"include": ["src", "../../apps/paideia/server/types.ts"],
-	"exclude": ["node_modules", "src/payload-generated-schema.ts"]
+	"exclude": [
+		"node_modules",
+		"src/payload-generated-schema.ts",
+		"src/migrations-postgres-archive"
+	]
 }

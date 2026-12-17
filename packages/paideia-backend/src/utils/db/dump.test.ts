@@ -79,8 +79,8 @@ describe("Database Dump", () => {
 		}
 	});
 
-	test("should return error for non-PostgreSQL databases", async () => {
-		// Create a mock payload with non-postgres database
+	test("should return error for non-MariaDB databases", async () => {
+		// Create a mock payload with non-mysql database
 		const mockPayload = {
 			...payload,
 			db: {
@@ -92,6 +92,6 @@ describe("Database Dump", () => {
 		const result = await dumpDatabase({ payload: mockPayload });
 		expect(result.success).toBe(false);
 		expect(result.error).toBeDefined();
-		expect(result.error).toContain("PostgreSQL");
+		expect(result.error).toContain("MariaDB");
 	});
 });
