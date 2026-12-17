@@ -1,0 +1,40 @@
+diff --git a/dist/drizzle/mysql/updateReturning.js b/dist/drizzle/mysql/updateReturning.js
+index 728fe71d8d8c12e30b1ad123f6de885f3c5c2697..79f4692ff6d0c537a873cb2af3b2d6e2fc126984 100644
+--- a/dist/drizzle/mysql/updateReturning.js
++++ b/dist/drizzle/mysql/updateReturning.js
+@@ -1,9 +1,24 @@
+ import { inArray } from 'drizzle-orm';
++// Parallel updates sharing one transaction each open a nested transaction,
++// which Drizzle turns into `savepoint sp1` on the same connection. The
++// savepoints collide (same name, out-of-order release) and MariaDB answers
++// "SAVEPOINT sp1 does not exist". Serialize updateReturning per transaction
++// object so savepoints never overlap. Top-level (non-transaction) calls keep
++// running in parallel on separate pooled connections.
++const txQueues = new WeakMap();
++const runSerialized = (db, fn)=>{
++    if (db.nestedIndex === undefined) {
++        return fn();
++    }
++    const previous = txQueues.get(db) ?? Promise.resolve();
++    const run = previous.then(fn, fn);
++    txQueues.set(db, run.catch(()=>{}));
++    return run;
++};
+ export const updateReturning = async function updateReturning({ db: dbArg, fields, set, tableName, where }) {
+     const db = dbArg;
+     const table = this.tables[tableName];
+-    // A nested transaction becomes a SAVEPOINT when we're already inside one
+-    return db.transaction(async (tx)=>{
++    return runSerialized(db, ()=>db.transaction(async (tx)=>{
+         let idQuery = tx.select({
+             id: table.id
+         }).from(table).$dynamic();
+@@ -17,7 +32,7 @@ export const updateReturning = async function updateReturning({ db: dbArg, field
+         await tx.update(table).set(set).where(inArray(table.id, ids));
+         const rows = await (fields && Object.keys(fields).length ? tx.select(fields).from(table) : tx.select().from(table)).where(inArray(table.id, ids));
+         return rows;
+-    });
++    }));
+ };
+ 
+ //# sourceMappingURL=updateReturning.js.map
