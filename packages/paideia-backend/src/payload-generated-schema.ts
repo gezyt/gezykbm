@@ -1,4 +1,3 @@
-// @ts-nocheck
 /* tslint:disable */
 /* eslint-disable */
 /**
@@ -17,9 +16,9 @@ import {
   varchar,
   timestamp,
   serial,
+  type AnyPgColumn,
   boolean,
   numeric,
-  type AnyPgColumn,
   jsonb,
   pgEnum,
 } from "@payloadcms/db-postgres/drizzle/pg-core";
@@ -179,7 +178,7 @@ export const users = pgTable(
     bio: varchar("bio"),
     theme: enum_users_theme("theme").notNull().default("light"),
     direction: enum_users_direction("direction").notNull().default("ltr"),
-    avatar: integer("avatar_id").references(() => media.id, {
+    avatar: integer("avatar_id").references((): AnyPgColumn => media.id, {
       onDelete: "set null",
     }),
     updatedAt: timestamp("updated_at", {
@@ -205,6 +204,11 @@ export const users = pgTable(
     }),
     salt: varchar("salt"),
     hash: varchar("hash"),
+    resetPasswordRequestedAt: timestamp("reset_password_requested_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
     _verified: boolean("_verified"),
     _verificationToken: varchar("_verificationtoken"),
     loginAttempts: numeric("login_attempts", { mode: "number" }).default(0),
@@ -1065,6 +1069,7 @@ export const media = pgTable(
       .references((): AnyPgColumn => users.id, {
         onDelete: "set null",
       }),
+    _objectKey: varchar("_objectkey"),
     updatedAt: timestamp("updated_at", {
       mode: "string",
       withTimezone: true,
