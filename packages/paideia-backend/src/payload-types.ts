@@ -93,6 +93,10 @@ export interface Config {
     groups: Group;
     'user-grades': UserGrade;
     files: File;
+    'directory-classes': DirectoryClass;
+    'directory-teacher-assignments': DirectoryTeacherAssignment;
+    'directory-sync-runs': DirectorySyncRun;
+    'directory-sync-state': DirectorySyncState;
     search: Search;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
@@ -169,6 +173,10 @@ export interface Config {
     groups: GroupsSelect<false> | GroupsSelect<true>;
     'user-grades': UserGradesSelect<false> | UserGradesSelect<true>;
     files: FilesSelect<false> | FilesSelect<true>;
+    'directory-classes': DirectoryClassesSelect<false> | DirectoryClassesSelect<true>;
+    'directory-teacher-assignments': DirectoryTeacherAssignmentsSelect<false> | DirectoryTeacherAssignmentsSelect<true>;
+    'directory-sync-runs': DirectorySyncRunsSelect<false> | DirectorySyncRunsSelect<true>;
+    'directory-sync-state': DirectorySyncStateSelect<false> | DirectorySyncStateSelect<true>;
     search: SearchSelect<false> | SearchSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
@@ -248,6 +256,8 @@ export interface User {
   avatar?: (number | null) | Media;
   gezyUsername?: string | null;
   directoryUserId?: string | null;
+  directoryStatus?: ('aktif' | 'nonaktif') | null;
+  directoryClassCode?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -432,6 +442,8 @@ export interface Group {
 export interface CourseCategory {
   id: number;
   name: string;
+  directoryCode?: string | null;
+  directorySubjectId?: string | null;
   /**
    * Optional parent category for nested organization
    */
@@ -1010,6 +1022,87 @@ export interface UserGrade {
   createdAt: string;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "directory-classes".
+ */
+export interface DirectoryClass {
+  id: number;
+  directoryClassId: string;
+  code: string;
+  name: string;
+  periodLabel?: string | null;
+  status?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "directory-teacher-assignments".
+ */
+export interface DirectoryTeacherAssignment {
+  id: number;
+  directoryAssignmentId: string;
+  teacher: number | User;
+  subjectCode?: string | null;
+  classCode?: string | null;
+  periodLabel?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "directory-sync-runs".
+ */
+export interface DirectorySyncRun {
+  id: number;
+  trigger: string;
+  mode: 'simulasi' | 'penuh';
+  status: string;
+  counts?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  errors?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  message?: string | null;
+  startedAt?: string | null;
+  finishedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "directory-sync-state".
+ */
+export interface DirectorySyncState {
+  id: number;
+  lastVersion?: number | null;
+  centralVersion?: number | null;
+  lastCheckedAt?: string | null;
+  lastSyncedAt?: string | null;
+  status?: string | null;
+  failedRows?: number | null;
+  autoEnabled?: boolean | null;
+  message?: string | null;
+  lastTrigger?: string | null;
+  initialManualSyncAt?: string | null;
+  waitingReportedVersion?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This is a collection of automatically created search results. These results are used by the global site search and will be updated automatically as documents in the CMS are created or updated.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1262,6 +1355,22 @@ export interface PayloadLockedDocument {
         value: number | File;
       } | null)
     | ({
+        relationTo: 'directory-classes';
+        value: number | DirectoryClass;
+      } | null)
+    | ({
+        relationTo: 'directory-teacher-assignments';
+        value: number | DirectoryTeacherAssignment;
+      } | null)
+    | ({
+        relationTo: 'directory-sync-runs';
+        value: number | DirectorySyncRun;
+      } | null)
+    | ({
+        relationTo: 'directory-sync-state';
+        value: number | DirectorySyncState;
+      } | null)
+    | ({
         relationTo: 'search';
         value: number | Search;
       } | null);
@@ -1321,6 +1430,8 @@ export interface UsersSelect<T extends boolean = true> {
   avatar?: T;
   gezyUsername?: T;
   directoryUserId?: T;
+  directoryStatus?: T;
+  directoryClassCode?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -1414,6 +1525,8 @@ export interface CourseSectionsSelect<T extends boolean = true> {
  */
 export interface CourseCategoriesSelect<T extends boolean = true> {
   name?: T;
+  directoryCode?: T;
+  directorySubjectId?: T;
   parent?: T;
   subcategories?: T;
   courses?: T;
@@ -1923,6 +2036,67 @@ export interface UserGradesSelect<T extends boolean = true> {
 export interface FilesSelect<T extends boolean = true> {
   media?: T;
   createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "directory-classes_select".
+ */
+export interface DirectoryClassesSelect<T extends boolean = true> {
+  directoryClassId?: T;
+  code?: T;
+  name?: T;
+  periodLabel?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "directory-teacher-assignments_select".
+ */
+export interface DirectoryTeacherAssignmentsSelect<T extends boolean = true> {
+  directoryAssignmentId?: T;
+  teacher?: T;
+  subjectCode?: T;
+  classCode?: T;
+  periodLabel?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "directory-sync-runs_select".
+ */
+export interface DirectorySyncRunsSelect<T extends boolean = true> {
+  trigger?: T;
+  mode?: T;
+  status?: T;
+  counts?: T;
+  errors?: T;
+  message?: T;
+  startedAt?: T;
+  finishedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "directory-sync-state_select".
+ */
+export interface DirectorySyncStateSelect<T extends boolean = true> {
+  lastVersion?: T;
+  centralVersion?: T;
+  lastCheckedAt?: T;
+  lastSyncedAt?: T;
+  status?: T;
+  failedRows?: T;
+  autoEnabled?: T;
+  message?: T;
+  lastTrigger?: T;
+  initialManualSyncAt?: T;
+  waitingReportedVersion?: T;
   updatedAt?: T;
   createdAt?: T;
 }

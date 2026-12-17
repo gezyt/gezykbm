@@ -10,6 +10,12 @@ export { CourseCategories } from "./course-categories";
 export { CourseGradeTables } from "./course-grade-tables";
 export { CourseSections } from "./course-sections";
 export { Courses } from "./courses";
+export {
+	DirectoryClasses,
+	DirectorySyncRuns,
+	DirectorySyncState,
+	DirectoryTeacherAssignments,
+} from "./directory";
 export { DiscussionSubmissions } from "./discussion-submissions";
 export { Discussions } from "./discussions";
 export { Enrollments } from "./enrollments";

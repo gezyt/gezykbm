@@ -62,6 +62,13 @@ export const users = mysqlTable(
     avatar: int("avatar_id").references((): AnyMySqlColumn => media.id, {
       onDelete: "set null",
     }),
+    gezyUsername: longtext("gezy_username"),
+    directoryUserId: longtext("directory_user_id"),
+    directoryStatus: mysqlEnum("directory_status", [
+      "aktif",
+      "nonaktif",
+    ]).default("aktif"),
+    directoryClassCode: longtext("directory_class_code"),
     updatedAt: datetime("updated_at", { precision: 3 })
       .notNull()
       .default(sql`(CURRENT_TIMESTAMP(3))`),
@@ -85,6 +92,9 @@ export const users = mysqlTable(
   },
   (columns) => [
     index("users_avatar_idx").on(columns.avatar),
+    uniqueIndex("users_gezy_username_idx").on(columns.gezyUsername),
+    index("users_directory_user_id_idx").on(columns.directoryUserId),
+    index("users_directory_class_code_idx").on(columns.directoryClassCode),
     index("users_updated_at_idx").on(columns.updatedAt),
     index("users_created_at_idx").on(columns.createdAt),
     uniqueIndex("users_email_idx").on(columns.email),
@@ -279,6 +289,8 @@ export const course_categories = mysqlTable(
   {
     id: int("id").primaryKey().autoincrement(),
     name: longtext("name").notNull(),
+    directoryCode: longtext("directory_code"),
+    directorySubjectId: longtext("directory_subject_id"),
     parent: int("parent_id").references(
       (): AnyMySqlColumn => course_categories.id,
       {
@@ -293,6 +305,12 @@ export const course_categories = mysqlTable(
       .default(sql`(CURRENT_TIMESTAMP(3))`),
   },
   (columns) => [
+    uniqueIndex("course_categories_directory_code_idx").on(
+      columns.directoryCode,
+    ),
+    index("course_categories_directory_subject_id_idx").on(
+      columns.directorySubjectId,
+    ),
     index("course_categories_parent_idx").on(columns.parent),
     index("course_categories_updated_at_idx").on(columns.updatedAt),
     index("course_categories_created_at_idx").on(columns.createdAt),
@@ -1665,6 +1683,122 @@ export const files_rels = mysqlTable(
   ],
 );
 
+export const directory_classes = mysqlTable(
+  "directory_classes",
+  {
+    id: int("id").primaryKey().autoincrement(),
+    directoryClassId: longtext("directory_class_id").notNull(),
+    code: longtext("code").notNull(),
+    name: longtext("name").notNull(),
+    periodLabel: longtext("period_label"),
+    status: longtext("status").default(sql.raw("('ACTIVE')")),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+  },
+  (columns) => [
+    uniqueIndex("directory_classes_directory_class_id_idx").on(
+      columns.directoryClassId,
+    ),
+    index("directory_classes_code_idx").on(columns.code),
+    index("directory_classes_updated_at_idx").on(columns.updatedAt),
+    index("directory_classes_created_at_idx").on(columns.createdAt),
+  ],
+);
+
+export const directory_teacher_assignments = mysqlTable(
+  "directory_teacher_assignments",
+  {
+    id: int("id").primaryKey().autoincrement(),
+    directoryAssignmentId: longtext("directory_assignment_id").notNull(),
+    teacher: int("teacher_id")
+      .notNull()
+      .references(() => users.id, {
+        onDelete: "set null",
+      }),
+    subjectCode: longtext("subject_code"),
+    classCode: longtext("class_code"),
+    periodLabel: longtext("period_label"),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+  },
+  (columns) => [
+    uniqueIndex("directory_teacher_assignments_directory_assignment_id_idx").on(
+      columns.directoryAssignmentId,
+    ),
+    index("directory_teacher_assignments_teacher_idx").on(columns.teacher),
+    index("directory_teacher_assignments_subject_code_idx").on(
+      columns.subjectCode,
+    ),
+    index("directory_teacher_assignments_class_code_idx").on(columns.classCode),
+    index("directory_teacher_assignments_period_label_idx").on(
+      columns.periodLabel,
+    ),
+    index("directory_teacher_assignments_updated_at_idx").on(columns.updatedAt),
+    index("directory_teacher_assignments_created_at_idx").on(columns.createdAt),
+  ],
+);
+
+export const directory_sync_runs = mysqlTable(
+  "directory_sync_runs",
+  {
+    id: int("id").primaryKey().autoincrement(),
+    trigger: longtext("trigger").notNull(),
+    mode: mysqlEnum("mode", ["simulasi", "penuh"]).notNull().default("penuh"),
+    status: longtext("status").notNull(),
+    counts: json("counts"),
+    errors: json("errors"),
+    message: longtext("message"),
+    startedAt: datetime("started_at", { precision: 3 }),
+    finishedAt: datetime("finished_at", { precision: 3 }),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+  },
+  (columns) => [
+    index("directory_sync_runs_updated_at_idx").on(columns.updatedAt),
+    index("directory_sync_runs_created_at_idx").on(columns.createdAt),
+  ],
+);
+
+export const directory_sync_state = mysqlTable(
+  "directory_sync_state",
+  {
+    id: int("id").primaryKey().autoincrement(),
+    lastVersion: double("last_version"),
+    centralVersion: double("central_version"),
+    lastCheckedAt: datetime("last_checked_at", { precision: 3 }),
+    lastSyncedAt: datetime("last_synced_at", { precision: 3 }),
+    status: longtext("status"),
+    failedRows: double("failed_rows").default(0),
+    autoEnabled: boolean("auto_enabled").default(true),
+    message: longtext("message"),
+    lastTrigger: longtext("last_trigger"),
+    initialManualSyncAt: datetime("initial_manual_sync_at", { precision: 3 }),
+    waitingReportedVersion: double("waiting_reported_version"),
+    updatedAt: datetime("updated_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+    createdAt: datetime("created_at", { precision: 3 })
+      .notNull()
+      .default(sql`(CURRENT_TIMESTAMP(3))`),
+  },
+  (columns) => [
+    index("directory_sync_state_updated_at_idx").on(columns.updatedAt),
+    index("directory_sync_state_created_at_idx").on(columns.createdAt),
+  ],
+);
+
 export const search = mysqlTable(
   "search",
   {
@@ -1849,6 +1983,10 @@ export const payload_locked_documents_rels = mysqlTable(
     groupsID: int("groups_id"),
     "user-gradesID": int("user_grades_id"),
     filesID: int("files_id"),
+    "directory-classesID": int("directory_classes_id"),
+    "directory-teacher-assignmentsID": int("directory_teacher_assignments_id"),
+    "directory-sync-runsID": int("directory_sync_runs_id"),
+    "directory-sync-stateID": int("directory_sync_state_id"),
     searchID: int("search_id"),
   },
   (columns) => [
@@ -1917,6 +2055,18 @@ export const payload_locked_documents_rels = mysqlTable(
       columns["user-gradesID"],
     ),
     index("payload_locked_documents_rels_files_id_idx").on(columns.filesID),
+    index("payload_locked_documents_rels_directory_classes_id_idx").on(
+      columns["directory-classesID"],
+    ),
+    index("payload_locked_documents_rels_directory_teacher_assignme_idx").on(
+      columns["directory-teacher-assignmentsID"],
+    ),
+    index("payload_locked_documents_rels_directory_sync_runs_id_idx").on(
+      columns["directory-sync-runsID"],
+    ),
+    index("payload_locked_documents_rels_directory_sync_state_id_idx").on(
+      columns["directory-sync-stateID"],
+    ),
     index("payload_locked_documents_rels_search_id_idx").on(columns.searchID),
     foreignKey({
       columns: [columns["parent"]],
@@ -2052,6 +2202,26 @@ export const payload_locked_documents_rels = mysqlTable(
       columns: [columns["filesID"]],
       foreignColumns: [files.id],
       name: "payload_locked_documents_rels_files_fk",
+    }).onDelete("cascade"),
+    foreignKey({
+      columns: [columns["directory-classesID"]],
+      foreignColumns: [directory_classes.id],
+      name: "payload_locked_documents_rels_directory_classes_fk",
+    }).onDelete("cascade"),
+    foreignKey({
+      columns: [columns["directory-teacher-assignmentsID"]],
+      foreignColumns: [directory_teacher_assignments.id],
+      name: "payload_locked_documents_rels_directory_teacher_assignmen_fk",
+    }).onDelete("cascade"),
+    foreignKey({
+      columns: [columns["directory-sync-runsID"]],
+      foreignColumns: [directory_sync_runs.id],
+      name: "payload_locked_documents_rels_directory_sync_runs_fk",
+    }).onDelete("cascade"),
+    foreignKey({
+      columns: [columns["directory-sync-stateID"]],
+      foreignColumns: [directory_sync_state.id],
+      name: "payload_locked_documents_rels_directory_sync_state_fk",
     }).onDelete("cascade"),
     foreignKey({
       columns: [columns["searchID"]],
@@ -3043,6 +3213,28 @@ export const relations_files = relations(files, ({ one, many }) => ({
     relationName: "_rels",
   }),
 }));
+export const relations_directory_classes = relations(
+  directory_classes,
+  () => ({}),
+);
+export const relations_directory_teacher_assignments = relations(
+  directory_teacher_assignments,
+  ({ one }) => ({
+    teacher: one(users, {
+      fields: [directory_teacher_assignments.teacher],
+      references: [users.id],
+      relationName: "teacher",
+    }),
+  }),
+);
+export const relations_directory_sync_runs = relations(
+  directory_sync_runs,
+  () => ({}),
+);
+export const relations_directory_sync_state = relations(
+  directory_sync_state,
+  () => ({}),
+);
 export const relations_search_rels = relations(search_rels, ({ one }) => ({
   parent: one(search, {
     fields: [search_rels.parent],
@@ -3218,6 +3410,28 @@ export const relations_payload_locked_documents_rels = relations(
       fields: [payload_locked_documents_rels.filesID],
       references: [files.id],
       relationName: "files",
+    }),
+    "directory-classesID": one(directory_classes, {
+      fields: [payload_locked_documents_rels["directory-classesID"]],
+      references: [directory_classes.id],
+      relationName: "directory-classes",
+    }),
+    "directory-teacher-assignmentsID": one(directory_teacher_assignments, {
+      fields: [
+        payload_locked_documents_rels["directory-teacher-assignmentsID"],
+      ],
+      references: [directory_teacher_assignments.id],
+      relationName: "directory-teacher-assignments",
+    }),
+    "directory-sync-runsID": one(directory_sync_runs, {
+      fields: [payload_locked_documents_rels["directory-sync-runsID"]],
+      references: [directory_sync_runs.id],
+      relationName: "directory-sync-runs",
+    }),
+    "directory-sync-stateID": one(directory_sync_state, {
+      fields: [payload_locked_documents_rels["directory-sync-stateID"]],
+      references: [directory_sync_state.id],
+      relationName: "directory-sync-state",
     }),
     searchID: one(search, {
       fields: [payload_locked_documents_rels.searchID],
@@ -3409,6 +3623,10 @@ type DatabaseSchema = {
   user_grades_rels: typeof user_grades_rels;
   files: typeof files;
   files_rels: typeof files_rels;
+  directory_classes: typeof directory_classes;
+  directory_teacher_assignments: typeof directory_teacher_assignments;
+  directory_sync_runs: typeof directory_sync_runs;
+  directory_sync_state: typeof directory_sync_state;
   search: typeof search;
   search_rels: typeof search_rels;
   payload_kv: typeof payload_kv;
@@ -3477,6 +3695,10 @@ type DatabaseSchema = {
   relations_user_grades: typeof relations_user_grades;
   relations_files_rels: typeof relations_files_rels;
   relations_files: typeof relations_files;
+  relations_directory_classes: typeof relations_directory_classes;
+  relations_directory_teacher_assignments: typeof relations_directory_teacher_assignments;
+  relations_directory_sync_runs: typeof relations_directory_sync_runs;
+  relations_directory_sync_state: typeof relations_directory_sync_state;
   relations_search_rels: typeof relations_search_rels;
   relations_search: typeof relations_search;
   relations_payload_kv: typeof relations_payload_kv;

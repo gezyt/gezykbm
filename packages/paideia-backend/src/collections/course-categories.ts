@@ -13,6 +13,19 @@ export const CourseCategories = {
 			label: "Category Name",
 		},
 		{
+			name: "directoryCode",
+			type: "text",
+			unique: true,
+			index: true,
+			label: "Kode Mapel Directory",
+		},
+		{
+			name: "directorySubjectId",
+			type: "text",
+			index: true,
+			label: "ID Mapel Directory",
+		},
+		{
 			name: "parent",
 			type: "relationship",
 			relationTo: "course-categories",

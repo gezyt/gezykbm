@@ -58,7 +58,8 @@ const getCurrentTab = (
 		pageInfo.is["routes/admin/cron-jobs"] ||
 		pageInfo.is["routes/admin/scheduled-tasks"] ||
 		pageInfo.is["routes/admin/maintenance"] ||
-		pageInfo.is["routes/admin/media"]
+		pageInfo.is["routes/admin/media"] ||
+		pageInfo.is["routes/admin/sinkronisasi"]
 	)
 		return AdminTab.Server;
 	if (pageInfo.is["routes/admin/migrations"]) return AdminTab.Development;

@@ -514,6 +514,10 @@ const adminTabs = {
 						href: href("/admin/maintenance"),
 					},
 					{ title: "Pengelolaan media", href: href("/admin/media") },
+					{
+						title: "Sinkronisasi Directory GezyLogin",
+						href: href("/admin/sinkronisasi"),
+					},
 				],
 			},
 			file_redaction: {

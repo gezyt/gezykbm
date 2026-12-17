@@ -6,6 +6,7 @@ import {
 	getMigrationStatus,
 	migrations,
 	s3Client,
+	startDirectoryAutoSyncScheduler,
 	tryResetSandbox,
 	tryRunSeed,
 	S3BucketNotFoundError,
@@ -230,6 +231,12 @@ async function startServer() {
 		});
 
 	const api = treaty(backend);
+
+	// Penjadwal sinkronisasi otomatis Directory GezyLogin: mulai
+	// sesudah migrasi dan kedua server siap. Penjadwal sendiri mati
+	// bila GEZYLOGIN_AUTO_SYNC dimatikan atau saat tes, dan hanya
+	// berjalan sekali walaupun startServer dipanggil ulang.
+	startDirectoryAutoSyncScheduler({ payload });
 
 	return { backend, frontend, api };
 }

@@ -9,6 +9,7 @@ export {
 	envVars,
 	s3Client,
 } from "./index";
+export { startDirectoryAutoSyncScheduler } from "./internal/directory-sync";
 export { tryRunSeed } from "./utils/db/seed";
 export { tryResetSandbox } from "./utils/db/sandbox-reset";
 export { displayHelp } from "./cli/commands";

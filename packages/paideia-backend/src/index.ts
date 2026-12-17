@@ -19,6 +19,7 @@ export * from "./internal/course-activity-module-link-management";
 export * from "./internal/course-category-management";
 export * from "./internal/course-management";
 export * from "./internal/course-section-management";
+export * from "./internal/directory-sync";
 export * from "./internal/discussion-management";
 export * from "./internal/email";
 export * from "./internal/enrollment-management";

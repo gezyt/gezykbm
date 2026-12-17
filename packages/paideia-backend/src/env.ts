@@ -181,6 +181,28 @@ export const envVars = {
 		value: process.env.GEZYKBM_PUBLIC_URL,
 		default: "http://localhost:3000",
 	},
+	// Sinkronisasi Directory GezyLogin
+	GEZYLOGIN_WEBHOOK_SECRET: {
+		required: false,
+		sensitive: true,
+		value: process.env.GEZYLOGIN_WEBHOOK_SECRET,
+	},
+	GEZYLOGIN_AUTO_SYNC: {
+		required: false,
+		sensitive: false,
+		value: process.env.GEZYLOGIN_AUTO_SYNC,
+		default: "1",
+		get enabled() {
+			const val = this.value ?? this.default;
+			return val !== "0" && val !== "false";
+		},
+	},
+	GEZYLOGIN_FETCH_TIMEOUT_MS: {
+		required: false,
+		sensitive: false,
+		value: process.env.GEZYLOGIN_FETCH_TIMEOUT_MS,
+		default: 15000,
+	},
 	// R2_URL: {
 	//     required: false,
 	//     sensitive: true,

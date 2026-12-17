@@ -190,6 +190,25 @@ export const Users = {
 			index: true,
 			label: "ID Directory GezyLogin",
 		},
+		{
+			// Status di pusat; nonaktif tidak dibuat baru oleh sync.
+			name: "directoryStatus",
+			type: "select",
+			defaultValue: "aktif",
+			options: [
+				{ label: "Aktif", value: "aktif" },
+				{ label: "Nonaktif", value: "nonaktif" },
+			],
+			label: "Status Directory",
+		},
+		{
+			// Kode kelas aktif dari enrolmen Directory (benih
+			// pengelompokan siswa, bukan enrollment kursus).
+			name: "directoryClassCode",
+			type: "text",
+			index: true,
+			label: "Kode Kelas Directory",
+		},
 	],
 	slug: "users" as const,
 } as const satisfies CollectionConfig;
